@@ -41,31 +41,35 @@ function generate(S){
 }
 var COMBO_COLS = [['voice'], ['voice', 'touch'], ['voice', 'gesture'], ['voice', 'gaze']];
 function heat(cases, S){
-  var W = 150, CW = 108, RH = 30, top = 52, cols = COMBO_COLS.map(function(c){ return c.join('+'); }), rows = C.anomalies;
-  var w = W + CW * cols.length + 20, h = top + RH * rows.length + 46, max = 1, M = {};
+  var W = 132, CW = 118, RH = 40, top = 68, rows = C.anomalies, cols = COMBO_COLS.map(function(c){ return c.join('+'); });
+  var w = W + CW * cols.length + 22, h = top + RH * rows.length + 88, max = 1, M = {};
   cases.forEach(function(c){ var k = c.anomalyId + '|' + c.comboId; M[k] = M[k] || { n: 0, ev: 0, ref: 0 }; M[k].n++; if (c.basisId === '实测') M[k].ev++; if (c.basisId === '引用') M[k].ref++; max = Math.max(max, M[k].n); });
   var o = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="覆盖热力图：' + rows.length + ' 类异常 × ' + cols.length + ' 种模态组合，共 ' + cases.length + ' 条用例" class="heat">'];
-  o.push('<defs><pattern id="g5" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#e3e6ea" stroke-width=".6"/></pattern></defs><rect width="' + w + '" height="' + h + '" fill="#fff"/><rect x="' + W + '" y="' + top + '" width="' + CW * cols.length + '" height="' + RH * rows.length + '" fill="url(#g5)"/>');
-  cols.forEach(function(c, j){ o.push('<text x="' + (W + CW * j + CW / 2) + '" y="' + (top - 22) + '" text-anchor="middle" font-size="12" font-weight="700">' + esc(c.split('+').map(function(m){ return MODN[m]; }).join('+')) + '</text>'); });
+  o.push('<defs><linearGradient id="heatBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fafafc"/></linearGradient></defs><rect width="' + w + '" height="' + h + '" rx="18" fill="url(#heatBg)"/>');
+  cols.forEach(function(c, j){
+    var label = c.split('+').map(function(m){ return MODN[m]; }).join('+');
+    o.push('<text x="' + (W + CW * j + CW / 2) + '" y="' + (top - 24) + '" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6e6e73">' + esc(label) + '</text>');
+  });
   rows.forEach(function(a, i){
     var y = top + RH * i;
-    o.push('<text x="' + (W - 10) + '" y="' + (y + 19) + '" text-anchor="end" font-size="12.5">' + esc(a.name) + '</text><line x1="' + W + '" y1="' + y + '" x2="' + (W + CW * cols.length) + '" y2="' + y + '" stroke="#9aa3ad" stroke-width=".8"/>');
+    o.push('<text x="' + (W - 14) + '" y="' + (y + 25) + '" text-anchor="end" font-size="13" fill="#1d1d1f">' + esc(a.name) + '</text>');
     cols.forEach(function(c, j){
       var m = M[a.id + '|' + c], x = W + CW * j;
-      if (!m){ o.push('<text x="' + (x + CW / 2) + '" y="' + (y + 19) + '" text-anchor="middle" font-size="11" fill="#9aa3ad">—</text>'); return; }
-      var t = m.n / max; o.push('<rect x="' + (x + 3) + '" y="' + (y + 3) + '" width="' + (CW - 6) + '" height="' + (RH - 6) + '" fill="rgba(208,32,32,' + (0.08 + 0.5 * t).toFixed(2) + ')"/>');
-      var cx = x + 22, cy = y + RH / 2;
-      if (m.ev) o.push('<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="none" stroke="#d02020" stroke-width="2"><title>含本页实测依据</title></circle>');
-      else if (m.ref) o.push('<path d="M' + cx + ' ' + (cy - 7) + 'L' + (cx + 7) + ' ' + (cy + 5) + 'L' + (cx - 7) + ' ' + (cy + 5) + 'Z" fill="none" stroke="#111" stroke-width="1.8"><title>引用方向 16</title></path>');
-      else o.push('<path d="M' + (cx - 5) + ' ' + (cy - 5) + 'L' + (cx + 5) + ' ' + (cy + 5) + 'M' + (cx + 5) + ' ' + (cy - 5) + 'L' + (cx - 5) + ' ' + (cy + 5) + '" stroke="#1f4fd1" stroke-width="2"><title>仅经验推断</title></path>');
-      o.push('<text x="' + (x + CW - 14) + '" y="' + (y + 20) + '" text-anchor="end" font-size="13" font-weight="700" font-family="monospace">' + m.n + '</text>');
+      if (!m){ o.push('<text x="' + (x + CW / 2) + '" y="' + (y + 25) + '" text-anchor="middle" font-size="12" fill="#a1a1a6">—</text>'); return; }
+      var t = m.n / max;
+      o.push('<rect x="' + (x + 4) + '" y="' + (y + 4) + '" width="' + (CW - 8) + '" height="' + (RH - 8) + '" rx="10" fill="rgba(29,29,31,' + (0.035 + 0.11 * t).toFixed(3) + ')"/>');
+      var cx = x + 23, cy = y + RH / 2;
+      if (m.ev) o.push('<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="none" stroke="#e0352b" stroke-width="2"><title>含本页实测依据</title></circle>');
+      else if (m.ref) o.push('<path d="M' + cx + ' ' + (cy - 7) + 'L' + (cx + 7) + ' ' + (cy + 5) + 'L' + (cx - 7) + ' ' + (cy + 5) + 'Z" fill="none" stroke="#1d1d1f" stroke-width="1.8"><title>引用方向 16</title></path>');
+      else o.push('<path d="M' + (cx - 5) + ' ' + (cy - 5) + 'L' + (cx + 5) + ' ' + (cy + 5) + 'M' + (cx + 5) + ' ' + (cy - 5) + 'L' + (cx - 5) + ' ' + (cy + 5) + '" stroke="#1f4fd1" stroke-width="2" fill="none"><title>仅经验推断</title></path>');
+      o.push('<text x="' + (x + CW - 16) + '" y="' + (y + 25) + '" text-anchor="end" font-size="14" font-weight="700" font-family="monospace" fill="#1d1d1f">' + m.n + '</text>');
     });
   });
-  o.push('<line x1="' + W + '" y1="' + (top + RH * rows.length) + '" x2="' + (W + CW * cols.length) + '" y2="' + (top + RH * rows.length) + '" stroke="#111"/><line x1="' + W + '" y1="' + top + '" x2="' + W + '" y2="' + (top + RH * rows.length) + '" stroke="#111"/>');
-  var ly = top + RH * rows.length + 28;
-  o.push('<circle cx="' + (W + 8) + '" cy="' + (ly - 4) + '" r="6" fill="none" stroke="#d02020" stroke-width="2"/><text x="' + (W + 20) + '" y="' + ly + '" font-size="12">含本页实测依据</text>');
-  o.push('<path d="M' + (W + 140) + ' ' + (ly - 11) + 'L' + (W + 147) + ' ' + (ly + 1) + 'L' + (W + 133) + ' ' + (ly + 1) + 'Z" fill="none" stroke="#111" stroke-width="1.8"/><text x="' + (W + 154) + '" y="' + ly + '" font-size="12">引用方向 16</text>');
-  o.push('<path d="M' + (W + 245) + ' ' + (ly - 9) + 'l10 10m0 -10l-10 10" stroke="#1f4fd1" stroke-width="2"/><text x="' + (W + 262) + '" y="' + ly + '" font-size="12">仅经验推断</text><text x="' + (W + 360) + '" y="' + ly + '" font-size="12" fill="#555">数字 = 用例条数（所选场景合计）</text>');
+  var ly = top + RH * rows.length + 34;
+  o.push('<circle cx="' + (W + 9) + '" cy="' + (ly - 4) + '" r="6" fill="none" stroke="#e0352b" stroke-width="2"/><text x="' + (W + 22) + '" y="' + ly + '" font-size="12" fill="#424245">含本页实测依据</text>');
+  o.push('<path d="M' + (W + 140) + ' ' + (ly - 11) + 'L' + (W + 147) + ' ' + (ly + 1) + 'L' + (W + 133) + ' ' + (ly + 1) + 'Z" fill="none" stroke="#1d1d1f" stroke-width="1.8"/><text x="' + (W + 155) + '" y="' + ly + '" font-size="12" fill="#424245">引用方向 16</text>');
+  o.push('<path d="M' + (W + 250) + ' ' + (ly - 9) + 'l10 10m0 -10l-10 10" stroke="#1f4fd1" stroke-width="2" fill="none"/><text x="' + (W + 268) + '" y="' + ly + '" font-size="12" fill="#424245">仅经验推断</text>');
+  o.push('<text x="' + W + '" y="' + (ly + 28) + '" font-size="11.5" fill="#6e6e73">数字 = 用例条数（所选场景合计）· — = 该组合下没有这类用例 · 红圈 / 三角 / 蓝叉标出依据</text>');
   o.push('</svg>'); return o.join('');
 }
 var FIELDS = [['id', '用例 ID'], ['scene', '场景'], ['combo', '模态组合'], ['anomaly', '异常类型'], ['title', '用例'], ['pre', '前置条件'], ['steps', '步骤'], ['expect', '预期反馈'], ['judge', '判定标准'], ['priority', '优先级'], ['basis', '依据'], ['evidence', '证据']];
@@ -78,13 +82,13 @@ var LIMIT = 30, showAll = false, CUR = [], CS = null;
 function render(){
   var S = state(); CS = S; CUR = generate(S);
   var cnt = { P0: 0, P1: 0, P2: 0 }, bas = {}; CUR.forEach(function(c){ cnt[c.priority]++; bas[c.basisId] = (bas[c.basisId] || 0) + 1; });
-  $('#sum').textContent = '共 ' + CUR.length + ' 条：P0 ' + cnt.P0 + ' · P1 ' + cnt.P1 + ' · P2 ' + cnt.P2 + '｜依据：实测 ' + (bas['实测'] || 0) + ' · 引用 ' + (bas['引用'] || 0) + ' · 推断 ' + (bas['推断'] || 0);
+  $('#sum').textContent = '共 ' + CUR.length + ' 条 · P0 ' + cnt.P0 + ' · P1 ' + cnt.P1 + ' · P2 ' + cnt.P2 + ' ｜ 依据：实测 ' + (bas['实测'] || 0) + ' · 引用 ' + (bas['引用'] || 0) + ' · 推断 ' + (bas['推断'] || 0);
   $('#heat').innerHTML = heat(CUR, S);
   var list = showAll ? CUR : CUR.slice(0, LIMIT);
   $('#cases').innerHTML = list.length ? list.map(function(c){
-    return '<article class="case p-' + c.priority + '"><header><span class="pri">' + c.priority + '</span><code>' + esc(c.id) + '</code><b>' + esc(c.anomaly) + ' · ' + esc(c.title) + '</b><span class="tagx">' + esc(c.scene) + ' / ' + esc(c.combo) + '</span></header>' +
-      '<dl><dt>前置</dt><dd>' + esc(c.pre) + '</dd><dt>步骤</dt><dd><ol>' + c.steps.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></dd><dt>预期</dt><dd><ul>' + c.expect.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></dd><dt>判定</dt><dd>' + esc(c.judge) + '</dd><dt>依据</dt><dd class="b-' + c.basisId + '">' + esc(c.basis) + (c.evidence ? '：' + esc(c.evidence) : '') + '</dd></dl></article>';
-  }).join('') : '<p class="empty">没有符合条件的用例：至少选一个场景和一种异常。</p>';
+    return '<article class="case p-' + c.priority + '"><header class="case-head"><span class="pri">' + c.priority + '</span><div class="case-titles"><h4>' + esc(c.anomaly) + ' · ' + esc(c.title) + '</h4><code>' + esc(c.id) + '</code></div><span class="case-meta">' + esc(c.scene) + ' / ' + esc(c.combo) + '</span></header>' +
+      '<dl class="case-grid"><dt>前置</dt><dd>' + esc(c.pre) + '</dd><dt>步骤</dt><dd><ol>' + c.steps.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></dd><dt>预期</dt><dd><ul class="expect">' + c.expect.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></dd><dt>判定</dt><dd class="judge">' + esc(c.judge) + '</dd><dt>依据</dt><dd class="basis b-' + c.basisId + '"><span class="basis-badge">' + esc(c.basisId) + '</span>' + esc(c.basis) + (c.evidence ? '<span class="evi">' + esc(c.evidence) + '</span>' : '') + '</dd></dl></article>';
+  }).join('') : '<div class="empty"><b>没有符合条件的用例</b><span>至少选一个场景和一种异常。</span></div>';
   $('#more').hidden = CUR.length <= LIMIT; $('#more').textContent = showAll ? '只看前 ' + LIMIT + ' 条' : '显示全部 ' + CUR.length + ' 条';
 }
 function dl(name, text, type){ var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500); }

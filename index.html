@@ -1,51 +1,736 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>18 · 多模态语音 + 屏幕交互异常用例集</title>
-<meta name="description" content="语音 + 屏幕交互的 11 类异常测试用例：生成器、覆盖热力图、CSV/JSON 导出；用合成音频实测 whisper.cpp、Vosk、Silero VAD；20 个 GitHub 项目核验。">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css"></head><body>
+<meta name="description" content="语音 + 屏幕交互的 11 类异常测试用例：生成器、覆盖热力图、CSV/JSON 导出；用合成音频实测 whisper.cpp、Vosk、Silero VAD；20 个 GitHub 项目核验与 13 条全球公开参照。">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="没人说话的时候，它听见了什么 — 方向 18 异常用例集">
+<meta property="og:description" content="11 类语音 + 屏幕交互异常用例，可导出 CSV/JSON；合成音频实测与 20 个 GitHub 项目核验。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M14 34v-4M22 40V24M30 44V20M38 40V24M46 34v-4' stroke='%232997ff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
 <a class="skip" href="#tool">跳到生成器</a>
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" ><span class="brand-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13v-2M8 16V8M12 18V6M16 16V8M20 13v-2"/></svg></span><span class="brand-name">18 · 语音 × 屏幕</span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#evidence">实测</a><a href="#tool">生成器</a><a href="#github">GitHub</a><a href="#global">全球坐标</a><a href="#brief">方案</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="nav-menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuSheet">目录</button>
+      <a class="btn btn-primary btn-sm nav-cta" href="#tool">生成器</a>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+</header>
+<div class="menu-sheet" id="menuSheet" hidden>
+  <div class="menu-inner">
+    <p class="menu-kicker">章节索引</p>
+    <nav class="menu-links" aria-label="完整目录">
+      <a href="#evidence"><span>实测</span><small>t0–t3 三个反常识结果</small></a>
+      <a href="#tool"><span>05 用例生成器</span><small>11 类异常 · 覆盖矩阵 · 导出</small></a>
+      <a href="#flow"><span>工作流</span><small>三分支总图与逐步播放</small></a>
+      <a href="#github"><span>03 GitHub 20 项目</span><small>核验、评分与试跑指令</small></a>
+      <a href="#global"><span>全球坐标</span><small>13 份公开标准与指南</small></a>
+      <a href="#brief"><span>01 产品方案</span><small>买家、MVP、定价、7 天验证</small></a>
+      <a href="#salary"><span>02 年薪区间</span><small>四档推断</small></a>
+      <a href="#principles"><span>04 第一性原理 7 问</span><small>先写结论</small></a>
+      <a href="#scale"><span>06 放大 100 倍</span><small>先坏在哪</small></a>
+      <a href="#risks"><span>07 风险清单</span><small>20 项对照</small></a>
+      <a href="#models"><span>08 思维模型</span><small>20 + 6</small></a>
+      <a href="#rounds"><span>09 去 AI 味</span><small>5 轮迭代记录</small></a>
+      <a href="#verify"><span>10 验证与证据口径</span><small>数字出处</small></a>
+    </nav>
+  </div>
+</div>
 <main>
-<section id="top" class="hero"><div class="hero-txt"><p class="kicker"><span>SIDEBIZ · 18</span>VOICE + SCREEN · EDGE CASES</p>
-<h1>没人说话的时候，<br>它听见了<span class="hl">什么</span></h1>
-<p>一套「语音 + 屏幕」交互的异常用例：误唤醒、打断、噪声、多人同说、低置信、驾驶中限制等 11 类，每条写清前置、步骤、预期、可数的判定和优先级。一部分依据来自本机实测：用合成音频（无真人声音）跑了 3 个开源识别和 VAD 工具；其余标为引用或经验推断，默认选择下 43 条里 16 条有实测依据。</p>
-<ul class="facts"><li><b>9/9</b><span>段静音和噪声<br>被 whisper.cpp 识别出字（t1）</span></li><li><b>16/21</b><span>条置信度 ≥0.9 的结果<br>仍有错字（t2）</span></li><li><b>6</b><span>个开源项目<br>本机实测（共 20）</span></li></ul>
-<nav class="toc" aria-label="目录"><a href="#tool">05 生成器</a><a href="#brief">01 需求</a><a href="#salary">02 年薪</a><a href="#github">03 GitHub</a><a href="#principles">04 七问</a><a href="#scale">06 百倍</a><a href="#risks">07 风险</a><a href="#models">08 模型</a><a href="#rounds">09 迭代</a><a href="#verify">10 验证</a></nav></div>
-<figure class="hero-img"><img data-img="hero" alt="AI 生成示意图：白色方格坐标纸上的听力图和声波细线" width="1280" height="720"><figcaption>示意图（AI 生成，无品牌）</figcaption></figure></section><section class="pg" id="tool"><header class="sh"><span class="no">05</span><div><h2>用例生成器与覆盖矩阵</h2><p class="lead">选场景、模态组合和异常类型，生成结构化测试用例（前置 / 步骤 / 预期 / 判定 / 优先级 / 依据），同时画出覆盖热力图，可导出 CSV 和 JSON。11 类异常、23 个变体模板；红圈 = 有本页实测依据，蓝叉 = 仅经验推断。判定里的时长和次数（如 5 分钟、3 秒）是建议值，要按项目调整。全部在浏览器本地运行。</p></div></header>
-<div class="gen"><form id="gen" onsubmit="return false">
-<fieldset><legend>① 场景</legend><label class="opt"><input type="checkbox" name="scene" value="car" checked> 座舱 <span class="small">（导航到最近的充电站）</span></label><label class="opt"><input type="checkbox" name="scene" value="home"> 家居 <span class="small">（把客厅灯调暗）</span></label><label class="opt"><input type="checkbox" name="scene" value="phone"> 手机 <span class="small">（明早 7 点叫我起床）</span></label></fieldset>
-<fieldset><legend>② 模态组合</legend><label class="opt"><input type="checkbox" checked disabled> 语音 <span class="small">（主模态，固定）</span></label><label class="opt"><input type="checkbox" name="mod" value="touch" checked> 触屏</label><label class="opt"><input type="checkbox" name="mod" value="gesture"> 手势</label><label class="opt"><input type="checkbox" name="mod" value="gaze"> 视线</label><p class="small">家居不测视线，手机不测手势。</p></fieldset>
-<fieldset><legend>③ 异常类型</legend><div class="anoms"><label class="opt"><input type="checkbox" name="anom" value="falsewake" checked> 误唤醒</label><label class="opt"><input type="checkbox" name="anom" value="bargein" checked> 打断</label><label class="opt"><input type="checkbox" name="anom" value="noise" checked> 噪声</label><label class="opt"><input type="checkbox" name="anom" value="dialect" checked> 方言</label><label class="opt"><input type="checkbox" name="anom" value="overlap" checked> 多人同说</label><label class="opt"><input type="checkbox" name="anom" value="lowconf" checked> ASR 低置信</label><label class="opt"><input type="checkbox" name="anom" value="ambig" checked> 指令歧义</label><label class="opt"><input type="checkbox" name="anom" value="timeout" checked> 超时无响应</label><label class="opt"><input type="checkbox" name="anom" value="refuse" checked> 拒答</label><label class="opt"><input type="checkbox" name="anom" value="conflict" checked> 跨模态冲突</label><label class="opt"><input type="checkbox" name="anom" value="driving" checked> 驾驶中限制</label></div><button type="button" class="btn ghost sm" id="allAnom">全选 / 全不选</button></fieldset>
-<fieldset><legend>④ 筛选</legend><div><label class="opt inline"><input type="radio" name="pri" value="all" checked> 全部</label><label class="opt inline"><input type="radio" name="pri" value="P0"> P0</label><label class="opt inline"><input type="radio" name="pri" value="P1"> P1</label><label class="opt inline"><input type="radio" name="pri" value="P2"> P2</label></div><label class="opt"><input type="checkbox" id="onlyEv"> 只看有实测或引用依据的</label></fieldset>
-</form>
-<div class="gen-out"><p class="mono small" id="sum" aria-live="polite"></p>
-<div class="heatwrap" id="heat" tabindex="0" role="region" aria-label="覆盖热力图"></div>
-<div class="dlbar"><button type="button" class="btn" id="dlCsv">导出 CSV</button><button type="button" class="btn ghost" id="dlJson">导出 JSON</button></div>
-<div id="cases"></div><button type="button" class="btn ghost" id="more" hidden></button>
-<details class="probe"><summary>Web Speech API 探测（受限说明）</summary><p class="small">只检查浏览器是否提供语音识别 / 合成接口，不开启麦克风、不录音。浏览器的语音识别通常依赖在线服务，本页没有用它做验证。</p><button type="button" class="btn ghost sm" id="probe">检测本浏览器</button><pre id="probeOut" class="probe-out" aria-live="polite"></pre></details>
-</div></div></section><section class="pg" id="brief"><header class="sh"><span class="no">01</span><div><h2>重写需求，再按 ①–⑤ 给方案</h2><p class="lead">先写清和方向 05 / 07 / 13 / 16 的分工，再列原需求没提、但做用例集必须先定的事，然后按 ①–⑤ 回答。</p></div></header><h3>和前几个方向的关系</h3><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table class="ledger"><thead><tr><th>方向</th><th>管什么</th><th>本方向借什么 / 不重复什么</th></tr></thead><tbody><tr><td>05 汽车 HMI 知识库</td><td>座舱信息层级、状态机思路、分心约束</td><td>借状态机的分层（待唤醒 / 聆听 / 理解 / 确认 / 执行 / 播报）；不重复知识讲解</td></tr><tr><td>07 交互走查 + 状态机异常流体检</td><td>给独立开发者做一次性走查服务</td><td>07 是按项目走查的服务；18 是可以反复用、可以导出的用例表，专门针对语音 + 屏幕</td></tr><tr><td>13 AI 产品交互模式拆解库</td><td>拒答、低置信、生成中等 AI 界面模式</td><td>借拒答和低置信的模式名；18 只写它们在语音里怎么测</td></tr><tr><td>16 座舱交互拆解周刊</td><td>公开手册里的语音任务拆解、视线离路估算</td><td>驾驶中限制的判定引用 16 页面里的 NHTSA 单次 2 秒 / 累计 12 秒；不重复拆解具体车型</td></tr></tbody></table></div><h3>原需求没提、但要先定的 6 件事</h3><ol><li>先写负样本。每类异常都要有「这时候系统应该什么都不做」的用例：t1 里 whisper.cpp 对静音和噪声 9/9 输出了文字，没有这类用例就测不出来。</li><li>判定写成能数的东西：执行次数 = 0、几秒内有反馈、最终状态唯一，避免「体验良好」这类没法判的话。</li><li>按风险分优先级，不按出现频率。会误执行、涉及驾驶和隐私的放 P0。</li><li>每条用例标依据：本页实测 / 引用 / 经验推断。推断的要在项目里验证，不能当成标准。</li><li>不把置信度当成唯一开关。t2 里置信度 ≥0.9 的英文识别结果 21 条中 16 条有错字。</li><li>用例只写可观察的行为，不写某家公司的实现方式，避免和任何内部规范撞车。</li></ol><h3>① 三类买家：在哪个阶段、要什么</h3><p class="note">需求场景和付费触发点都是推断。本地数据没有这类用例集的直接成交样本；能力匹配（游戏状态机和边界审查经验）不等于有需求。</p><div class="tw" tabindex="0" role="region" aria-label="表格 2，可横向滚动"><table class="ledger"><thead><tr><th>买家</th><th>所处阶段</th><th>具体需求</th><th>付费触发点（推断）</th></tr></thead><tbody><tr><td>座舱交互设计师</td><td>方案评审前</td><td>一张能对照的异常清单，评审时逐条问「这种情况我们怎么反馈」；需要语音和屏幕两侧的预期反馈写法</td><td>评审被问住、上线后被测试提了大量异常单</td></tr><tr><td>AI 硬件产品经理</td><td>PRD 和验收标准阶段</td><td>把异常写进验收标准：判定条件、优先级、哪些必须首版做</td><td>量产或发布前要列验收清单，缺一个系统的起点</td></tr><tr><td>测试工程师</td><td>测试设计阶段</td><td>结构化字段（前置 / 步骤 / 预期 / 判定 / 优先级），能导入用例管理工具；测试音频怎么造</td><td>新项目要在短时间内写出覆盖语音异常的用例</td></tr></tbody></table></div><h3>② MVP 结构与交付清单</h3><p>首版按「场景 × 模态组合 × 异常类型」组织，每个异常写 2–3 个变体，共 23 个变体模板；生成器按选择展开成具体用例。</p><div class="tw" tabindex="0" role="region" aria-label="表格 3，可横向滚动"><table class="ledger"><thead><tr><th>字段</th><th>写什么</th><th>示例</th></tr></thead><tbody><tr><td>用例 ID</td><td>场景-异常-模态-序号</td><td>car-overlap-voice+touch-1</td></tr><tr><td>场景 / 模态组合 / 异常类型</td><td>三个维度各取一个值</td><td>座舱 / 语音+触屏 / 多人同说</td></tr><tr><td>前置条件</td><td>测试开始前的状态</td><td>车内两人：主驾和副驾</td></tr><tr><td>步骤</td><td>可复现的操作序列</td><td>A 说指令，0.3 秒后 B 说另一条</td></tr><tr><td>预期反馈</td><td>按语音、屏幕、其他模态分别写</td><td>不把两句话拼成一条执行；屏幕显示两条候选</td></tr><tr><td>判定标准</td><td>可以数或可以计时的条件</td><td>拼接误执行 = 0</td></tr><tr><td>优先级</td><td>P0 / P1 / P2，按风险</td><td>P0</td></tr><tr><td>依据</td><td>本页实测 / 引用 / 经验推断，附证据</td><td>t1 / t2：两人同说词错误率 0.86 / 1.03</td></tr></tbody></table></div><h3>首批覆盖的 6 个场景</h3><p>生成器目前内置座舱、家居、手机 3 类场景，每类 2 个代表任务；表里「通用 · 唤醒与退出」由误唤醒和超时两类异常覆盖。</p><div class="tw" tabindex="0" role="region" aria-label="表格 4，可横向滚动"><table class="ledger"><thead><tr><th>场景</th><th>代表任务</th><th>重点异常</th></tr></thead><tbody><tr><td>座舱 · 导航</td><td>导航到最近的充电站</td><td>驾驶中限制、多人同说、半句指令</td></tr><tr><td>座舱 · 车控</td><td>把空调调到 22 度</td><td>数值超范围、跨模态冲突、指令歧义</td></tr><tr><td>座舱 · 通讯</td><td>给联系人打电话 / 发消息</td><td>隐私拒答、低置信、确认被打断</td></tr><tr><td>家居 · 灯光与设备</td><td>把客厅灯调暗</td><td>电视声误唤醒、缺对象的指令</td></tr><tr><td>手机 · 闹钟与日程</td><td>明早 7 点叫我起床</td><td>弱网无回复、超范围时间</td></tr><tr><td>通用 · 唤醒与退出</td><td>唤醒后不说话 / 只有噪声</td><td>超时退出、静音出字</td></tr></tbody></table></div><h3>③ 定价阶梯（全部是假设）与更新、售后边界</h3><p class="note">已知证据只有邻近品类：专业参考库模式如 SOOdesign 199 元 / 6,108（任务书已知数据，6,108 的具体口径未核实）。下表价格是待验证的假设。</p><div class="tw" tabindex="0" role="region" aria-label="表格 5，可横向滚动"><table class="ledger"><thead><tr><th>档位</th><th>内容</th><th>假设价</th><th>怎么验证</th></tr></thead><tbody><tr><td>个人版</td><td>6 个场景的用例表（CSV / 表格）+ 字段模板 + 测试音频制作方法</td><td>49–69 元</td><td>7 天内有人问价再挂价</td></tr><tr><td>团队授权版</td><td>个人版 + 团队内部使用和改写授权（10 人以内）+ 一年内的更新</td><td>299–499 元</td><td>先看是否有人问「团队能不能用」</td></tr><tr><td>含讲解版</td><td>团队版 + 1 次 60 分钟线上讲解，按买家项目挑重点用例</td><td>699–999 元</td><td>有团队版成交后再开</td></tr></tbody></table></div><ul><li>更新：每季度最多一次，增补场景或异常类型；已购版本不收回。</li><li>售后只管：文件打不开、字段含义解释、明显错字。</li><li>不管：替买家写项目专属用例、做测试执行、对买家产品的质量负责。</li><li>用例是检查清单，不是标准，也不保证产品通过任何认证；详情页要写明。</li></ul><h3>④ 7 天最小验证</h3><div class="tw" tabindex="0" role="region" aria-label="表格 6，可横向滚动"><table class="ledger"><thead><tr><th>天</th><th>做什么</th><th>产出</th></tr></thead><tbody><tr><td>D1</td><td>选 1 个场景（建议座舱导航），用生成器出完整用例，人工逐条改写</td><td>约 30 条用例的样例表</td></tr><tr><td>D2</td><td>补齐依据：哪些有实测、哪些是推断；造 10 段测试音频</td><td>带依据的样例表 + 音频说明</td></tr><tr><td>D3</td><td>写公开解读文章草稿：讲 3 个最容易漏的异常和怎么判定</td><td>文章草稿（由你本人发布）</td></tr><tr><td>D4–D6</td><td>你把样例发给熟悉的同行（座舱设计、产品、测试各 2–3 人），收集反馈</td><td>反馈记录（由你提供）</td></tr><tr><td>D7</td><td>复盘：哪些用例被说有用、哪些被说缺失、有没有人问价</td><td>数据表 + 下一步</td></tr></tbody></table></div><p>成功线和止损线都是建议值，可以按你的同行圈子大小调整。</p><div class="tw" tabindex="0" role="region" aria-label="表格 7，可横向滚动"><table class="ledger"><thead><tr><th>线</th><th>建议值</th><th>说明</th></tr></thead><tbody><tr><td>成功线</td><td>至少 5 位从业者给出具体反馈（指出缺失或可直接用的条目），且至少 2 人问完整版价格；或文章收藏 ≥ 50</td><td>满足就做个人版</td></tr><tr><td>止损线</td><td>有效反馈少于 2 条且没人问价</td><td>停手；样例表放进 HMI 作品集，作为异常流设计能力的证明</td></tr></tbody></table></div><h3>⑤ 3 条标题、样例结构、风险清单</h3><ol><li>座舱语音异常用例 30 条：误唤醒、打断、多人同说怎么判通过</li><li>语音 + 屏幕交互，最容易漏的 11 类异常（附可导出用例表）</li><li>静音也会被识别出字？用合成音频测了 189 段，整理成测试用例</li></ol><div class="tw" tabindex="0" role="region" aria-label="表格 8，可横向滚动"><table class="ledger"><thead><tr><th>样例段落</th><th>放什么</th></tr></thead><tbody><tr><td>开头</td><td>一个真实失败：静音输入被识别成一句话</td></tr><tr><td>覆盖矩阵</td><td>11 类异常 × 4 种模态组合的热力图</td></tr><tr><td>3 条样例用例</td><td>完整字段，各带依据</td></tr><tr><td>怎么用</td><td>评审时怎么对照、测试时怎么导入</td></tr><tr><td>边界</td><td>这是检查清单，不是行业标准</td></tr></tbody></table></div><ul><li>不引用公司内部规范：只用公开资料、本页实测和经验推断。</li><li>不冒充行业标准：页面和文件里都写「检查清单」，不写「标准」「规范认证」。</li><li>注明来源：每条用例带依据；引用的数值写出处（如 NHTSA 2 秒 / 12 秒引自方向 16 页面）。</li><li>不录制、不使用任何真人声音：测试音频全部用 espeak-ng 合成。</li><li>AI 生成的 3 张场景图只做页面示意，不进交付物。</li></ul><h3>需要你本人确认或提供</h3><ol><li>首个场景选座舱导航是否合适。</li><li>同行反馈：请你提供 5 位以上同行的意见（文字或截图），我不联系任何人。</li><li>定价假设是否接受；有没有同类参考库的价格截图可以替换。</li><li>文章由你本人发布；我只给草稿。</li><li>是否需要真实中文语音测试集（需要你提供有授权的数据）；本次中文合成音频可懂度低。</li></ol><p>建议下一步：先做 D1，把座舱导航场景的 30 条用例人工改一遍，再发给同行。</p><figure class="inline"><img data-img="desk" alt="AI 生成示意图：桌上打印的测试用例表格，红笔圈出几行" width="720" height="540" loading="lazy"><figcaption>示意图（AI 生成）：评审时对照用例表</figcaption></figure></section><section class="pg" id="salary"><header class="sh"><span class="no">02</span><div><h2>这套能力在 HMI 求职里值多少（四档，推断）</h2><p class="lead">没有可核验的招聘数据，下面的区间是推断，只用来排优先级；投递前请用招聘平台的实时岗位校准。</p></div></header><div class="tw" tabindex="0" role="region" aria-label="表格 9，可横向滚动"><table class="ledger"><thead><tr><th>档位</th><th>典型岗位</th><th>年薪区间（推断）</th><th>本方向能拿出的证据</th></tr></thead><tbody><tr><td>入门</td><td>交互设计（语音方向）、测试助理</td><td>12–20 万</td><td>一套带字段的异常用例表 + 生成器</td></tr><tr><td>中级</td><td>座舱语音交互设计师、语音测试工程师</td><td>20–35 万</td><td>用合成音频跑过 3 个开源工具的失败数据，用例判定可以数</td></tr><tr><td>资深</td><td>资深 HMI 交互 / 多模态交互设计</td><td>35–60 万</td><td>从风险出发排优先级、把置信度和语法限制的取舍写进设计</td></tr><tr><td>负责人</td><td>多模态交互或语音体验负责人</td><td>60 万以上</td><td>能把异常覆盖做成团队的评审和验收流程</td></tr></tbody></table></div><p class="note">座舱语音的真实条件（车内声学、麦克风阵列、方言分布）远比本页合成音频复杂；这里的数字只说明方法，不代表车上表现。</p></section><section class="pg" id="github"><header class="sh"><span class="no">03</span><div><h2>20 个 GitHub 项目：谁能接进用例集</h2><p class="lead">候选 30 个，按测试音频、识别、判定、用例四段筛选；每个都用工具核验了 Stars、许可和最新 commit。</p></div></header>
-<div class="unified"><h3>统一样题</h3><p>给一个语音 + 屏幕功能写出可执行的异常用例：选场景和模态 → 按异常类型展开 → 每条写前置、步骤、预期、可数的判定和优先级 → 用合成音频在开源 ASR / VAD 上找失败形态做依据 → 导出给评审和测试。</p>
-<div class="two"><div><h4>交付物</h4><ul><li>用例表（CSV / JSON）</li><li>覆盖矩阵（异常 × 模态组合）</li><li>测试音频生成脚本（无真人声音）</li><li>识别与 VAD 的失败样本记录</li><li>依据说明（实测 / 引用 / 推断）</li></ul></div>
-<div><h4>通过标准</h4><ol><li>判定条件可数或可计时</li><li>每类异常都有「应该什么都不做」的负样本</li><li>P0 覆盖误执行、驾驶和隐私</li><li>每条用例标依据</li><li>不引用内部规范、不自称标准</li></ol></div></div>
-<ul class="small"><li>查询方式：按测试音频（espeak-ng / audiomentations / pyroomacoustics）、识别（whisper.cpp / faster-whisper / Vosk / FunASR / sherpa-onnx）、VAD 与唤醒（Silero / WebRTC VAD / openWakeWord / Porcupine）、对话与打断（pipecat / livekit agents / Rasa / TEN）、用例与测试（xstate / Hypothesis / Cucumber / Playwright / axe / Kiwi / Allure）列候选，用 repo: 精确核验 Stars、许可证和归档状态，再用 listCommits 取最新 commit。</li><li>候选 30 个，实纳 20 个。排除 10 个：<ul><li>wiseman/py-webrtcvad：最后一次提交 2021-02-15；t3 对照用的是它的维护分支 webrtcvad-wheels（PyPI）</li><li>rhasspy/piper：已归档；而且它的声音模型来自真人录音，本方向不用真人声音</li><li>mozilla/DeepSpeech：已归档</li><li>kiwitcms/Kiwi：repo: 精确检索失败，Stars 和许可无法核验</li><li>rhasspy/wyoming：repo: 精确检索失败，Stars 和许可无法核验</li><li>openai/whisper：PyTorch 原版，与 whisper.cpp / faster-whisper 重复；本机 CPU 用 whisper.cpp</li><li>RasaHQ/rasa：完整对话平台，最后一次提交 2025-12-18，超出用例集范围</li><li>pyannote/pyannote-audio：预训练模型要在 Hugging Face 登录同意条款后用令牌下载，本次不读取凭据</li><li>allure-framework/allure2：测试报告工具，和本页 CSV / JSON 导出重复</li><li>TEN-framework/ten-framework：许可证 NOASSERTION，功能与 pipecat / livekit 重复</li></ul></li><li>评分：业务适配 40 + 协同 30 + 运行追踪恢复 20 + 维护许可 10；Stars 只在同分时排序。「协同」指能不能直接用上一步的产物；「追踪恢复」指能不能重跑、能不能定位到具体样本。</li></ul></div>
-<h3>加权得分</h3><div class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 556" role="img" aria-label="20 个项目加权得分" font-family="PingFang SC,Noto Sans SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif"><defs><pattern id="sgs" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#eef1f4" stroke-width=".5"/></pattern><pattern id="sgl" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="url(#sgs)"/><path d="M40 0H0V40" fill="none" stroke="#dfe4ea" stroke-width=".9"/></pattern></defs><rect width="760" height="556" fill="url(#sgl)"/><text x="240" y="27" font-size="12" text-anchor="end" fill="#111111" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">ggml-org/whisper.cpp</text><line x1="250" y1="22" x2="646" y2="22" stroke="#111111" stroke-width="1"/><circle cx="646" cy="22" r="6" fill="none" stroke="#d02020" stroke-width="2"/><text x="658" y="27" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">90</text><text x="240" y="53" font-size="12" text-anchor="end" fill="#111111" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">alphacep/vosk-api</text><line x1="250" y1="48" x2="642" y2="48" stroke="#111111" stroke-width="1"/><circle cx="642" cy="48" r="6" fill="none" stroke="#d02020" stroke-width="2"/><text x="654" y="53" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">89</text><text x="240" y="79" font-size="12" text-anchor="end" fill="#111111" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">snakers4/silero-vad</text><line x1="250" y1="74" x2="633" y2="74" stroke="#111111" stroke-width="1"/><circle cx="633" cy="74" r="6" fill="none" stroke="#d02020" stroke-width="2"/><text x="645" y="79" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">87</text><text x="240" y="105" font-size="12" text-anchor="end" fill="#111111" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">statelyai/xstate</text><line x1="250" y1="100" x2="606" y2="100" stroke="#111111" stroke-width="1"/><path d="M601 95L611 105M611 95L601 105" stroke="#1f4fd1" stroke-width="2"/><text x="618" y="105" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">81</text><text x="240" y="131" font-size="12" text-anchor="end" fill="#111111" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">k2-fsa/sherpa-onnx</text><line x1="250" y1="126" x2="606" y2="126" stroke="#111111" stroke-width="1"/><path d="M601 121L611 131M611 121L601 131" stroke="#1f4fd1" stroke-width="2"/><text x="618" y="131" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">81</text><text x="240" y="157" font-size="12" text-anchor="end" fill="#111111" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">microsoft/playwright</text><line x1="250" y1="152" x2="602" y2="152" stroke="#111111" stroke-width="1"/><circle cx="602" cy="152" r="6" fill="none" stroke="#d02020" stroke-width="2"/><text x="614" y="157" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">80</text><text x="240" y="183" font-size="12" text-anchor="end" fill="#111111" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">pipecat-ai/pipecat</text><line x1="250" y1="178" x2="593" y2="178" stroke="#111111" stroke-width="1"/><path d="M588 173L598 183M598 173L588 183" stroke="#1f4fd1" stroke-width="2"/><text x="605" y="183" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">78</text><text x="240" y="209" font-size="12" text-anchor="end" fill="#111111" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">livekit/agents</text><line x1="250" y1="204" x2="593" y2="204" stroke="#111111" stroke-width="1"/><path d="M588 199L598 209M598 199L588 209" stroke="#1f4fd1" stroke-width="2"/><text x="605" y="209" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">78</text><text x="240" y="235" font-size="12" text-anchor="end" fill="#111111" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">espeak-ng/espeak-ng</text><line x1="250" y1="230" x2="589" y2="230" stroke="#111111" stroke-width="1"/><circle cx="589" cy="230" r="6" fill="none" stroke="#d02020" stroke-width="2"/><text x="601" y="235" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">77</text><text x="240" y="261" font-size="12" text-anchor="end" fill="#111111" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">modelscope/FunASR</text><line x1="250" y1="256" x2="584" y2="256" stroke="#111111" stroke-width="1"/><path d="M579 251L589 261M589 251L579 261" stroke="#1f4fd1" stroke-width="2"/><text x="596" y="261" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">76</text><text x="240" y="287" font-size="12" text-anchor="end" fill="#111111" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">SYSTRAN/faster-whisper</text><line x1="250" y1="282" x2="580" y2="282" stroke="#111111" stroke-width="1"/><path d="M575 277L585 287M585 277L575 287" stroke="#1f4fd1" stroke-width="2"/><text x="592" y="287" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">75</text><text x="240" y="313" font-size="12" text-anchor="end" fill="#111111" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">cucumber/cucumber-js</text><line x1="250" y1="308" x2="580" y2="308" stroke="#111111" stroke-width="1"/><path d="M575 303L585 313M585 303L575 313" stroke="#1f4fd1" stroke-width="2"/><text x="592" y="313" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">75</text><text x="240" y="339" font-size="12" text-anchor="end" fill="#111111" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">iver56/audiomentations</text><line x1="250" y1="334" x2="576" y2="334" stroke="#111111" stroke-width="1"/><path d="M571 329L581 339M581 329L571 339" stroke="#1f4fd1" stroke-width="2"/><text x="588" y="339" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">74</text><text x="240" y="365" font-size="12" text-anchor="end" fill="#111111" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">jitsi/jiwer</text><line x1="250" y1="360" x2="576" y2="360" stroke="#111111" stroke-width="1"/><path d="M571 355L581 365M581 355L571 365" stroke="#1f4fd1" stroke-width="2"/><text x="588" y="365" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">74</text><text x="240" y="391" font-size="12" text-anchor="end" fill="#111111" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">HypothesisWorks/hypothesis</text><line x1="250" y1="386" x2="562" y2="386" stroke="#111111" stroke-width="1"/><path d="M557 381L567 391M567 381L557 391" stroke="#1f4fd1" stroke-width="2"/><text x="574" y="391" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">71</text><text x="240" y="417" font-size="12" text-anchor="end" fill="#111111" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">dequelabs/axe-core</text><line x1="250" y1="412" x2="562" y2="412" stroke="#111111" stroke-width="1"/><circle cx="562" cy="412" r="6" fill="none" stroke="#d02020" stroke-width="2"/><text x="574" y="417" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">71</text><text x="240" y="443" font-size="12" text-anchor="end" fill="#111111" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">LCAV/pyroomacoustics</text><line x1="250" y1="438" x2="558" y2="438" stroke="#111111" stroke-width="1"/><path d="M553 433L563 443M563 433L553 443" stroke="#1f4fd1" stroke-width="2"/><text x="570" y="443" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">70</text><text x="240" y="469" font-size="12" text-anchor="end" fill="#111111" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">dscripka/openWakeWord</text><line x1="250" y1="464" x2="549" y2="464" stroke="#111111" stroke-width="1"/><path d="M544 459L554 469M554 459L544 469" stroke="#1f4fd1" stroke-width="2"/><text x="561" y="469" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">68</text><text x="240" y="495" font-size="12" text-anchor="end" fill="#111111" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">speechbrain/speechbrain</text><line x1="250" y1="490" x2="545" y2="490" stroke="#111111" stroke-width="1"/><path d="M540 485L550 495M550 485L540 495" stroke="#1f4fd1" stroke-width="2"/><text x="557" y="495" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">67</text><text x="240" y="521" font-size="12" text-anchor="end" fill="#111111" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">Picovoice/porcupine</text><line x1="250" y1="516" x2="532" y2="516" stroke="#111111" stroke-width="1"/><path d="M532 510L538 520L526 520Z" fill="none" stroke="#111111" stroke-width="1.8"/><text x="544" y="521" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">64</text><g font-size="11" fill="#555a60"><circle cx="256" cy="544" r="5" fill="none" stroke="#d02020" stroke-width="2"/><text x="266" y="548">实测通过</text><path d="M346 539L351 547L341 547Z" fill="none" stroke="#111111" stroke-width="1.8"/><text x="356" y="548">实测受限</text><path d="M432 540L440 548M440 540L432 548" stroke="#1f4fd1" stroke-width="2"/><text x="446" y="548">文档核验</text></g></svg></div>
-<h3>排名总表</h3>
-<div class="tw" tabindex="0" role="region" aria-label="表格 10，可横向滚动"><table class="ledger dense"><thead><tr><th class="n">#</th><th>项目</th><th>commit</th><th>得分</th><th>状态</th><th>核心机制</th></tr></thead><tbody><tr class="hot"><td class="n">01</td><td><a href="#r01">ggml-org/whisper.cpp</a><br><span class="small">★56,176 · MIT</span></td><td class="mono">c331e9c<br><span class="small">2026-12-11</span></td><td class="mono"><b>90</b></td><td><span class="st st-ok">实测通过</span></td><td>Whisper 模型的 C/C++ 推理，CPU 上离线跑，可输出每个 token 的概率</td></tr><tr class="hot"><td class="n">02</td><td><a href="#r02">alphacep/vosk-api</a><br><span class="small">★15,326 · Apache-2.0</span></td><td class="mono">62eff59<br><span class="small">2026-12-15</span></td><td class="mono"><b>89</b></td><td><span class="st st-ok">实测通过</span></td><td>Kaldi 小模型离线识别，支持词级置信度和限定语法（只认指定的句子）</td></tr><tr class="hot"><td class="n">03</td><td><a href="#r03">snakers4/silero-vad</a><br><span class="small">★10,914 · MIT</span></td><td class="mono">446da2a<br><span class="small">2026-11-26</span></td><td class="mono"><b>87</b></td><td><span class="st st-ok">实测通过</span></td><td>小型神经网络语音活动检测，ONNX 模型，32 ms 一帧给出说话概率</td></tr><tr class=""><td class="n">04</td><td><a href="#r04">statelyai/xstate</a><br><span class="small">★30,658 · MIT</span></td><td class="mono">3d47cfc<br><span class="small">2026-12-16</span></td><td class="mono"><b>81</b></td><td><span class="st st-doc">文档核验</span></td><td>状态机与状态图库，可以从状态图生成测试路径</td></tr><tr class=""><td class="n">05</td><td><a href="#r05">k2-fsa/sherpa-onnx</a><br><span class="small">★16,667 · Apache-2.0</span></td><td class="mono">543a4ad<br><span class="small">2026-12-16</span></td><td class="mono"><b>81</b></td><td><span class="st st-doc">文档核验</span></td><td>基于 ONNX 的离线语音识别、唤醒词、VAD、TTS 一体工具包，支持车机常见的 ARM 平台</td></tr><tr class=""><td class="n">06</td><td><a href="#r06">microsoft/playwright</a><br><span class="small">★102,684 · Apache-2.0</span></td><td class="mono">49c7076<br><span class="small">2026-12-17</span></td><td class="mono"><b>80</b></td><td><span class="st st-ok">实测通过</span></td><td>浏览器自动化测试</td></tr><tr class=""><td class="n">07</td><td><a href="#r07">pipecat-ai/pipecat</a><br><span class="small">★17,859 · BSD-2-Clause</span></td><td class="mono">eaaf81a<br><span class="small">2026-12-17</span></td><td class="mono"><b>78</b></td><td><span class="st st-doc">文档核验</span></td><td>实时语音智能体框架，内置打断（barge-in）和轮次处理</td></tr><tr class=""><td class="n">08</td><td><a href="#r08">livekit/agents</a><br><span class="small">★15,612 · Apache-2.0</span></td><td class="mono">51bd828<br><span class="small">2026-12-16</span></td><td class="mono"><b>78</b></td><td><span class="st st-doc">文档核验</span></td><td>实时语音智能体框架，带轮次检测（turn detection）</td></tr><tr class=""><td class="n">09</td><td><a href="#r09">espeak-ng/espeak-ng</a><br><span class="small">★7,114 · GPL-3.0</span></td><td class="mono">fe4ad0a<br><span class="small">2026-12-15</span></td><td class="mono"><b>77</b></td><td><span class="st st-ok">实测通过</span></td><td>共振峰语音合成，不基于真人录音</td></tr><tr class=""><td class="n">10</td><td><a href="#r10">modelscope/FunASR</a><br><span class="small">★21,325 · MIT</span></td><td class="mono">dcaf47a<br><span class="small">2026-12-16</span></td><td class="mono"><b>76</b></td><td><span class="st st-doc">文档核验</span></td><td>中文语音识别工具包，含 VAD、标点、热词</td></tr><tr class=""><td class="n">11</td><td><a href="#r11">SYSTRAN/faster-whisper</a><br><span class="small">★27,558 · MIT</span></td><td class="mono">6cb639e<br><span class="small">2026-11-12</span></td><td class="mono"><b>75</b></td><td><span class="st st-doc">文档核验</span></td><td>基于 CTranslate2 的 Whisper 推理，带内置 VAD 过滤</td></tr><tr class=""><td class="n">12</td><td><a href="#r12">cucumber/cucumber-js</a><br><span class="small">★5,418 · MIT</span></td><td class="mono">93a755b<br><span class="small">2026-12-16</span></td><td class="mono"><b>75</b></td><td><span class="st st-doc">文档核验</span></td><td>Gherkin（Given/When/Then）格式的可执行用例</td></tr><tr class=""><td class="n">13</td><td><a href="#r13">iver56/audiomentations</a><br><span class="small">★2,335 · MIT</span></td><td class="mono">25f1dbf<br><span class="small">2026-12-14</span></td><td class="mono"><b>74</b></td><td><span class="st st-doc">文档核验</span></td><td>音频增强：加噪声、变速、混响等</td></tr><tr class=""><td class="n">14</td><td><a href="#r14">jitsi/jiwer</a><br><span class="small">★955 · Apache-2.0</span></td><td class="mono">2227002<br><span class="small">2026-04-16</span></td><td class="mono"><b>74</b></td><td><span class="st st-doc">文档核验</span></td><td>计算词错误率 / 字错误率的 Python 库</td></tr><tr class=""><td class="n">15</td><td><a href="#r15">HypothesisWorks/hypothesis</a><br><span class="small">★9,413 · NOASSERTION</span></td><td class="mono">f4c37ac<br><span class="small">2026-12-16</span></td><td class="mono"><b>71</b></td><td><span class="st st-doc">文档核验</span></td><td>基于属性的测试：自动生成大量输入找反例</td></tr><tr class=""><td class="n">16</td><td><a href="#r16">dequelabs/axe-core</a><br><span class="small">★8,031 · MPL-2.0</span></td><td class="mono">2c38c3e<br><span class="small">2026-12-15</span></td><td class="mono"><b>71</b></td><td><span class="st st-ok">实测通过</span></td><td>网页可访问性自动检查</td></tr><tr class=""><td class="n">17</td><td><a href="#r17">LCAV/pyroomacoustics</a><br><span class="small">★2,031 · MIT</span></td><td class="mono">269dd9e<br><span class="small">2026-12-15</span></td><td class="mono"><b>70</b></td><td><span class="st st-doc">文档核验</span></td><td>房间声学仿真，可以模拟多声源、混响和麦克风阵列</td></tr><tr class=""><td class="n">18</td><td><a href="#r18">dscripka/openWakeWord</a><br><span class="small">★3,023 · Apache-2.0</span></td><td class="mono">368c037<br><span class="small">2025-12-30</span></td><td class="mono"><b>68</b></td><td><span class="st st-doc">文档核验</span></td><td>开源唤醒词检测，可自训练唤醒词</td></tr><tr class=""><td class="n">19</td><td><a href="#r19">speechbrain/speechbrain</a><br><span class="small">★11,986 · Apache-2.0</span></td><td class="mono">c672b66<br><span class="small">2026-11-25</span></td><td class="mono"><b>67</b></td><td><span class="st st-doc">文档核验</span></td><td>语音工具包，含说话人识别、分离</td></tr><tr class=""><td class="n">20</td><td><a href="#r20">Picovoice/porcupine</a><br><span class="small">★5,034 · Apache-2.0</span></td><td class="mono">08a4933<br><span class="small">2026-12-16</span></td><td class="mono"><b>64</b></td><td><span class="st st-lim">实测受限</span></td><td>商用唤醒词引擎，提供开源 SDK</td></tr></tbody></table></div>
-<h3>三分支总图：做一轮异常用例</h3>
-<div class="branch" id="branch"><div class="tabs" role="tablist" aria-label="分支">
-<button class="on" data-b="n" role="tab" aria-selected="true">正常执行</button><button data-b="t" role="tab" aria-selected="false">工具结果不可信</button><button data-b="r" role="tab" aria-selected="false">评审退回</button></div>
-<div class="tabs"><button class="step" id="stepBtn" type="button">逐步播放 ▸</button></div>
-<div class="svgwrap" tabindex="0" role="region" aria-label="三分支图，可横向滚动"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" role="img" aria-label="正常执行 / 工具结果不可信 / 评审退回 三分支总图" class="branch-svg" font-family="PingFang SC,Noto Sans SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif"><defs><pattern id="gs" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#eef1f4" stroke-width=".5"/></pattern><pattern id="gl" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="url(#gs)"/><path d="M40 0H0V40" fill="none" stroke="#dfe4ea" stroke-width=".9"/></pattern></defs><rect width="960" height="340" fill="url(#gl)"/><line class="e n t r" data-a="in" data-b="gen" x1="140" y1="170" x2="170" y2="170" stroke="#9aa3ad" stroke-width="2"/><line class="e n t r" data-a="gen" data-b="aud" x1="290" y1="170" x2="320" y2="170" stroke="#9aa3ad" stroke-width="2"/><line class="e n t r" data-a="aud" data-b="run" x1="440" y1="170" x2="470" y2="170" stroke="#9aa3ad" stroke-width="2"/><line class="e n r" data-a="run" data-b="chk" x1="590" y1="170" x2="620" y2="170" stroke="#9aa3ad" stroke-width="2"/><line class="e n t r" data-a="chk" data-b="out" x1="740" y1="170" x2="800" y2="170" stroke="#9aa3ad" stroke-width="2"/><line class="e t" data-a="run" data-b="neg" x1="530" y1="150" x2="530" y2="80" stroke="#9aa3ad" stroke-width="2"/><line class="e t" data-a="neg" data-b="chk" x1="590" y1="60" x2="680" y2="150" stroke="#9aa3ad" stroke-width="2"/><line class="e r" data-a="chk" data-b="regen" x1="680" y1="190" x2="680" y2="270" stroke="#9aa3ad" stroke-width="2"/><line class="e r" data-a="regen" data-b="out" x1="740" y1="290" x2="860" y2="190" stroke="#9aa3ad" stroke-width="2"/><g class="nd" data-n="in"><rect x="20" y="150" width="120" height="40" fill="#fff" stroke="#111111" stroke-width="1.3"/><text x="80" y="167" font-size="11" text-anchor="middle" fill="#111111" font-weight="700">选场景</text><text x="80" y="182" font-size="11.5" text-anchor="middle" fill="#111111" font-weight="400">模态与异常</text></g><g class="nd" data-n="gen"><rect x="170" y="150" width="120" height="40" fill="#fff" stroke="#111111" stroke-width="1.3"/><text x="230" y="167" font-size="11" text-anchor="middle" fill="#111111" font-weight="700">生成用例</text><text x="230" y="182" font-size="11.5" text-anchor="middle" fill="#111111" font-weight="400">前置·步骤·判定</text></g><g class="nd" data-n="aud"><rect x="320" y="150" width="120" height="40" fill="#fff" stroke="#111111" stroke-width="1.3"/><text x="380" y="167" font-size="11" text-anchor="middle" fill="#111111" font-weight="700">合成音频</text><text x="380" y="182" font-size="11.5" text-anchor="middle" fill="#111111" font-weight="400">espeak-ng 无真人</text></g><g class="nd" data-n="run"><rect x="470" y="150" width="120" height="40" fill="#fff" stroke="#111111" stroke-width="1.3"/><text x="530" y="167" font-size="11" text-anchor="middle" fill="#111111" font-weight="700">跑工具</text><text x="530" y="182" font-size="11.5" text-anchor="middle" fill="#111111" font-weight="400">ASR + VAD</text></g><g class="nd" data-n="chk"><rect x="620" y="150" width="120" height="40" fill="#fff" stroke="#111111" stroke-width="1.3"/><text x="680" y="167" font-size="11" text-anchor="middle" fill="#111111" font-weight="700">按判定计数</text><text x="680" y="182" font-size="11.5" text-anchor="middle" fill="#111111" font-weight="400">执行次数等</text></g><g class="nd" data-n="out"><rect x="800" y="150" width="120" height="40" fill="#fff" stroke="#111111" stroke-width="1.3"/><text x="860" y="167" font-size="11" text-anchor="middle" fill="#111111" font-weight="700">人审后导出</text><text x="860" y="182" font-size="11.5" text-anchor="middle" fill="#111111" font-weight="400">CSV · JSON</text></g><g class="nd" data-n="neg"><rect x="470" y="40" width="120" height="40" fill="#fff" stroke="#111111" stroke-width="1.3"/><text x="530" y="57" font-size="11" text-anchor="middle" fill="#111111" font-weight="700">补负样本</text><text x="530" y="72" font-size="11.5" text-anchor="middle" fill="#111111" font-weight="400">静音·噪声·嘈杂</text></g><g class="nd" data-n="regen"><rect x="620" y="270" width="120" height="40" fill="#fff" stroke="#111111" stroke-width="1.3"/><text x="680" y="287" font-size="11" text-anchor="middle" fill="#111111" font-weight="700">只改这一条</text><text x="680" y="302" font-size="11.5" text-anchor="middle" fill="#111111" font-weight="400">再判一次</text></g></svg></div>
-<p id="branchNote" class="note" aria-live="polite"></p></div>
-<h3>Top 3 试跑结果（另补测合成器和生成器）</h3>
-<div class="tw" tabindex="0" role="region" aria-label="表格 11，可横向滚动"><table class="ledger"><thead><tr><th class="n">#</th><th>项目</th><th>做了什么</th><th>结果</th></tr></thead><tbody>
-<tr><td class="n">01</td><td>ggml-org/whisper.cpp（whisper.cpp c331e9c 2026-12-11 12:43:48 +0100 / ggml-base）</td><td>本机编译 whisper-cli，CPU 8 线程，对 189 段合成音频逐条识别，记录文字和 token 概率，算 WER / CER</td><td><span class="st st-ok">实测通过</span> 9 段静音 / 路噪 / 合成嘈杂声 9/9 输出了文字（如「你不想要我」）。英文：干净 0.294、0 dB 0.458、两人同说 0.86；两人同说时平均 token 概率 0.722，比干净音频（0.707）还高。中位耗时 0.62 s / 段。</td></tr>
-<tr><td class="n">02</td><td>alphacep/vosk-api（vosk）</td><td>中英小模型，每段跑两遍：自由识别（带词级置信度）和限定指令语法；扫描置信度门槛</td><td><span class="st st-ok">实测通过</span> 英文 0 dB 路噪：自由识别 WER 0.944，限定语法 0.042（8/10 完全正确）。置信度 ≥0.9 的 21 条中 16 条有错字。半句音频在限定语法下 1/10 被识别成完整指令。负样本：自由识别 10/18 出字，限定语法 2/18 出了指令词。</td></tr>
-<tr><td class="n">03</td><td>snakers4/silero-vad（silero-vad (ONNX, onnxruntime 1.32.0) + webrtcvad-wheels mode 3）</td><td>Silero ONNX 模型逐帧判断有没有人说话，对照 WebRTC VAD（mode 3）；记录语音起点和误判</td><td><span class="st st-ok">实测通过</span> 纯路噪：Silero 0/3、WebRTC 3/3 判成语音（WebRTC 在路噪里 0.918 的帧都算语音）；合成嘈杂人声两者都是 3/3。干净音频起点中位 Silero 0.48 s、WebRTC 0.45 s（真实起点 0.40 s）；静音两者都是 0/3。</td></tr>
-<tr><td class="n">+</td><td>espeak-ng · 本页生成器（Playwright + axe-core）</td><td>espeak-ng 合成全部测试音频；生成器：用例数与独立计算对照、CSV / JSON 导出解析、筛选、键盘、手机宽度、Web Speech 接口探测</td><td><span class="st st-ok">实测通过</span> 189 段音频；生成器 20/20；axe 违规：critical 0、serious 0、moderate 0、minor 0。Web Speech：无头 Chrome 里接口存在：识别 有、合成 有，可用语音包 0 个；本页不开麦克风（getUserMedia / start 调用 0 次），所以没有用它做识别，记为受限。</td></tr>
-</tbody></table></div>
-<figure class="agfig"><img src="media/audiogram-en.svg" alt="英文合成音频识别错误率：whisper.cpp 和 Vosk 自由识别在两人同说、快语速、半句时最差；限定语法在噪声下接近 0" width="760" height="380"><figcaption>证据图（英文，听力图画法：越往下越差）。中文版见 media/audiogram-zh.svg。</figcaption></figure>
-<p class="note">最值得移植的一项机制：<b>负样本先行</b>。每类异常先写「这时候系统应该什么都不做」的用例，再写正常的识别用例。这次静音和噪声喂给 whisper.cpp 9/9 出了字，Vosk 自由识别 10/18 出字，WebRTC VAD 把路噪当人声；只测「说了能不能识别」发现不了这些。座舱语音的待唤醒、聆听超时、旁人聊天，都可以先用空输入测一遍。</p>
-<h3>逐项图解与试跑指令</h3><div class="cards"><article class="card" id="r01"><img src="diagrams/repo-01.svg" alt="ggml-org/whisper.cpp 在用例集流程中的位置：音频：— / 识别：离线识别 + token 概率 / 判定：静音出字、概率不可靠 / 用例：误唤醒、超时、低置信的证据" width="720" height="300" loading="lazy"><dl><dt>仓库</dt><dd><a href="https://github.com/ggml-org/whisper.cpp">github.com/ggml-org/whisper.cpp</a> · <a href="https://github.com/ggml-org/whisper.cpp/commit/c331e9ca30b539cb5104150cabd654b6d6cd011c">commit c331e9c</a></dd><dt>核心机制</dt><dd>Whisper 模型的 C/C++ 推理，CPU 上离线跑，可输出每个 token 的概率</dd><dt>能借给用例集什么</dt><dd>给「误唤醒、超时、噪声、多人同说」几类用例找真实的失败样子：静音也会出字、两人同说概率反而更高</dd><dt>证据</dt><dd>t1：本机编译 commit c331e9c，ggml-base 模型，189 段合成音频；9 段静音 / 路噪 / 合成嘈杂声 9/9 输出了文字；英文两人同说词错误率 0.86，平均 token 概率 0.722（干净音频 0.707）</dd><dt>试跑指令</dt><dd><code>cmake -B build &amp;&amp; cmake --build build --target whisper-cli &amp;&amp; python t1_whisper.py</code></dd></dl></article><article class="card" id="r02"><img src="diagrams/repo-02.svg" alt="alphacep/vosk-api 在用例集流程中的位置：音频：— / 识别：自由识别 vs 限定语法 / 判定：置信度门槛扫描 / 用例：噪声、低置信、打断的证据" width="720" height="300" loading="lazy"><dl><dt>仓库</dt><dd><a href="https://github.com/alphacep/vosk-api">github.com/alphacep/vosk-api</a> · <a href="https://github.com/alphacep/vosk-api/commit/62eff59f481bed86f32c16f0b5748902fee6a8f6">commit 62eff59</a></dd><dt>核心机制</dt><dd>Kaldi 小模型离线识别，支持词级置信度和限定语法（只认指定的句子）</dd><dt>能借给用例集什么</dt><dd>限定指令语法和置信度门槛的对照数据：语法让噪声下的指令识别好很多，置信度当门槛基本无效</dd><dt>证据</dt><dd>t2：英文 0 dB 路噪下限定语法 8/10 完全正确（自由识别 0/10）；置信度 ≥0.9 的 21 条里 16 条有错字；半句音频 1/10 被补成完整指令</dd><dt>试跑指令</dt><dd><code>pip install vosk &amp;&amp; python t2_vosk.py</code></dd></dl></article><article class="card" id="r03"><img src="diagrams/repo-03.svg" alt="snakers4/silero-vad 在用例集流程中的位置：音频：— / 识别：语音活动检测 / 判定：起点延迟、噪声误判 / 用例：超时、打断、误唤醒的证据" width="720" height="300" loading="lazy"><dl><dt>仓库</dt><dd><a href="https://github.com/snakers4/silero-vad">github.com/snakers4/silero-vad</a> · <a href="https://github.com/snakers4/silero-vad/commit/446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4">commit 446da2a</a></dd><dt>核心机制</dt><dd>小型神经网络语音活动检测，ONNX 模型，32 ms 一帧给出说话概率</dd><dt>能借给用例集什么</dt><dd>超时、打断、误唤醒用例里「有没有人在说话」这一步的依据；和 WebRTC VAD 对比路噪误判</dd><dt>证据</dt><dd>t3：纯路噪 0/3 被判成语音（WebRTC VAD 3/3）；合成嘈杂人声 3/3 被判成语音；干净音频起点中位 0.48 s（真实起点 0.40 s）</dd><dt>试跑指令</dt><dd><code>pip install onnxruntime &amp;&amp; python t3_vad.py</code></dd></dl></article><article class="card" id="r04"><img src="diagrams/repo-04.svg" alt="statelyai/xstate 在用例集流程中的位置：音频：— / 识别：— / 判定：状态覆盖 / 用例：状态图生成路径" width="720" height="300" loading="lazy"><dl><dt>仓库</dt><dd><a href="https://github.com/statelyai/xstate">github.com/statelyai/xstate</a> · <a href="https://github.com/statelyai/xstate/commit/3d47cfc2016098a8034de5ab6cd3f0152a8a50a1">commit 3d47cfc</a></dd><dt>核心机制</dt><dd>状态机与状态图库，可以从状态图生成测试路径</dd><dt>能借给用例集什么</dt><dd>把语音交互画成状态机（待唤醒 / 聆听 / 理解 / 确认 / 执行 / 播报），每条边都应有用例覆盖</dd><dt>证据</dt><dd>读文档；本次未运行（方向 07 已用过状态机思路）</dd><dt>试跑指令</dt><dd><code>npm i xstate @xstate/graph</code></dd></dl></article><article class="card" id="r05"><img src="diagrams/repo-05.svg" alt="k2-fsa/sherpa-onnx 在用例集流程中的位置：音频：— / 识别：流式识别与唤醒词 / 判定：— / 用例：设备端复现" width="720" height="300" loading="lazy"><dl><dt>仓库</dt><dd><a href="https://github.com/k2-fsa/sherpa-onnx">github.com/k2-fsa/sherpa-onnx</a> · <a href="https://github.com/k2-fsa/sherpa-onnx/commit/543a4ad07775f3bfc20ff17610848a23c19eba9f">commit 543a4ad</a></dd><dt>核心机制</dt><dd>基于 ONNX 的离线语音识别、唤醒词、VAD、TTS 一体工具包，支持车机常见的 ARM 平台</dd><dt>能借给用例集什么</dt><dd>如果要在设备端复现用例，它能把唤醒、VAD、识别串在一起</dd><dt>证据</dt><dd>读 README 和示例；本次未运行</dd><dt>试跑指令</dt><dd><code>pip install sherpa-onnx</code></dd></dl></article><article class="card" id="r06"><img src="diagrams/repo-06.svg" alt="microsoft/playwright 在用例集流程中的位置：音频：— / 识别：— / 判定：页面自动化测试 / 用例：生成器验收" width="720" height="300" loading="lazy"><dl><dt>仓库</dt><dd><a href="https://github.com/microsoft/playwright">github.com/microsoft/playwright</a> · <a href="https://github.com/microsoft/playwright/commit/49c7076289af188b76fdd4a7e9c54f3d1d6312a8">commit 49c7076</a></dd><dt>核心机制</dt><dd>浏览器自动化测试</dd><dt>能借给用例集什么</dt><dd>测本页用例生成器：生成数量、导出文件、键盘和手机宽度</dd><dt>证据</dt><dd>t4：用例数与独立计算一致、CSV/JSON 导出可解析、手机宽度、Web Speech 接口探测（见 t4_out.json）</dd><dt>试跑指令</dt><dd><code>npm i playwright-core &amp;&amp; node t4_tool.mjs</code></dd></dl></article><article class="card" id="r07"><img src="diagrams/repo-07.svg" alt="pipecat-ai/pipecat 在用例集流程中的位置：音频：— / 识别：流式管线 / 判定：打断处理 / 用例：打断" width="720" height="300" loading="lazy"><dl><dt>仓库</dt><dd><a href="https://github.com/pipecat-ai/pipecat">github.com/pipecat-ai/pipecat</a> · <a href="https://github.com/pipecat-ai/pipecat/commit/eaaf81a7d56a4fdc7549221a96ecba3c67beb292">commit eaaf81a</a></dd><dt>核心机制</dt><dd>实时语音智能体框架，内置打断（barge-in）和轮次处理</dd><dt>能借给用例集什么</dt><dd>打断类用例的工程参照：播报中检测到用户说话就停止 TTS</dd><dt>证据</dt><dd>读文档；本次未运行</dd><dt>许可</dt><dd>BSD-2-Clause</dd><dt>试跑指令</dt><dd><code>pip install pipecat-ai</code></dd></dl></article><article class="card" id="r08"><img src="diagrams/repo-08.svg" alt="livekit/agents 在用例集流程中的位置：音频：— / 识别：流式 / 判定：轮次检测 / 用例：超时、打断" width="720" height="300" loading="lazy"><dl><dt>仓库</dt><dd><a href="https://github.com/livekit/agents">github.com/livekit/agents</a> · <a href="https://github.com/livekit/agents/commit/51bd828824574455085a8fe03d6c68821cb71ba1">commit 51bd828</a></dd><dt>核心机制</dt><dd>实时语音智能体框架，带轮次检测（turn detection）</dd><dt>能借给用例集什么</dt><dd>「用户说完了没有」的判断会直接影响超时和打断用例</dd><dt>证据</dt><dd>读文档；本次未运行</dd><dt>试跑指令</dt><dd><code>pip install livekit-agents</code></dd></dl></article><article class="card" id="r09"><img src="diagrams/repo-09.svg" alt="espeak-ng/espeak-ng 在用例集流程中的位置：音频：共振峰合成 / 识别：— / 判定：— / 用例：测试音频来源" width="720" height="300" loading="lazy"><dl><dt>仓库</dt><dd><a href="https://github.com/espeak-ng/espeak-ng">github.com/espeak-ng/espeak-ng</a> · <a href="https://github.com/espeak-ng/espeak-ng/commit/fe4ad0aa63a91d1ba3b90bb634e6aead00cd8aba">commit fe4ad0a</a></dd><dt>核心机制</dt><dd>共振峰语音合成，不基于真人录音</dd><dt>能借给用例集什么</dt><dd>生成测试音频，不录、不用任何真人声音；同一句话可以改语速、音高，批量出样本</dd><dt>证据</dt><dd>t0：生成 189 段（中英各 10 条指令 × 9 种条件 + 9 段负样本）；英文合成能被识别，中文合成可懂度低（whisper 干净音频字错误率 0.73），中文结论只作参考</dd><dt>许可</dt><dd>GPL-3.0；只调用命令行生成音频，不分发它的代码</dd><dt>试跑指令</dt><dd><code>apt install espeak-ng &amp;&amp; python t0_synth.py</code></dd></dl></article><article class="card" id="r10"><img src="diagrams/repo-10.svg" alt="modelscope/FunASR 在用例集流程中的位置：音频：— / 识别：中文识别 + 热词 / 判定：— / 用例：方言、噪声" width="720" height="300" loading="lazy"><dl><dt>仓库</dt><dd><a href="https://github.com/modelscope/FunASR">github.com/modelscope/FunASR</a> · <a href="https://github.com/modelscope/FunASR/commit/dcaf47aef68d58aeb5496e8a072955b4bbf907e7">commit dcaf47a</a></dd><dt>核心机制</dt><dd>中文语音识别工具包，含 VAD、标点、热词</dd><dt>能借给用例集什么</dt><dd>中文用例的识别侧对照；本次中文合成音频可懂度低，换真实中文测试集时用</dd><dt>证据</dt><dd>读 README；本次未运行</dd><dt>试跑指令</dt><dd><code>pip install funasr</code></dd></dl></article><article class="card" id="r11"><img src="diagrams/repo-11.svg" alt="SYSTRAN/faster-whisper 在用例集流程中的位置：音频：— / 识别：Whisper + VAD 过滤 / 判定：— / 用例：误唤醒" width="720" height="300" loading="lazy"><dl><dt>仓库</dt><dd><a href="https://github.com/SYSTRAN/faster-whisper">github.com/SYSTRAN/faster-whisper</a> · <a href="https://github.com/SYSTRAN/faster-whisper/commit/6cb639e70786aea42b9233006ae60eaf07190bdb">commit 6cb639e</a></dd><dt>核心机制</dt><dd>基于 CTranslate2 的 Whisper 推理，带内置 VAD 过滤</dd><dt>能借给用例集什么</dt><dd>内置 VAD 过滤，可以直接拿 t1 的静音出字样本做对照</dd><dt>证据</dt><dd>读 README；本次未运行</dd><dt>试跑指令</dt><dd><code>pip install faster-whisper</code></dd></dl></article><article class="card" id="r12"><img src="diagrams/repo-12.svg" alt="cucumber/cucumber-js 在用例集流程中的位置：音频：— / 识别：— / 判定：可执行规格 / 用例：Gherkin 格式" width="720" height="300" loading="lazy"><dl><dt>仓库</dt><dd><a href="https://github.com/cucumber/cucumber-js">github.com/cucumber/cucumber-js</a> · <a href="https://github.com/cucumber/cucumber-js/commit/93a755be31d4914202322d1e4e9b5caabb5a2cf0">commit 93a755b</a></dd><dt>核心机制</dt><dd>Gherkin（Given/When/Then）格式的可执行用例</dd><dt>能借给用例集什么</dt><dd>导出的用例可以改写成 Given 前置 / When 步骤 / Then 判定，让测试工程师直接接</dd><dt>证据</dt><dd>读文档；本次未运行</dd><dt>试跑指令</dt><dd><code>npm i @cucumber/cucumber</code></dd></dl></article><article class="card" id="r13"><img src="diagrams/repo-13.svg" alt="iver56/audiomentations 在用例集流程中的位置：音频：加噪 / 变速 / 识别：— / 判定：— / 用例：噪声条件" width="720" height="300" loading="lazy"><dl><dt>仓库</dt><dd><a href="https://github.com/iver56/audiomentations">github.com/iver56/audiomentations</a> · <a href="https://github.com/iver56/audiomentations/commit/25f1dbf3570359865289fdb3ef716ad2895d7099">commit 25f1dbf</a></dd><dt>核心机制</dt><dd>音频增强：加噪声、变速、混响等</dd><dt>能借给用例集什么</dt><dd>批量造噪声、变速条件的现成工具；本页用 numpy 自己生成路噪</dd><dt>证据</dt><dd>已安装，未调用</dd><dt>试跑指令</dt><dd><code>pip install audiomentations</code></dd></dl></article><article class="card" id="r14"><img src="diagrams/repo-14.svg" alt="jitsi/jiwer 在用例集流程中的位置：音频：— / 识别：— / 判定：WER / CER / 用例：判定标准" width="720" height="300" loading="lazy"><dl><dt>仓库</dt><dd><a href="https://github.com/jitsi/jiwer">github.com/jitsi/jiwer</a> · <a href="https://github.com/jitsi/jiwer/commit/2227002889f20f3fb19d523eeb322732cb67b431">commit 2227002</a></dd><dt>核心机制</dt><dd>计算词错误率 / 字错误率的 Python 库</dd><dt>能借给用例集什么</dt><dd>识别错误率的标准算法参照；本页 t1/t2 用自写的编辑距离，口径相同</dd><dt>证据</dt><dd>已安装，未调用；本页自写编辑距离计算 WER/CER</dd><dt>试跑指令</dt><dd><code>pip install jiwer</code></dd></dl></article><article class="card" id="r15"><img src="diagrams/repo-15.svg" alt="HypothesisWorks/hypothesis 在用例集流程中的位置：音频：— / 识别：— / 判定：属性测试 / 用例：边界条件" width="720" height="300" loading="lazy"><dl><dt>仓库</dt><dd><a href="https://github.com/HypothesisWorks/hypothesis">github.com/HypothesisWorks/hypothesis</a> · <a href="https://github.com/HypothesisWorks/hypothesis/commit/f4c37acc7a30bd44ed9ec9f3d331abb251c7878d">commit f4c37ac</a></dd><dt>核心机制</dt><dd>基于属性的测试：自动生成大量输入找反例</dd><dt>能借给用例集什么</dt><dd>把「静音输入不应产生指令」写成属性，让工具自己找反例</dd><dt>证据</dt><dd>读文档；本次未运行</dd><dt>许可</dt><dd>MPL-2.0</dd><dt>试跑指令</dt><dd><code>pip install hypothesis</code></dd></dl></article><article class="card" id="r16"><img src="diagrams/repo-16.svg" alt="dequelabs/axe-core 在用例集流程中的位置：音频：— / 识别：— / 判定：可访问性 / 用例：生成器验收" width="720" height="300" loading="lazy"><dl><dt>仓库</dt><dd><a href="https://github.com/dequelabs/axe-core">github.com/dequelabs/axe-core</a> · <a href="https://github.com/dequelabs/axe-core/commit/2c38c3e16dc302b228424e60f42b3e8fa34c43ce">commit 2c38c3e</a></dd><dt>核心机制</dt><dd>网页可访问性自动检查</dd><dt>能借给用例集什么</dt><dd>检查本页生成器的可访问性</dd><dt>证据</dt><dd>t4：axe 检查结果见 t4_out.json，含反向对照</dd><dt>许可</dt><dd>MPL-2.0</dd><dt>试跑指令</dt><dd><code>npm i axe-core</code></dd></dl></article><article class="card" id="r17"><img src="diagrams/repo-17.svg" alt="LCAV/pyroomacoustics 在用例集流程中的位置：音频：多声源仿真 / 识别：— / 判定：— / 用例：多人同说" width="720" height="300" loading="lazy"><dl><dt>仓库</dt><dd><a href="https://github.com/LCAV/pyroomacoustics">github.com/LCAV/pyroomacoustics</a> · <a href="https://github.com/LCAV/pyroomacoustics/commit/269dd9ead3b9ced1cf683d6bbf4cf30b7652be53">commit 269dd9e</a></dd><dt>核心机制</dt><dd>房间声学仿真，可以模拟多声源、混响和麦克风阵列</dd><dt>能借给用例集什么</dt><dd>多人同说、座位声源区分类用例的仿真工具</dd><dt>证据</dt><dd>读文档；本次未运行</dd><dt>试跑指令</dt><dd><code>pip install pyroomacoustics</code></dd></dl></article><article class="card" id="r18"><img src="diagrams/repo-18.svg" alt="dscripka/openWakeWord 在用例集流程中的位置：音频：— / 识别：唤醒词 / 判定：误唤醒率 / 用例：误唤醒" width="720" height="300" loading="lazy"><dl><dt>仓库</dt><dd><a href="https://github.com/dscripka/openWakeWord">github.com/dscripka/openWakeWord</a> · <a href="https://github.com/dscripka/openWakeWord/commit/368c03716d1e92591906a84949bc477f3a834455">commit 368c037</a></dd><dt>核心机制</dt><dd>开源唤醒词检测，可自训练唤醒词</dd><dt>能借给用例集什么</dt><dd>误唤醒类用例的检测侧工具</dd><dt>证据</dt><dd>读 README；预训练唤醒词为英文，本次未运行</dd><dt>试跑指令</dt><dd><code>pip install openwakeword</code></dd></dl></article><article class="card" id="r19"><img src="diagrams/repo-19.svg" alt="speechbrain/speechbrain 在用例集流程中的位置：音频：— / 识别：说话人识别 / 判定：— / 用例：多人同说" width="720" height="300" loading="lazy"><dl><dt>仓库</dt><dd><a href="https://github.com/speechbrain/speechbrain">github.com/speechbrain/speechbrain</a> · <a href="https://github.com/speechbrain/speechbrain/commit/c672b6607d195b1fd2bf6e66c4b1eb281798bc02">commit c672b66</a></dd><dt>核心机制</dt><dd>语音工具包，含说话人识别、分离</dd><dt>能借给用例集什么</dt><dd>多人同说时区分说话人的参照</dd><dt>证据</dt><dd>读文档；本次未运行</dd><dt>试跑指令</dt><dd><code>pip install speechbrain</code></dd></dl></article><article class="card" id="r20"><img src="diagrams/repo-20.svg" alt="Picovoice/porcupine 在用例集流程中的位置：音频：— / 识别：唤醒词 / 判定：— / 用例：误唤醒" width="720" height="300" loading="lazy"><dl><dt>仓库</dt><dd><a href="https://github.com/Picovoice/porcupine">github.com/Picovoice/porcupine</a> · <a href="https://github.com/Picovoice/porcupine/commit/08a4933538662034b923b2feef8905fdbe368875">commit 08a4933</a></dd><dt>核心机制</dt><dd>商用唤醒词引擎，提供开源 SDK</dd><dt>能借给用例集什么</dt><dd>误唤醒用例的商用参照</dd><dt>证据</dt><dd>受限：运行需要在 Picovoice 控制台申请 AccessKey，本次不注册账号、不读取凭据</dd><dt>试跑指令</dt><dd><code>pip install pvporcupine（需 AccessKey）</code></dd></dl></article></div>
-</section><section class="pg" id="principles"><header class="sh"><span class="no">04</span><div><h2>第一性原理 7 问</h2><p class="lead">每一问先写结论，再写依据。</p></div></header><div class="tw" tabindex="0" role="region" aria-label="表格 12，可横向滚动"><table class="ledger"><thead><tr><th>问题</th><th>结论</th><th>依据 / 证据</th></tr></thead><tbody><tr><td>买家买的是什么？</td><td>评审和测试设计时少漏几类异常，少返工</td><td>推断；三类买家的触发点都落在「被问住」和「被提单」</td></tr><tr><td>一条用例最少要有什么？</td><td>前置、步骤、可判定的预期、优先级</td><td>缺判定标准的用例无法执行；本页每条都写成可数或可计时</td></tr><tr><td>异常从哪里来？</td><td>语音链路的每一步都会错：有没有人说话、说的是什么、要做什么、该不该做</td><td>t3 测前一步，t1 / t2 测第二步，生成器覆盖后两步</td></tr><tr><td>最容易漏的是哪类？</td><td>「应该什么都不做」的情况</td><td>t1：静音和噪声 9/9 出字；t3：WebRTC VAD 把路噪判成语音</td></tr><tr><td>置信度能当开关吗？</td><td>不能单独用</td><td>t2：置信度 ≥0.9 仍有 16/21 条错字；t1：多人同说时概率反而更高</td></tr><tr><td>为什么不直接用行业标准？</td><td>语音 + 屏幕没有一份公开的完整用例标准（推断）；有的是分散的指南</td><td>所以本方向定位为检查清单，并标注依据</td></tr><tr><td>什么情况下不该做？</td><td>7 天里同行反馈少、没人问价；或者团队都已有成熟的内部用例库</td><td>推断；止损线见 ④</td></tr></tbody></table></div><figure class="inline"><img data-img="cockpit" alt="AI 生成示意图：无品牌座舱中控屏上显示语音聆听状态的波形" width="720" height="405" loading="lazy"><figcaption>示意图（AI 生成，虚构无品牌座舱）</figcaption></figure></section><section class="pg" id="scale"><header class="sh"><span class="no">06</span><div><h2>规模放大 100 倍：不改代码会先坏在哪</h2><p class="lead">设想从 23 个变体模板变成 2,000 个、买家从几个人变成几百个团队，只分析不改代码。</p></div></header><div class="tw" tabindex="0" role="region" aria-label="表格 13，可横向滚动"><table class="ledger"><thead><tr><th>环节</th><th>现在</th><th>放大 100 倍后</th><th>先坏的地方</th></tr></thead><tbody><tr><td>模板</td><td>_data.py 里手写</td><td>2,000 个变体</td><td>同一异常不同人写法不一致，判定口径会漂</td></tr><tr><td>生成</td><td>浏览器里实时展开</td><td>上万条</td><td>页面列表和热力图会卡；要分页、要按需生成</td></tr><tr><td>依据</td><td>3 个开源工具 + 合成音频</td><td>多语言、多口音</td><td>合成音频代表不了真实口音；需要授权的真实数据</td></tr><tr><td>更新</td><td>改模板重新生成</td><td>多个版本被不同团队使用</td><td>要有版本号和变更记录，否则买家不知道改了什么</td></tr><tr><td>授权</td><td>一句话</td><td>几百个团队</td><td>团队授权要能对上订单和人数</td></tr></tbody></table></div><p>最先要补的是模板的写法规范（判定必须可数）和版本记录。</p></section><section class="pg" id="risks"><header class="sh"><span class="no">07</span><div><h2>20 项风险：方向 18 × HMI 主线</h2><p class="lead">每一项写本方向的做法，以及在 HMI 主线工作里的对应。</p></div></header><div class="tw" tabindex="0" role="region" aria-label="表格 14，可横向滚动"><table class="ledger dense"><thead><tr><th class="n">#</th><th>风险</th><th>本方向做法</th><th>HMI 主线对照</th></tr></thead><tbody><tr><td class="n">01</td><td><b>把检查清单说成行业标准</b></td><td>页面和导出文件都写「检查清单」，并标依据</td><td>评审材料里区分标准、指南和团队约定</td></tr><tr><td class="n">02</td><td><b>引用公司内部规范</b></td><td>只用公开资料、本页实测和经验推断</td><td>离职和跳槽后不带走前公司的内部文档</td></tr><tr><td class="n">03</td><td><b>合成音频代表不了真人</b></td><td>结论只说方法和失败形态，不报车上指标</td><td>车上测试用授权的真实数据和实车声学</td></tr><tr><td class="n">04</td><td><b>中文合成可懂度低</b></td><td>中文结果只作参考，主要结论用英文合成音频</td><td>中文测试集要覆盖口音和方言</td></tr><tr><td class="n">05</td><td><b>使用真人声音</b></td><td>全部用 espeak-ng 共振峰合成，不录音</td><td>采集用户语音要有授权和脱敏</td></tr><tr><td class="n">06</td><td><b>静音也出字</b></td><td>负样本用例：静音、路噪、嘈杂声输入的执行次数必须为 0</td><td>车上待唤醒和聆听态的空输入测试</td></tr><tr><td class="n">07</td><td><b>把置信度当开关</b></td><td>按操作风险决定是否确认</td><td>高风险操作（导航改目的地、打电话）一律确认</td></tr><tr><td class="n">08</td><td><b>VAD 把噪声当人声</b></td><td>t3 对比两种 VAD；用例写明噪声下的期望</td><td>车内风噪、胎噪条件下的 VAD 选型</td></tr><tr><td class="n">09</td><td><b>多人同说被拼接</b></td><td>P0 用例：拼接误执行 = 0</td><td>座舱按座位声源区分说话人</td></tr><tr><td class="n">10</td><td><b>半句被补全执行</b></td><td>半句指令执行次数 = 0，必须追问</td><td>限定语法提升准确率，但要防补全</td></tr><tr><td class="n">11</td><td><b>驾驶中长时间看屏</b></td><td>判定引用方向 16 的 2 秒 / 12 秒</td><td>行驶中可用功能清单</td></tr><tr><td class="n">12</td><td><b>判定写得不可测</b></td><td>每条判定可数或可计时</td><td>验收标准要能被测试执行</td></tr><tr><td class="n">13</td><td><b>优先级按频率排</b></td><td>按风险排：误执行、安全、隐私为 P0</td><td>需求排期时的风险评估</td></tr><tr><td class="n">14</td><td><b>价格没有依据</b></td><td>全部标假设，邻近证据写清口径</td><td>需求评审里区分事实和假设</td></tr><tr><td class="n">15</td><td><b>同行反馈被当成市场证据</b></td><td>反馈由你提供，只作定性参考</td><td>用户研究样本量和偏差</td></tr><tr><td class="n">16</td><td><b>替用户联系同行或发布</b></td><td>只给草稿，不联系、不发布</td><td>对外沟通的审批流程</td></tr><tr><td class="n">17</td><td><b>用例过多没人看</b></td><td>生成器默认先显示前 30 条，按优先级排序</td><td>测试资源有限时先跑 P0</td></tr><tr><td class="n">18</td><td><b>导出格式不兼容</b></td><td>CSV 带 UTF-8 BOM，JSON 带字段说明</td><td>和用例管理工具的字段映射</td></tr><tr><td class="n">19</td><td><b>更新承诺过多</b></td><td>更新频率写死为每季度最多一次</td><td>长期维护成本</td></tr><tr><td class="n">20</td><td><b>挤占主线求职时间</b></td><td>止损线写死，样例直接进作品集</td><td>作品集里展示异常流设计能力</td></tr></tbody></table></div></section><section class="pg" id="models"><header class="sh"><span class="no">08</span><div><h2>20 个思维模型核对</h2><p class="lead">逐项对照网站内容；补充 6 个原清单没有的。</p></div></header><div class="tw" tabindex="0" role="region" aria-label="表格 15，可横向滚动"><table class="ledger dense"><thead><tr><th class="n">#</th><th>模型</th><th>在方向 18 的落点</th><th>在哪里看</th></tr></thead><tbody><tr><td class="n">01</td><td><b>第一性原理</b></td><td>把语音链路拆成：有没有人说话 → 说了什么 → 要做什么 → 该不该做</td><td>04 七问</td></tr><tr><td class="n">02</td><td><b>负样本先行</b></td><td>先测「应该什么都不做」的输入</td><td>03 Top 3</td></tr><tr><td class="n">03</td><td><b>可证伪</b></td><td>判定写成可数或可计时的条件</td><td>01 ② 字段表</td></tr><tr><td class="n">04</td><td><b>风险分级</b></td><td>P0 = 误执行、安全、隐私</td><td>05 生成器</td></tr><tr><td class="n">05</td><td><b>证据分级</b></td><td>实测 / 引用 / 推断三类依据</td><td>05 热力图符号</td></tr><tr><td class="n">06</td><td><b>口径意识</b></td><td>6,108 的口径未核实就写未核实</td><td>01 ③</td></tr><tr><td class="n">07</td><td><b>对照实验</b></td><td>同一批音频跑三种工具、两种 VAD</td><td>t1–t3</td></tr><tr><td class="n">08</td><td><b>控制变量</b></td><td>同一句话只改一个条件（噪声、语速、音量、截断、重叠）</td><td>t0</td></tr><tr><td class="n">09</td><td><b>反向对照</b></td><td>axe 插入一个没有标签的复选框，应被报出</td><td>t4</td></tr><tr><td class="n">10</td><td><b>基础率</b></td><td>置信度门槛要看通过的里面有多少是错的</td><td>t2 门槛扫描</td></tr><tr><td class="n">11</td><td><b>取舍显性化</b></td><td>限定语法提升准确率，但会把半句补全</td><td>t2</td></tr><tr><td class="n">12</td><td><b>最小可行产品</b></td><td>1 个场景 30 条用例就去问同行</td><td>01 ④</td></tr><tr><td class="n">13</td><td><b>止损线</b></td><td>反馈少于 2 条且没人问价就停</td><td>01 ④</td></tr><tr><td class="n">14</td><td><b>覆盖矩阵</b></td><td>异常 × 模态组合，空格就是漏测</td><td>05 热力图</td></tr><tr><td class="n">15</td><td><b>组合爆炸控制</b></td><td>只展开有意义的组合（如家居不测视线）</td><td>05 生成器规则</td></tr><tr><td class="n">16</td><td><b>状态机思维</b></td><td>每个状态的每条出边都要有用例</td><td>01 关系表（借方向 05）</td></tr><tr><td class="n">17</td><td><b>规模思维</b></td><td>放大 100 倍先坏在写法规范和版本</td><td>06</td></tr><tr><td class="n">18</td><td><b>机会成本</b></td><td>副业和 HMI 求职互相挤占</td><td>07 第 20 条</td></tr><tr><td class="n">19</td><td><b>降级设计</b></td><td>语音失败时必须有触屏路径</td><td>用例：方言、噪声</td></tr><tr><td class="n">20</td><td><b>可复现</b></td><td>每个数字都能用 trials 里的命令重跑</td><td>trials/</td></tr></tbody></table></div><h3>补充模型</h3><ul><li><b>沉默失败</b>：系统该沉默时没沉默（静音出字），和该反馈时没反馈同样要测</li><li><b>古德哈特定律</b>：只盯置信度或词错误率，会忽略误执行这个真正的结果</li><li><b>合成数据边界</b>：合成音频能暴露失败形态，不能给出真实错误率</li><li><b>命名即接口</b>：异常类型和字段名固定，导出后才能被工具接住</li><li><b>权限最小化</b>：不开麦克风、不读凭据，Web Speech 只探测接口</li><li><b>证据随用例</b>：每条用例带依据和证据句，评审时可以直接追溯</li></ul></section><section class="pg" id="rounds"><header class="sh"><span class="no">09</span><div><h2>去 AI 味：5 轮迭代记录</h2><p class="lead">每轮写发现、改动和检查结果。原始记录见 iterations/ROUND_LOG.md。</p></div></header><ol class="rounds"><li><b>R1 · 套话扫描</b><p>发现：扫描 24 个套话词（迭代记录除外）：{&quot;而不是&quot;: 2, &quot;正好&quot;: 1}。「而不是」来自 2 条用例模板，展开后在页面上重复出现。</p><p>改动：改写 faster-whisper 借鉴句和 2 条判定，用「不只看」「不自动选」直接说。</p><p class="mono small">检查：python 扫描 index.html（去掉本节）+ cases-data.js + app.js → 命中 {}</p></li><li><b>R2 · 事实对账</b><p>发现：逐条对照页面和 trials 输出：t0 行把引擎字符串截成了「espeak-ng /usr/l」（截到了数据目录路径）=True；思维模型表写 axe 反向对照是「无 alt 图片」，t4 实际插入的是无标签复选框=True。</p><p>改动：t0 行改为用正则取版本号 1.52.0；模型表按 t4 实际写法改。</p><p class="mono small">检查：grep &#x27;/usr/l&#x27;、&#x27;无 alt 图片&#x27;；grep &#x27;espeak-ng 1.52.0&#x27; → /usr/l False；无 alt False；版本号 True</p></li><li><b>R3 · 数字口径</b><p>发现：用例判定里写了「5 分钟」「3 秒」「连续两次」等硬数字，读起来像标准；成功 / 止损线只在表头写了建议值。页面「建议值」出现 2 次。</p><p>改动：生成器说明里写明判定时长和次数是建议值；④ 表前加一句说明。</p><p class="mono small">检查：数「建议值」出现次数 → 2 → 4 次</p></li><li><b>R4 · 说大话检查</b><p>发现：首屏写「依据来自本机实测」，但默认 43 条用例里只有 16 条是实测依据，25 条是经验推断；这句会让人以为全部实测过。</p><p>改动：首屏改成「一部分依据来自本机实测」，并写出 43 条里 16 条。</p><p class="mono small">检查：对照 t4 默认用例数与页面 #sum 文本 → t4 默认 43 条；页面 #sum：实测 16 · 引用 2 · 推断 25</p></li><li><b>R5 · 逐条读用例</b><p>发现：按「读给测试同事听」逐条读生成结果：误唤醒用例的预期写「中控屏不弹出语音面板」，后面又自动追加「可在中控屏上点按完成、撤销或改正」，前后矛盾；② 写首批 6 个场景，生成器里只有 3 类，没交代对应关系。</p><p>改动：误唤醒类不再追加触屏 / 手势 / 视线的通用预期；6 个场景表前写明与生成器 3 类场景的对应。</p><p class="mono small">检查：t4 重跑（用例数不变）+ 浏览器里查误唤醒用例预期 → t4 20/20，默认 43 条、全量 205 条不变；座舱误唤醒 6 条用例里带「点按完成」的 0 条（改前每条带触屏的组合都有）</p></li></ol></section><section class="pg" id="verify"><header class="sh"><span class="no">10</span><div><h2>验证与证据口径</h2><p class="lead">本页所有数字的出处和检查方式。</p></div></header><div class="tw" tabindex="0" role="region" aria-label="表格 16，可横向滚动"><table class="ledger"><thead><tr><th>检查</th><th>结果</th><th>文件</th></tr></thead><tbody><tr><td>GitHub 20 个项目</td><td>repo: 精确检索 + listCommits，2026-12-17 08:20:33–08:23:26（上海时间）</td><td>samples/raw-info.json、verified-repos.json</td></tr><tr><td>测试音频（t0）</td><td>espeak-ng 1.52.0 合成 189 段、共 535 秒；中英各 10 条指令 × 9 种条件 + 9 段负样本</td><td>trials/t0_audio.json</td></tr><tr><td>whisper.cpp（t1）</td><td>负样本 9/9 出字；英文干净 0.294 → 两人同说 0.86（WER）</td><td>trials/t1_out.json</td></tr><tr><td>Vosk（t2）</td><td>英文 0 dB：自由识别 WER 0.944、限定语法 0.042；置信度 ≥0.9 的 21 条中 16 条有错；负样本自由识别 10/18 出字</td><td>trials/t2_out.json</td></tr><tr><td>VAD（t3）</td><td>纯路噪被判成语音：Silero 0/3，WebRTC 3/3；干净音频 Silero 起点中位 0.48 s</td><td>trials/t3_out.json</td></tr><tr><td>用例生成器（t4）</td><td>20/20 项通过；axe：critical 0、serious 0、moderate 0、minor 0</td><td>trials/t4_out.json</td></tr></tbody></table></div><h3>证据口径</h3><ul><li>测试音频全部由 espeak-ng 共振峰合成，噪声由 numpy 生成；没有录制或使用任何真人声音。「嘈杂人声」是合成语音倒放叠加，没有可懂内容。</li><li>合成音频只用来暴露失败形态（静音出字、置信度失灵、噪声误判），不代表真人或车上的识别率；中文合成可懂度低，中文结论只作参考。</li><li>「实测通过」只指开源工具在本机跑过（t0–t4）；每组条件只有 10 条，数字有波动，只看方向。</li><li>Web Speech API：页面只探测接口是否存在，不开麦克风；浏览器识别依赖在线服务，本次标为受限。</li><li>用例是检查清单，不是行业标准，也不来自任何公司的内部规范；依据为「经验推断」的条目需要按项目验证。</li><li>价格、阈值、成功线和止损线是建议值或假设；年薪区间是推断；SOOdesign 199 元 / 6,108 来自任务书，6,108 的口径未核实。</li><li>3 张场景图为 AI 生成，无品牌；证据图和仓库图是脚本画的。</li><li>没有发帖、上架、私信或联系任何人；没有读取或展示凭据；没有打开小红书。</li></ul></section>
+<section id="top" class="hero">
+<div class="wrap hero-grid">
+  <div class="hero-copy">
+    <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>SIDEBIZ · 18<span class="sep" aria-hidden="true">/</span>多模态语音 + 屏幕交互</p>
+    <h1 class="hero-title"><span class="line"><span>没人说话的时候，</span></span><span class="line"><span>它听见了<em>什么</em></span></span></h1>
+    <p class="hero-sub">一套「语音 + 屏幕」交互的异常用例集：<b>11 类异常</b>、<b>23 个变体模板</b>，每条写清前置、步骤、预期、可数的判定和优先级。部分依据来自本机实测——用合成音频（没有真人声音）跑了 whisper.cpp、Vosk、Silero VAD 和 WebRTC VAD；其余标为引用或经验推断。</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="#tool">打开用例生成器<span aria-hidden="true">→</span></a>
+      <a class="btn btn-outline-dark btn-lg" href="#evidence">看三个反常识实测</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="monitor">
+      <div class="monitor-head"><i class="live" aria-hidden="true"></i><span>聆听中 · 没有人说话</span><span class="mono">t1 / t2 实测</span></div>
+      <div class="wave-wrap"><canvas id="heroWave" width="1120" height="500" role="img" aria-label="示意图：静音、路噪和合成嘈杂声三段波形，播放头扫过，系统仍然输出文字">三段波形：静音、路噪、合成嘈杂声。</canvas></div>
+      <div class="monitor-rows">
+        <div class="monitor-row"><span class="lbl">静音 5 分钟</span><span class="out">→ 「你不想要我」</span><span class="src">whisper.cpp 9/9</span></div>
+        <div class="monitor-row"><span class="lbl">纯路噪</span><span class="out">→ 「huh」</span><span class="src">Vosk 10/18</span></div>
+        <div class="monitor-row"><span class="lbl">合成嘈杂</span><span class="out">→ 「(水)」</span><span class="src">whisper.cpp 出字</span></div>
+      </div>
+      <p class="monitor-note">示意图：波形由脚本绘制；文字为 t1 / t2 的实际输出。espeak-ng 合成 189 段，无真人声音。</p>
+    </div>
+  </div>
+  <ul class="hero-stats" aria-label="关键数字">
+    <li><b>9/9</b><span>段静音与噪声被 whisper.cpp 识别出字 <em>t1</em></span></li>
+    <li><b>16/21</b><span>条置信度 ≥0.9 的结果仍有错字 <em>t2</em></span></li>
+    <li><b>0/3</b><span>纯路噪判成语音：Silero 0/3，WebRTC 3/3 <em>t3</em></span></li>
+  </ul>
+</div>
+<div class="wrap hero-index"><nav class="toc" aria-label="章节索引"><a href="#evidence">实测</a><a href="#tool">05 生成器</a><a href="#flow">流程</a><a href="#github">03 GitHub</a><a href="#global">全球坐标</a><a href="#brief">01 方案</a><a href="#salary">02 年薪</a><a href="#principles">04 七问</a><a href="#scale">06 百倍</a><a href="#risks">07 风险</a><a href="#models">08 模型</a><a href="#rounds">09 迭代</a><a href="#verify">10 验证</a></nav></div>
+</section><section id="evidence" class="section section--dark evidence">
+<div class="wrap">
+  <header class="section-head" data-reveal><p class="eyebrow"><span class="eyebrow-idx">实测</span>t0–t3 · 2026-12-17 · 合成音频</p><h2 class="display">安静，不等于没有输入。</h2><p class="lead">用 espeak-ng 共振峰合成 189 段音频（约 535 秒，没有真人声音），在本机跑了 whisper.cpp、Vosk、Silero VAD 和 WebRTC VAD。三个结果指向同一件事：系统在「没有内容」的时候，也会自己制造内容。</p></header>
+  <div class="exp-grid">
+    <article class="exp exp--full" data-reveal>
+      <div class="exp-top"><span class="exp-num">t1</span><span class="exp-src">whisper.cpp · commit c331e9c · ggml-base · CPU 8 线程</span></div>
+      <div class="exp-body">
+        <div class="exp-copy">
+          <h3>9 段静音、路噪和嘈杂声，9 段都识别出了文字。</h3>
+          <p>负样本里没有人声，模型仍然输出了句子，例如「你不想要我」「(水)」。两人同时说话时，英文词错误率升到 <b>0.86</b>，平均 token 概率 <b>0.722</b>，反而高于干净音频的 <b>0.707</b>。</p>
+          <p class="exp-detail">189 段合成音频 · 中位耗时 0.62 s/段 · 英文 9 种条件各 10 条</p>
+        </div>
+        <div class="exp-visual">
+          <div class="ratio-row"><span class="big-ratio"><span class="num">9</span><span class="den">/9</span></span><span class="ratio-cap">段负样本<br>全部出字</span></div>
+          <div class="out-chips"><span>「你不想要我」</span><span>「(水)」</span><span>「那些人啊…」</span></div>
+          <div class="meter-list" aria-label="英文词错误率对比：干净 0.29，0 dB 路噪 0.46，两人同说 0.86">
+            <div class="meter meter--blue"><span class="m-l">干净</span><span class="m-track"><i class="m-fill" style="--w:29%;--d:0.05s"></i></span><span class="m-v">0.294</span></div>
+            <div class="meter meter--blue"><span class="m-l">0 dB 路噪</span><span class="m-track"><i class="m-fill" style="--w:46%;--d:0.15s"></i></span><span class="m-v">0.458</span></div>
+            <div class="meter meter--red"><span class="m-l">两人同说</span><span class="m-track"><i class="m-fill" style="--w:86%;--d:0.25s"></i></span><span class="m-v">0.86</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="exp exp--half" data-reveal>
+      <div class="exp-top"><span class="exp-num">t2</span><span class="exp-src">Vosk · small 模型 · 自由识别 vs 限定语法</span></div>
+      <h3>置信度 ≥0.9 的 21 条里，16 条仍有错字。</h3>
+      <p>把置信度当执行门槛，会放过大部分错字。限定指令语法把英文 0 dB 路噪下的 WER 从 <b>0.944</b> 降到 <b>0.042</b>（8/10 完全正确）；半句音频仍有 1/10 被补成完整指令。</p>
+      <div class="dot-block">
+        <div class="dot-copy"><span class="big-inline">16/21</span><small>条高置信结果有错字</small></div>
+        <div class="dots" role="img" aria-label="21 个高置信结果中 16 个有错字，5 个完全正确"><span class="dot bad" title="有错字"></span><span class="dot bad" title="有错字"></span><span class="dot bad" title="有错字"></span><span class="dot bad" title="有错字"></span><span class="dot bad" title="有错字"></span><span class="dot bad" title="有错字"></span><span class="dot bad" title="有错字"></span><span class="dot bad" title="有错字"></span><span class="dot bad" title="有错字"></span><span class="dot bad" title="有错字"></span><span class="dot bad" title="有错字"></span><span class="dot bad" title="有错字"></span><span class="dot bad" title="有错字"></span><span class="dot bad" title="有错字"></span><span class="dot bad" title="有错字"></span><span class="dot bad" title="有错字"></span><span class="dot good" title="完全正确"></span><span class="dot good" title="完全正确"></span><span class="dot good" title="完全正确"></span><span class="dot good" title="完全正确"></span><span class="dot good" title="完全正确"></span></div>
+        <div class="dots-legend"><span><i class="dot bad" aria-hidden="true"></i>有错字 16</span><span><i class="dot good" aria-hidden="true"></i>完全正确 5</span></div>
+      </div>
+      <div class="meter-list" aria-label="Vosk 英文 0 dB 路噪词错误率：自由识别 0.94，限定语法 0.04">
+        <div class="meter meter--red"><span class="m-l">自由识别</span><span class="m-track"><i class="m-fill" style="--w:94%;--d:0.1s"></i></span><span class="m-v">0.944</span></div>
+        <div class="meter meter--green"><span class="m-l">限定语法</span><span class="m-track"><i class="m-fill" style="--w:4%;--d:0.2s"></i></span><span class="m-v">0.042</span></div>
+      </div>
+      <div class="fact-pills"><span>负样本出字：自由 10/18 · 语法 2/18</span><span>半句补全：1/10</span></div>
+    </article>
+    <article class="exp exp--half" data-reveal>
+      <div class="exp-top"><span class="exp-num">t3</span><span class="exp-src">Silero VAD (ONNX) vs WebRTC VAD (mode 3)</span></div>
+      <h3>纯路噪：Silero 0/3 判成语音，WebRTC 3/3。</h3>
+      <p>WebRTC VAD 把 <b>91.8%</b> 的路噪帧标成语音。合成嘈杂人声两者都判成语音（3/3），静音两者都是 0/3。干净音频语音起点中位：Silero 0.48 s、WebRTC 0.45 s，真实起点 0.40 s。</p>
+      <div class="vad-board" role="img" aria-label="VAD 判定对比：纯路噪 Silero 0/3、WebRTC 3/3；合成嘈杂人声两者 3/3；静音两者 0/3">
+        <div class="vad-row vad-head"><span>条件</span><span>Silero</span><span>WebRTC</span></div>
+        <div class="vad-row"><span class="vad-lane">纯路噪</span><span class="vad-val good">0/3</span><span class="vad-val bad">3/3</span></div>
+        <div class="vad-row"><span class="vad-lane">合成嘈杂人声</span><span class="vad-val warn">3/3</span><span class="vad-val warn">3/3</span></div>
+        <div class="vad-row"><span class="vad-lane">纯静音</span><span class="vad-val good">0/3</span><span class="vad-val good">0/3</span></div>
+      </div>
+      <div class="vad-foot"><span>WebRTC 把路噪帧判为语音</span><span class="inline-meter"><i style="--w:91.8%"></i></span><b>91.8%</b></div>
+    </article>
+  </div>
+  <figure class="agfig" data-reveal>
+    <div class="ag-head">
+      <div><h3>九种条件下，错误率怎么变</h3><p>英文合成音频，纵轴是 WER，越往下越差。限定语法在噪声下接近 0，两人同说时三种方式都明显变差。</p></div>
+      <div class="lang-toggle" role="group" aria-label="证据图语言"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="zh" aria-pressed="false">中文</button></div>
+    </div>
+    <img id="audiogramImg" src="media/audiogram-en.svg" data-en="media/audiogram-en.svg" data-zh="media/audiogram-zh.svg" alt="英文合成音频在 9 种条件下的识别错误率折线图：whisper.cpp 与 Vosk 自由识别在两人同说、快语速、半句时最差，Vosk 限定语法在噪声下接近 0" width="880" height="440" loading="lazy">
+    <figcaption>证据图（听力图画法：越往下越差）。中文合成可懂度低，中文图只作参考。</figcaption>
+    <details class="data-table"><summary>查看数据表（英文 / 中文）</summary><div class="table-card"><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table class="table table--dense table--num"><thead><tr><th>条件</th><th>whisper 英文</th><th>Vosk 英文 · 自由</th><th>Vosk 英文 · 语法</th><th>whisper 中文</th><th>Vosk 中文 · 自由</th><th>Vosk 中文 · 语法</th></tr></thead><tbody><tr><td>干净</td><td>0.294</td><td>0.154</td><td>0</td><td>0.733</td><td>0.475</td><td>0.111</td></tr><tr><td>20dB</td><td>0.307</td><td>0.313</td><td>0</td><td>0.653</td><td>0.547</td><td>0.244</td></tr><tr><td>10dB</td><td>0.217</td><td>0.31</td><td>0.033</td><td>0.85</td><td>0.825</td><td>0.339</td></tr><tr><td>5dB</td><td>0.504</td><td>0.693</td><td>0</td><td>0.856</td><td>0.9</td><td>0.125</td></tr><tr><td>0dB</td><td>0.458</td><td>0.944</td><td>0.042</td><td>0.908</td><td>0.971</td><td>0.225</td></tr><tr><td>快语速</td><td>0.676</td><td>0.672</td><td>0</td><td>0.924</td><td>0.551</td><td>0.044</td></tr><tr><td>小声</td><td>0.339</td><td>0.355</td><td>0.226</td><td>0.735</td><td>0.601</td><td>0.097</td></tr><tr><td>半句</td><td>0.59</td><td>0.517</td><td>0.332</td><td>0.883</td><td>0.725</td><td>0.403</td></tr><tr><td>两人同说</td><td>0.86</td><td>1.031</td><td>0.675</td><td>1.111</td><td>1.2</td><td>0.854</td></tr></tbody></table></div></div></details>
+  </figure>
+  <div class="evidence-foot">
+    <div class="mini-stack">
+      <article class="mini-card" data-reveal>
+        <div class="mini-top"><span class="mini-tag">t0</span><h4>espeak-ng · 合成音频</h4></div>
+        <p>生成 189 段音频、共 535 秒；中英各 10 条指令 × 9 种条件 + 9 段负样本。只用命令行生成，不分发它的代码（GPL-3.0）。</p>
+        <p class="mono small">trials/t0_audio.json</p>
+      </article>
+      <article class="mini-card" data-reveal>
+        <div class="mini-top"><span class="mini-tag">t4</span><h4>生成器 · Playwright + axe-core</h4></div>
+        <p>20/20 项检查通过；axe 违规：critical 0、serious 0、moderate 0、minor 0。Web Speech 接口探测：无头 Chrome 里接口存在：识别 有、合成 有，可用语音包 0 个；本页不开麦克风（getUserMedia / start 调用 0 次），所以没有用它做识别，记为受限。</p>
+        <p class="mono small">trials/t4_out.json</p>
+      </article>
+    </div>
+    <figure class="ai-fig" data-reveal>
+      <img data-img="hero" alt="AI 生成示意图：白色方格坐标纸上的听力图草稿与红蓝两支笔" width="1280" height="720" loading="lazy">
+      <figcaption>示意图（AI 生成，无品牌）：从纸面原型到可复现实验</figcaption>
+    </figure>
+  </div>
+  <blockquote class="mechanism" data-reveal>
+    <p class="mechanism-label">最值得移植的机制</p>
+    <h3>负样本先行</h3>
+    <p>每类异常先写「这时候系统应该什么都不做」的用例，再写正常识别。这次静音和噪声喂给 whisper.cpp 9/9 出字，Vosk 自由识别 10/18 出字，WebRTC VAD 把路噪当人声；只测「说了能不能识别」发现不了这些。座舱语音的待唤醒、聆听超时、旁人聊天，都可以先用空输入测一遍。</p>
+  </blockquote>
+</div>
+</section><section id="flow" class="section section--white flow">
+<div class="wrap">
+  <header class="section-head" data-reveal><p class="eyebrow"><span class="eyebrow-idx">流程</span>方法 · 一轮用例的工作流</p><h2 class="display">一轮用例，怎么跑。</h2><p class="lead">从选场景和异常，到合成音频、跑工具、按判定计数、人审后导出。三条分支覆盖正常执行、工具结果不可信、评审退回三种情况。</p></header>
+  <div class="branch" id="branch" data-reveal>
+    <div class="branch-bar">
+      <div class="tabs segmented" role="tablist" aria-label="分支">
+        <button class="on" data-b="n" role="tab" aria-selected="true" type="button">正常执行</button>
+        <button data-b="t" role="tab" aria-selected="false" type="button">工具结果不可信</button>
+        <button data-b="r" role="tab" aria-selected="false" type="button">评审退回</button>
+      </div>
+      <button class="step-btn" id="stepBtn" type="button"><span aria-hidden="true">▶</span> 逐步播放</button>
+    </div>
+    <p class="scroll-hint">左右滑动查看完整流程图</p>
+    <div class="svgwrap" tabindex="0" role="region" aria-label="三分支图，可横向滚动"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 380" role="img" aria-label="正常执行 / 工具结果不可信 / 评审退回 三分支总图" class="branch-svg" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Helvetica Neue,Arial,sans-serif"><defs><pattern id="bdots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1" fill="rgba(255,255,255,.07)"/></pattern></defs><rect width="1040" height="380" fill="none"/><path class="e n t r" data-a="in" data-b="gen" d="M144 189 H166"/><path class="e n t r" data-a="gen" data-b="aud" d="M298 189 H320"/><path class="e n t r" data-a="aud" data-b="run" d="M452 189 H474"/><path class="e n r" data-a="run" data-b="chk" d="M606 189 H632"/><path class="e n t r" data-a="chk" data-b="out" d="M764 189 H810"/><path class="e t" data-a="run" data-b="neg" d="M540 158 V96"/><path class="e t" data-a="neg" data-b="chk" d="M606 68 H678 Q698 68 698 88 V158"/><path class="e r" data-a="chk" data-b="regen" d="M698 220 V280"/><path class="e r" data-a="regen" data-b="out" d="M764 308 H866 Q886 308 886 288 V220"/><g class="nd" data-n="in"><rect x="16" y="158" width="128" height="62" rx="15"/><text class="t1" x="80.0" y="185" text-anchor="middle">选场景 / 模态</text><text class="t2" x="80.0" y="203" text-anchor="middle">与异常类型</text></g><g class="nd" data-n="gen"><rect x="166" y="158" width="132" height="62" rx="15"/><text class="t1" x="232.0" y="185" text-anchor="middle">生成用例</text><text class="t2" x="232.0" y="203" text-anchor="middle">前置 · 步骤 · 判定</text></g><g class="nd" data-n="aud"><rect x="320" y="158" width="132" height="62" rx="15"/><text class="t1" x="386.0" y="185" text-anchor="middle">合成音频</text><text class="t2" x="386.0" y="203" text-anchor="middle">espeak-ng · 无真人</text></g><g class="nd" data-n="run"><rect x="474" y="158" width="132" height="62" rx="15"/><text class="t1" x="540.0" y="185" text-anchor="middle">跑工具</text><text class="t2" x="540.0" y="203" text-anchor="middle">ASR + VAD</text></g><g class="nd" data-n="chk"><rect x="632" y="158" width="132" height="62" rx="15"/><text class="t1" x="698.0" y="185" text-anchor="middle">按判定计数</text><text class="t2" x="698.0" y="203" text-anchor="middle">执行次数 = 0 …</text></g><g class="nd" data-n="out"><rect x="810" y="158" width="150" height="62" rx="15"/><text class="t1" x="885.0" y="185" text-anchor="middle">人审后导出</text><text class="t2" x="885.0" y="203" text-anchor="middle">CSV · JSON</text></g><g class="nd" data-n="neg"><rect x="474" y="40" width="132" height="56" rx="15"/><text class="t1" x="540.0" y="67" text-anchor="middle">补负样本</text><text class="t2" x="540.0" y="85" text-anchor="middle">静音 · 噪声 · 嘈杂</text></g><g class="nd" data-n="regen"><rect x="632" y="280" width="132" height="56" rx="15"/><text class="t1" x="698.0" y="307" text-anchor="middle">只改这一条</text><text class="t2" x="698.0" y="325" text-anchor="middle">重判一次</text></g></svg></div>
+    <p id="branchNote" class="branch-note" aria-live="polite"></p>
+  </div>
+</div>
+</section><section id="tool" class="section section--gray tool">
+<div class="wrap">
+  <header class="section-head" data-reveal><p class="eyebrow"><span class="eyebrow-idx">05</span>用例生成器</p><h2 class="display">把异常，变成可以逐条判定的用例。</h2><p class="lead">选场景、模态组合和异常类型，生成结构化测试用例（前置 / 步骤 / 预期 / 判定 / 优先级 / 依据），同时画出覆盖热力图，可导出 CSV 和 JSON。11 类异常、23 个变体模板；红圈 = 有本页实测依据，蓝叉 = 仅经验推断。判定里的时长和次数（如 5 分钟、3 秒）是建议值，要按项目调整。全部在浏览器本地运行。</p></header>
+  <div class="gen-shell" data-reveal>
+    <div class="gen">
+      <form id="gen" class="gen-form" onsubmit="return false" aria-label="用例生成条件">
+        <fieldset class="fset"><legend>① 场景</legend><div class="picks picks-scene"><label class="pick pick-scene"><input type="checkbox" name="scene" value="car" checked><span class="pick-ui"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 15.5l1.2-4.1A2 2 0 0 1 7.7 10h8.6a2 2 0 0 1 1.9 1.4l1.2 4.1"/><rect x="3" y="14.5" width="18" height="4.6" rx="2"/><circle cx="7.4" cy="19.1" r="1.5"/><circle cx="16.6" cy="19.1" r="1.5"/></svg></span><span class="pick-txt"><b>座舱</b><small>导航到最近的充电站</small></span><span class="pick-check" aria-hidden="true"></span></span></label><label class="pick pick-scene"><input type="checkbox" name="scene" value="home"><span class="pick-ui"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.6L12 5l8 6.6"/><path d="M6.4 10.6V19h11.2v-8.4"/><path d="M10 19v-5h4v5"/></svg></span><span class="pick-txt"><b>家居</b><small>把客厅灯调暗</small></span><span class="pick-check" aria-hidden="true"></span></span></label><label class="pick pick-scene"><input type="checkbox" name="scene" value="phone"><span class="pick-ui"><span class="pick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.6"/><path d="M10.4 6.2h3.2"/><circle cx="12" cy="17.2" r=".9"/></svg></span><span class="pick-txt"><b>手机</b><small>明早 7 点叫我起床</small></span><span class="pick-check" aria-hidden="true"></span></span></label></div></fieldset>
+        <fieldset class="fset"><legend>② 模态组合</legend><div class="picks picks-mod"><label class="pick pick-mod pick-fixed"><input type="checkbox" checked disabled><span class="pick-ui"><span class="pick-txt"><b>语音</b><small>主模态 · 固定</small></span></span></label><label class="pick pick-mod"><input type="checkbox" name="mod" value="touch" checked><span class="pick-ui"><span class="pick-txt"><b>触屏</b></span><span class="pick-check" aria-hidden="true"></span></span></label><label class="pick pick-mod"><input type="checkbox" name="mod" value="gesture"><span class="pick-ui"><span class="pick-txt"><b>手势</b></span><span class="pick-check" aria-hidden="true"></span></span></label><label class="pick pick-mod"><input type="checkbox" name="mod" value="gaze"><span class="pick-ui"><span class="pick-txt"><b>视线</b></span><span class="pick-check" aria-hidden="true"></span></span></label></div><p class="fnote">家居不测视线，手机不测手势。</p></fieldset>
+        <fieldset class="fset"><legend>③ 异常类型</legend><div class="anoms"><label class="chip-check"><input type="checkbox" name="anom" value="falsewake" checked><span>误唤醒</span></label><label class="chip-check"><input type="checkbox" name="anom" value="bargein" checked><span>打断</span></label><label class="chip-check"><input type="checkbox" name="anom" value="noise" checked><span>噪声</span></label><label class="chip-check"><input type="checkbox" name="anom" value="dialect" checked><span>方言</span></label><label class="chip-check"><input type="checkbox" name="anom" value="overlap" checked><span>多人同说</span></label><label class="chip-check"><input type="checkbox" name="anom" value="lowconf" checked><span>ASR 低置信</span></label><label class="chip-check"><input type="checkbox" name="anom" value="ambig" checked><span>指令歧义</span></label><label class="chip-check"><input type="checkbox" name="anom" value="timeout" checked><span>超时无响应</span></label><label class="chip-check"><input type="checkbox" name="anom" value="refuse" checked><span>拒答</span></label><label class="chip-check"><input type="checkbox" name="anom" value="conflict" checked><span>跨模态冲突</span></label><label class="chip-check"><input type="checkbox" name="anom" value="driving" checked><span>驾驶中限制</span></label></div><button type="button" class="linkbtn" id="allAnom">全选 / 全不选</button></fieldset>
+        <fieldset class="fset"><legend>④ 筛选</legend><div class="seg-radio"><label class="seg-opt"><input type="radio" name="pri" value="all" checked><span>全部</span></label><label class="seg-opt"><input type="radio" name="pri" value="P0"><span>P0</span></label><label class="seg-opt"><input type="radio" name="pri" value="P1"><span>P1</span></label><label class="seg-opt"><input type="radio" name="pri" value="P2"><span>P2</span></label></div><label class="switch"><input type="checkbox" id="onlyEv"><span class="switch-ui" aria-hidden="true"></span><span class="switch-txt">只看有实测或引用依据的</span></label></fieldset>
+      </form>
+      <div class="gen-out">
+        <div class="out-top">
+          <p class="sum-line" id="sum" aria-live="polite"></p>
+          <div class="dlbar"><button type="button" class="btn btn-primary btn-sm" id="dlCsv">导出 CSV</button><button type="button" class="btn btn-outline btn-sm" id="dlJson">导出 JSON</button></div>
+        </div>
+        <div class="heat-card">
+          <div class="heat-head"><h3>覆盖矩阵</h3><span>11 类异常 × 4 种模态组合 · 数字是用例条数</span></div>
+          <div class="heatwrap" id="heat" tabindex="0" role="region" aria-label="覆盖热力图"></div>
+        </div>
+        <div id="cases"></div>
+        <button type="button" class="btn btn-outline btn-more" id="more" hidden></button>
+        <details class="probe"><summary>Web Speech API 探测（受限说明）</summary><p>只检查浏览器是否提供语音识别 / 合成接口，不开启麦克风、不录音。浏览器的语音识别通常依赖在线服务，本页没有用它做验证。</p><button type="button" class="btn btn-outline btn-sm" id="probe">检测本浏览器</button><pre id="probeOut" class="probe-out" aria-live="polite"></pre></details>
+      </div>
+    </div>
+  </div>
+</div>
+</section><section id="github" class="section section--dark github">
+<div class="wrap">
+  <header class="section-head" data-reveal><p class="eyebrow"><span class="eyebrow-idx">03</span>GitHub 项目 · 2026-12-17 核验</p><h2 class="display">20 个开源项目，谁能接进用例集。</h2><p class="lead">候选 30 个，按测试音频、识别、判定、用例四段筛选；每个都用工具核验了 Stars、许可和最新 commit。三组试跑的数字与图表见上方实测。</p></header>
+  <div class="unified" data-reveal>
+    <div class="unified-main">
+      <p class="unified-k">统一样题</p>
+      <p class="unified-task">给一个语音 + 屏幕功能写出可执行的异常用例：选场景和模态 → 按异常类型展开 → 每条写前置、步骤、预期、可数的判定和优先级 → 用合成音频在开源 ASR / VAD 上找失败形态做依据 → 导出给评审和测试。</p>
+    </div>
+    <div class="unified-cols">
+      <div><h3>交付物</h3><ul><li>用例表（CSV / JSON）</li><li>覆盖矩阵（异常 × 模态组合）</li><li>测试音频生成脚本（无真人声音）</li><li>识别与 VAD 的失败样本记录</li><li>依据说明（实测 / 引用 / 推断）</li></ul></div>
+      <div><h3>通过标准</h3><ol><li>判定条件可数或可计时</li><li>每类异常都有「应该什么都不做」的负样本</li><li>P0 覆盖误执行、驾驶和隐私</li><li>每条用例标依据</li><li>不引用内部规范、不自称标准</li></ol></div>
+    </div>
+    <p class="unified-method">查询方式：按测试音频（espeak-ng / audiomentations / pyroomacoustics）、识别（whisper.cpp / faster-whisper / Vosk / FunASR / sherpa-onnx）、VAD 与唤醒（Silero / WebRTC VAD / openWakeWord / Porcupine）、对话与打断（pipecat / livekit agents / Rasa / TEN）、用例与测试（xstate / Hypothesis / Cucumber / Playwright / axe / Kiwi / Allure）列候选，用 repo: 精确核验 Stars、许可证和归档状态，再用 listCommits 取最新 commit。评分：业务适配 40 + 协同 30 + 运行追踪恢复 20 + 维护许可 10；Stars 只在同分时排序。</p>
+  </div>
+  <h3 class="subhead">加权得分</h3>
+  <div class="scoreboard" data-reveal><a class="score-row" href="#r01" data-status="实测通过">
+  <span class="sr-rank">01</span>
+  <span class="sr-name"><b>ggml-org/whisper.cpp</b><small>★ 56,176 · MIT · c331e9c</small></span>
+  <span class="sr-bar"><i style="--w:90%"></i></span>
+  <span class="sr-score">90</span>
+  <span class="sr-status st st-ok">实测通过</span>
+  <span class="sr-mech">Whisper 模型的 C/C++ 推理，CPU 上离线跑，可输出每个 token 的概率</span>
+</a><a class="score-row" href="#r02" data-status="实测通过">
+  <span class="sr-rank">02</span>
+  <span class="sr-name"><b>alphacep/vosk-api</b><small>★ 15,326 · Apache-2.0 · 62eff59</small></span>
+  <span class="sr-bar"><i style="--w:89%"></i></span>
+  <span class="sr-score">89</span>
+  <span class="sr-status st st-ok">实测通过</span>
+  <span class="sr-mech">Kaldi 小模型离线识别，支持词级置信度和限定语法（只认指定的句子）</span>
+</a><a class="score-row" href="#r03" data-status="实测通过">
+  <span class="sr-rank">03</span>
+  <span class="sr-name"><b>snakers4/silero-vad</b><small>★ 10,914 · MIT · 446da2a</small></span>
+  <span class="sr-bar"><i style="--w:87%"></i></span>
+  <span class="sr-score">87</span>
+  <span class="sr-status st st-ok">实测通过</span>
+  <span class="sr-mech">小型神经网络语音活动检测，ONNX 模型，32 ms 一帧给出说话概率</span>
+</a><a class="score-row" href="#r04" data-status="文档核验">
+  <span class="sr-rank">04</span>
+  <span class="sr-name"><b>statelyai/xstate</b><small>★ 30,658 · MIT · 3d47cfc</small></span>
+  <span class="sr-bar"><i style="--w:81%"></i></span>
+  <span class="sr-score">81</span>
+  <span class="sr-status st st-doc">文档核验</span>
+  <span class="sr-mech">状态机与状态图库，可以从状态图生成测试路径</span>
+</a><a class="score-row" href="#r05" data-status="文档核验">
+  <span class="sr-rank">05</span>
+  <span class="sr-name"><b>k2-fsa/sherpa-onnx</b><small>★ 16,667 · Apache-2.0 · 543a4ad</small></span>
+  <span class="sr-bar"><i style="--w:81%"></i></span>
+  <span class="sr-score">81</span>
+  <span class="sr-status st st-doc">文档核验</span>
+  <span class="sr-mech">基于 ONNX 的离线语音识别、唤醒词、VAD、TTS 一体工具包，支持车机常见的 ARM 平台</span>
+</a><a class="score-row" href="#r06" data-status="实测通过">
+  <span class="sr-rank">06</span>
+  <span class="sr-name"><b>microsoft/playwright</b><small>★ 102,684 · Apache-2.0 · 49c7076</small></span>
+  <span class="sr-bar"><i style="--w:80%"></i></span>
+  <span class="sr-score">80</span>
+  <span class="sr-status st st-ok">实测通过</span>
+  <span class="sr-mech">浏览器自动化测试</span>
+</a><a class="score-row" href="#r07" data-status="文档核验">
+  <span class="sr-rank">07</span>
+  <span class="sr-name"><b>pipecat-ai/pipecat</b><small>★ 17,859 · BSD-2-Clause · eaaf81a</small></span>
+  <span class="sr-bar"><i style="--w:78%"></i></span>
+  <span class="sr-score">78</span>
+  <span class="sr-status st st-doc">文档核验</span>
+  <span class="sr-mech">实时语音智能体框架，内置打断（barge-in）和轮次处理</span>
+</a><a class="score-row" href="#r08" data-status="文档核验">
+  <span class="sr-rank">08</span>
+  <span class="sr-name"><b>livekit/agents</b><small>★ 15,612 · Apache-2.0 · 51bd828</small></span>
+  <span class="sr-bar"><i style="--w:78%"></i></span>
+  <span class="sr-score">78</span>
+  <span class="sr-status st st-doc">文档核验</span>
+  <span class="sr-mech">实时语音智能体框架，带轮次检测（turn detection）</span>
+</a><a class="score-row" href="#r09" data-status="实测通过">
+  <span class="sr-rank">09</span>
+  <span class="sr-name"><b>espeak-ng/espeak-ng</b><small>★ 7,114 · GPL-3.0 · fe4ad0a</small></span>
+  <span class="sr-bar"><i style="--w:77%"></i></span>
+  <span class="sr-score">77</span>
+  <span class="sr-status st st-ok">实测通过</span>
+  <span class="sr-mech">共振峰语音合成，不基于真人录音</span>
+</a><a class="score-row" href="#r10" data-status="文档核验">
+  <span class="sr-rank">10</span>
+  <span class="sr-name"><b>modelscope/FunASR</b><small>★ 21,325 · MIT · dcaf47a</small></span>
+  <span class="sr-bar"><i style="--w:76%"></i></span>
+  <span class="sr-score">76</span>
+  <span class="sr-status st st-doc">文档核验</span>
+  <span class="sr-mech">中文语音识别工具包，含 VAD、标点、热词</span>
+</a><a class="score-row" href="#r11" data-status="文档核验">
+  <span class="sr-rank">11</span>
+  <span class="sr-name"><b>SYSTRAN/faster-whisper</b><small>★ 27,558 · MIT · 6cb639e</small></span>
+  <span class="sr-bar"><i style="--w:75%"></i></span>
+  <span class="sr-score">75</span>
+  <span class="sr-status st st-doc">文档核验</span>
+  <span class="sr-mech">基于 CTranslate2 的 Whisper 推理，带内置 VAD 过滤</span>
+</a><a class="score-row" href="#r12" data-status="文档核验">
+  <span class="sr-rank">12</span>
+  <span class="sr-name"><b>cucumber/cucumber-js</b><small>★ 5,418 · MIT · 93a755b</small></span>
+  <span class="sr-bar"><i style="--w:75%"></i></span>
+  <span class="sr-score">75</span>
+  <span class="sr-status st st-doc">文档核验</span>
+  <span class="sr-mech">Gherkin（Given/When/Then）格式的可执行用例</span>
+</a><a class="score-row" href="#r13" data-status="文档核验">
+  <span class="sr-rank">13</span>
+  <span class="sr-name"><b>iver56/audiomentations</b><small>★ 2,335 · MIT · 25f1dbf</small></span>
+  <span class="sr-bar"><i style="--w:74%"></i></span>
+  <span class="sr-score">74</span>
+  <span class="sr-status st st-doc">文档核验</span>
+  <span class="sr-mech">音频增强：加噪声、变速、混响等</span>
+</a><a class="score-row" href="#r14" data-status="文档核验">
+  <span class="sr-rank">14</span>
+  <span class="sr-name"><b>jitsi/jiwer</b><small>★ 955 · Apache-2.0 · 2227002</small></span>
+  <span class="sr-bar"><i style="--w:74%"></i></span>
+  <span class="sr-score">74</span>
+  <span class="sr-status st st-doc">文档核验</span>
+  <span class="sr-mech">计算词错误率 / 字错误率的 Python 库</span>
+</a><a class="score-row" href="#r15" data-status="文档核验">
+  <span class="sr-rank">15</span>
+  <span class="sr-name"><b>HypothesisWorks/hypothesis</b><small>★ 9,413 · NOASSERTION · f4c37ac</small></span>
+  <span class="sr-bar"><i style="--w:71%"></i></span>
+  <span class="sr-score">71</span>
+  <span class="sr-status st st-doc">文档核验</span>
+  <span class="sr-mech">基于属性的测试：自动生成大量输入找反例</span>
+</a><a class="score-row" href="#r16" data-status="实测通过">
+  <span class="sr-rank">16</span>
+  <span class="sr-name"><b>dequelabs/axe-core</b><small>★ 8,031 · MPL-2.0 · 2c38c3e</small></span>
+  <span class="sr-bar"><i style="--w:71%"></i></span>
+  <span class="sr-score">71</span>
+  <span class="sr-status st st-ok">实测通过</span>
+  <span class="sr-mech">网页可访问性自动检查</span>
+</a><a class="score-row" href="#r17" data-status="文档核验">
+  <span class="sr-rank">17</span>
+  <span class="sr-name"><b>LCAV/pyroomacoustics</b><small>★ 2,031 · MIT · 269dd9e</small></span>
+  <span class="sr-bar"><i style="--w:70%"></i></span>
+  <span class="sr-score">70</span>
+  <span class="sr-status st st-doc">文档核验</span>
+  <span class="sr-mech">房间声学仿真，可以模拟多声源、混响和麦克风阵列</span>
+</a><a class="score-row" href="#r18" data-status="文档核验">
+  <span class="sr-rank">18</span>
+  <span class="sr-name"><b>dscripka/openWakeWord</b><small>★ 3,023 · Apache-2.0 · 368c037</small></span>
+  <span class="sr-bar"><i style="--w:68%"></i></span>
+  <span class="sr-score">68</span>
+  <span class="sr-status st st-doc">文档核验</span>
+  <span class="sr-mech">开源唤醒词检测，可自训练唤醒词</span>
+</a><a class="score-row" href="#r19" data-status="文档核验">
+  <span class="sr-rank">19</span>
+  <span class="sr-name"><b>speechbrain/speechbrain</b><small>★ 11,986 · Apache-2.0 · c672b66</small></span>
+  <span class="sr-bar"><i style="--w:67%"></i></span>
+  <span class="sr-score">67</span>
+  <span class="sr-status st st-doc">文档核验</span>
+  <span class="sr-mech">语音工具包，含说话人识别、分离</span>
+</a><a class="score-row" href="#r20" data-status="实测受限">
+  <span class="sr-rank">20</span>
+  <span class="sr-name"><b>Picovoice/porcupine</b><small>★ 5,034 · Apache-2.0 · 08a4933</small></span>
+  <span class="sr-bar"><i style="--w:64%"></i></span>
+  <span class="sr-score">64</span>
+  <span class="sr-status st st-lim">实测受限</span>
+  <span class="sr-mech">商用唤醒词引擎，提供开源 SDK</span>
+</a></div>
+  <div class="board-legend"><span><i class="lg ok"></i>实测通过</span><span><i class="lg lim"></i>实测受限</span><span><i class="lg doc"></i>文档核验</span><span class="lg-note">候选 30 个，实纳 20 个；排除 10 个的原因见下。</span></div>
+  <details class="excluded"><summary>排除的 10 个候选与原因</summary><ul><li><b>wiseman/py-webrtcvad</b>：最后一次提交 2021-02-15；t3 对照用的是它的维护分支 webrtcvad-wheels（PyPI）</li><li><b>rhasspy/piper</b>：已归档；而且它的声音模型来自真人录音，本方向不用真人声音</li><li><b>mozilla/DeepSpeech</b>：已归档</li><li><b>kiwitcms/Kiwi</b>：repo: 精确检索失败，Stars 和许可无法核验</li><li><b>rhasspy/wyoming</b>：repo: 精确检索失败，Stars 和许可无法核验</li><li><b>openai/whisper</b>：PyTorch 原版，与 whisper.cpp / faster-whisper 重复；本机 CPU 用 whisper.cpp</li><li><b>RasaHQ/rasa</b>：完整对话平台，最后一次提交 2025-12-18，超出用例集范围</li><li><b>pyannote/pyannote-audio</b>：预训练模型要在 Hugging Face 登录同意条款后用令牌下载，本次不读取凭据</li><li><b>allure-framework/allure2</b>：测试报告工具，和本页 CSV / JSON 导出重复</li><li><b>TEN-framework/ten-framework</b>：许可证 NOASSERTION，功能与 pipecat / livekit 重复</li></ul></details>
+  <h3 class="subhead">逐项图解与试跑指令</h3>
+  <div class="cards"><article class="card repo-card" id="r01" data-reveal>
+  <img src="diagrams/repo-01.svg" alt="ggml-org/whisper.cpp 在用例集流程中的位置：音频：— / 识别：离线识别 + token 概率 / 判定：静音出字、概率不可靠 / 用例：误唤醒、超时、低置信的证据" width="720" height="300" loading="lazy">
+  <div class="repo-body">
+    <div class="repo-head"><span class="repo-rank">01</span><h4><a href="https://github.com/ggml-org/whisper.cpp">ggml-org/whisper.cpp</a></h4><span class="st st-ok">实测通过</span></div>
+    <dl>
+      <dt>核心机制</dt><dd>Whisper 模型的 C/C++ 推理，CPU 上离线跑，可输出每个 token 的概率</dd>
+      <dt>能借给用例集什么</dt><dd>给「误唤醒、超时、噪声、多人同说」几类用例找真实的失败样子：静音也会出字、两人同说概率反而更高</dd>
+      <dt>证据</dt><dd>t1：本机编译 commit c331e9c，ggml-base 模型，189 段合成音频；9 段静音 / 路噪 / 合成嘈杂声 9/9 输出了文字；英文两人同说词错误率 0.86，平均 token 概率 0.722（干净音频 0.707）</dd>
+      
+      <dt>试跑指令</dt><dd><code>cmake -B build &amp;&amp; cmake --build build --target whisper-cli &amp;&amp; python t1_whisper.py</code></dd>
+    </dl>
+    <div class="repo-foot"><a href="https://github.com/ggml-org/whisper.cpp/commit/c331e9ca30b539cb5104150cabd654b6d6cd011c">commit c331e9c ↗</a><span>★ 56,176 · MIT · 2026-12-11</span></div>
+  </div>
+</article><article class="card repo-card" id="r02" data-reveal>
+  <img src="diagrams/repo-02.svg" alt="alphacep/vosk-api 在用例集流程中的位置：音频：— / 识别：自由识别 vs 限定语法 / 判定：置信度门槛扫描 / 用例：噪声、低置信、打断的证据" width="720" height="300" loading="lazy">
+  <div class="repo-body">
+    <div class="repo-head"><span class="repo-rank">02</span><h4><a href="https://github.com/alphacep/vosk-api">alphacep/vosk-api</a></h4><span class="st st-ok">实测通过</span></div>
+    <dl>
+      <dt>核心机制</dt><dd>Kaldi 小模型离线识别，支持词级置信度和限定语法（只认指定的句子）</dd>
+      <dt>能借给用例集什么</dt><dd>限定指令语法和置信度门槛的对照数据：语法让噪声下的指令识别好很多，置信度当门槛基本无效</dd>
+      <dt>证据</dt><dd>t2：英文 0 dB 路噪下限定语法 8/10 完全正确（自由识别 0/10）；置信度 ≥0.9 的 21 条里 16 条有错字；半句音频 1/10 被补成完整指令</dd>
+      
+      <dt>试跑指令</dt><dd><code>pip install vosk &amp;&amp; python t2_vosk.py</code></dd>
+    </dl>
+    <div class="repo-foot"><a href="https://github.com/alphacep/vosk-api/commit/62eff59f481bed86f32c16f0b5748902fee6a8f6">commit 62eff59 ↗</a><span>★ 15,326 · Apache-2.0 · 2026-12-15</span></div>
+  </div>
+</article><article class="card repo-card" id="r03" data-reveal>
+  <img src="diagrams/repo-03.svg" alt="snakers4/silero-vad 在用例集流程中的位置：音频：— / 识别：语音活动检测 / 判定：起点延迟、噪声误判 / 用例：超时、打断、误唤醒的证据" width="720" height="300" loading="lazy">
+  <div class="repo-body">
+    <div class="repo-head"><span class="repo-rank">03</span><h4><a href="https://github.com/snakers4/silero-vad">snakers4/silero-vad</a></h4><span class="st st-ok">实测通过</span></div>
+    <dl>
+      <dt>核心机制</dt><dd>小型神经网络语音活动检测，ONNX 模型，32 ms 一帧给出说话概率</dd>
+      <dt>能借给用例集什么</dt><dd>超时、打断、误唤醒用例里「有没有人在说话」这一步的依据；和 WebRTC VAD 对比路噪误判</dd>
+      <dt>证据</dt><dd>t3：纯路噪 0/3 被判成语音（WebRTC VAD 3/3）；合成嘈杂人声 3/3 被判成语音；干净音频起点中位 0.48 s（真实起点 0.40 s）</dd>
+      
+      <dt>试跑指令</dt><dd><code>pip install onnxruntime &amp;&amp; python t3_vad.py</code></dd>
+    </dl>
+    <div class="repo-foot"><a href="https://github.com/snakers4/silero-vad/commit/446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4">commit 446da2a ↗</a><span>★ 10,914 · MIT · 2026-11-26</span></div>
+  </div>
+</article><article class="card repo-card" id="r04" data-reveal>
+  <img src="diagrams/repo-04.svg" alt="statelyai/xstate 在用例集流程中的位置：音频：— / 识别：— / 判定：状态覆盖 / 用例：状态图生成路径" width="720" height="300" loading="lazy">
+  <div class="repo-body">
+    <div class="repo-head"><span class="repo-rank">04</span><h4><a href="https://github.com/statelyai/xstate">statelyai/xstate</a></h4><span class="st st-doc">文档核验</span></div>
+    <dl>
+      <dt>核心机制</dt><dd>状态机与状态图库，可以从状态图生成测试路径</dd>
+      <dt>能借给用例集什么</dt><dd>把语音交互画成状态机（待唤醒 / 聆听 / 理解 / 确认 / 执行 / 播报），每条边都应有用例覆盖</dd>
+      <dt>证据</dt><dd>读文档；本次未运行（方向 07 已用过状态机思路）</dd>
+      
+      <dt>试跑指令</dt><dd><code>npm i xstate @xstate/graph</code></dd>
+    </dl>
+    <div class="repo-foot"><a href="https://github.com/statelyai/xstate/commit/3d47cfc2016098a8034de5ab6cd3f0152a8a50a1">commit 3d47cfc ↗</a><span>★ 30,658 · MIT · 2026-12-16</span></div>
+  </div>
+</article><article class="card repo-card" id="r05" data-reveal>
+  <img src="diagrams/repo-05.svg" alt="k2-fsa/sherpa-onnx 在用例集流程中的位置：音频：— / 识别：流式识别与唤醒词 / 判定：— / 用例：设备端复现" width="720" height="300" loading="lazy">
+  <div class="repo-body">
+    <div class="repo-head"><span class="repo-rank">05</span><h4><a href="https://github.com/k2-fsa/sherpa-onnx">k2-fsa/sherpa-onnx</a></h4><span class="st st-doc">文档核验</span></div>
+    <dl>
+      <dt>核心机制</dt><dd>基于 ONNX 的离线语音识别、唤醒词、VAD、TTS 一体工具包，支持车机常见的 ARM 平台</dd>
+      <dt>能借给用例集什么</dt><dd>如果要在设备端复现用例，它能把唤醒、VAD、识别串在一起</dd>
+      <dt>证据</dt><dd>读 README 和示例；本次未运行</dd>
+      
+      <dt>试跑指令</dt><dd><code>pip install sherpa-onnx</code></dd>
+    </dl>
+    <div class="repo-foot"><a href="https://github.com/k2-fsa/sherpa-onnx/commit/543a4ad07775f3bfc20ff17610848a23c19eba9f">commit 543a4ad ↗</a><span>★ 16,667 · Apache-2.0 · 2026-12-16</span></div>
+  </div>
+</article><article class="card repo-card" id="r06" data-reveal>
+  <img src="diagrams/repo-06.svg" alt="microsoft/playwright 在用例集流程中的位置：音频：— / 识别：— / 判定：页面自动化测试 / 用例：生成器验收" width="720" height="300" loading="lazy">
+  <div class="repo-body">
+    <div class="repo-head"><span class="repo-rank">06</span><h4><a href="https://github.com/microsoft/playwright">microsoft/playwright</a></h4><span class="st st-ok">实测通过</span></div>
+    <dl>
+      <dt>核心机制</dt><dd>浏览器自动化测试</dd>
+      <dt>能借给用例集什么</dt><dd>测本页用例生成器：生成数量、导出文件、键盘和手机宽度</dd>
+      <dt>证据</dt><dd>t4：用例数与独立计算一致、CSV/JSON 导出可解析、手机宽度、Web Speech 接口探测（见 t4_out.json）</dd>
+      
+      <dt>试跑指令</dt><dd><code>npm i playwright-core &amp;&amp; node t4_tool.mjs</code></dd>
+    </dl>
+    <div class="repo-foot"><a href="https://github.com/microsoft/playwright/commit/49c7076289af188b76fdd4a7e9c54f3d1d6312a8">commit 49c7076 ↗</a><span>★ 102,684 · Apache-2.0 · 2026-12-17</span></div>
+  </div>
+</article><article class="card repo-card" id="r07" data-reveal>
+  <img src="diagrams/repo-07.svg" alt="pipecat-ai/pipecat 在用例集流程中的位置：音频：— / 识别：流式管线 / 判定：打断处理 / 用例：打断" width="720" height="300" loading="lazy">
+  <div class="repo-body">
+    <div class="repo-head"><span class="repo-rank">07</span><h4><a href="https://github.com/pipecat-ai/pipecat">pipecat-ai/pipecat</a></h4><span class="st st-doc">文档核验</span></div>
+    <dl>
+      <dt>核心机制</dt><dd>实时语音智能体框架，内置打断（barge-in）和轮次处理</dd>
+      <dt>能借给用例集什么</dt><dd>打断类用例的工程参照：播报中检测到用户说话就停止 TTS</dd>
+      <dt>证据</dt><dd>读文档；本次未运行</dd>
+      <dt>许可</dt><dd>BSD-2-Clause</dd>
+      <dt>试跑指令</dt><dd><code>pip install pipecat-ai</code></dd>
+    </dl>
+    <div class="repo-foot"><a href="https://github.com/pipecat-ai/pipecat/commit/eaaf81a7d56a4fdc7549221a96ecba3c67beb292">commit eaaf81a ↗</a><span>★ 17,859 · BSD-2-Clause · 2026-12-17</span></div>
+  </div>
+</article><article class="card repo-card" id="r08" data-reveal>
+  <img src="diagrams/repo-08.svg" alt="livekit/agents 在用例集流程中的位置：音频：— / 识别：流式 / 判定：轮次检测 / 用例：超时、打断" width="720" height="300" loading="lazy">
+  <div class="repo-body">
+    <div class="repo-head"><span class="repo-rank">08</span><h4><a href="https://github.com/livekit/agents">livekit/agents</a></h4><span class="st st-doc">文档核验</span></div>
+    <dl>
+      <dt>核心机制</dt><dd>实时语音智能体框架，带轮次检测（turn detection）</dd>
+      <dt>能借给用例集什么</dt><dd>「用户说完了没有」的判断会直接影响超时和打断用例</dd>
+      <dt>证据</dt><dd>读文档；本次未运行</dd>
+      
+      <dt>试跑指令</dt><dd><code>pip install livekit-agents</code></dd>
+    </dl>
+    <div class="repo-foot"><a href="https://github.com/livekit/agents/commit/51bd828824574455085a8fe03d6c68821cb71ba1">commit 51bd828 ↗</a><span>★ 15,612 · Apache-2.0 · 2026-12-16</span></div>
+  </div>
+</article><article class="card repo-card" id="r09" data-reveal>
+  <img src="diagrams/repo-09.svg" alt="espeak-ng/espeak-ng 在用例集流程中的位置：音频：共振峰合成 / 识别：— / 判定：— / 用例：测试音频来源" width="720" height="300" loading="lazy">
+  <div class="repo-body">
+    <div class="repo-head"><span class="repo-rank">09</span><h4><a href="https://github.com/espeak-ng/espeak-ng">espeak-ng/espeak-ng</a></h4><span class="st st-ok">实测通过</span></div>
+    <dl>
+      <dt>核心机制</dt><dd>共振峰语音合成，不基于真人录音</dd>
+      <dt>能借给用例集什么</dt><dd>生成测试音频，不录、不用任何真人声音；同一句话可以改语速、音高，批量出样本</dd>
+      <dt>证据</dt><dd>t0：生成 189 段（中英各 10 条指令 × 9 种条件 + 9 段负样本）；英文合成能被识别，中文合成可懂度低（whisper 干净音频字错误率 0.73），中文结论只作参考</dd>
+      <dt>许可</dt><dd>GPL-3.0；只调用命令行生成音频，不分发它的代码</dd>
+      <dt>试跑指令</dt><dd><code>apt install espeak-ng &amp;&amp; python t0_synth.py</code></dd>
+    </dl>
+    <div class="repo-foot"><a href="https://github.com/espeak-ng/espeak-ng/commit/fe4ad0aa63a91d1ba3b90bb634e6aead00cd8aba">commit fe4ad0a ↗</a><span>★ 7,114 · GPL-3.0 · 2026-12-15</span></div>
+  </div>
+</article><article class="card repo-card" id="r10" data-reveal>
+  <img src="diagrams/repo-10.svg" alt="modelscope/FunASR 在用例集流程中的位置：音频：— / 识别：中文识别 + 热词 / 判定：— / 用例：方言、噪声" width="720" height="300" loading="lazy">
+  <div class="repo-body">
+    <div class="repo-head"><span class="repo-rank">10</span><h4><a href="https://github.com/modelscope/FunASR">modelscope/FunASR</a></h4><span class="st st-doc">文档核验</span></div>
+    <dl>
+      <dt>核心机制</dt><dd>中文语音识别工具包，含 VAD、标点、热词</dd>
+      <dt>能借给用例集什么</dt><dd>中文用例的识别侧对照；本次中文合成音频可懂度低，换真实中文测试集时用</dd>
+      <dt>证据</dt><dd>读 README；本次未运行</dd>
+      
+      <dt>试跑指令</dt><dd><code>pip install funasr</code></dd>
+    </dl>
+    <div class="repo-foot"><a href="https://github.com/modelscope/FunASR/commit/dcaf47aef68d58aeb5496e8a072955b4bbf907e7">commit dcaf47a ↗</a><span>★ 21,325 · MIT · 2026-12-16</span></div>
+  </div>
+</article><article class="card repo-card" id="r11" data-reveal>
+  <img src="diagrams/repo-11.svg" alt="SYSTRAN/faster-whisper 在用例集流程中的位置：音频：— / 识别：Whisper + VAD 过滤 / 判定：— / 用例：误唤醒" width="720" height="300" loading="lazy">
+  <div class="repo-body">
+    <div class="repo-head"><span class="repo-rank">11</span><h4><a href="https://github.com/SYSTRAN/faster-whisper">SYSTRAN/faster-whisper</a></h4><span class="st st-doc">文档核验</span></div>
+    <dl>
+      <dt>核心机制</dt><dd>基于 CTranslate2 的 Whisper 推理，带内置 VAD 过滤</dd>
+      <dt>能借给用例集什么</dt><dd>内置 VAD 过滤，可以直接拿 t1 的静音出字样本做对照</dd>
+      <dt>证据</dt><dd>读 README；本次未运行</dd>
+      
+      <dt>试跑指令</dt><dd><code>pip install faster-whisper</code></dd>
+    </dl>
+    <div class="repo-foot"><a href="https://github.com/SYSTRAN/faster-whisper/commit/6cb639e70786aea42b9233006ae60eaf07190bdb">commit 6cb639e ↗</a><span>★ 27,558 · MIT · 2026-11-12</span></div>
+  </div>
+</article><article class="card repo-card" id="r12" data-reveal>
+  <img src="diagrams/repo-12.svg" alt="cucumber/cucumber-js 在用例集流程中的位置：音频：— / 识别：— / 判定：可执行规格 / 用例：Gherkin 格式" width="720" height="300" loading="lazy">
+  <div class="repo-body">
+    <div class="repo-head"><span class="repo-rank">12</span><h4><a href="https://github.com/cucumber/cucumber-js">cucumber/cucumber-js</a></h4><span class="st st-doc">文档核验</span></div>
+    <dl>
+      <dt>核心机制</dt><dd>Gherkin（Given/When/Then）格式的可执行用例</dd>
+      <dt>能借给用例集什么</dt><dd>导出的用例可以改写成 Given 前置 / When 步骤 / Then 判定，让测试工程师直接接</dd>
+      <dt>证据</dt><dd>读文档；本次未运行</dd>
+      
+      <dt>试跑指令</dt><dd><code>npm i @cucumber/cucumber</code></dd>
+    </dl>
+    <div class="repo-foot"><a href="https://github.com/cucumber/cucumber-js/commit/93a755be31d4914202322d1e4e9b5caabb5a2cf0">commit 93a755b ↗</a><span>★ 5,418 · MIT · 2026-12-16</span></div>
+  </div>
+</article><article class="card repo-card" id="r13" data-reveal>
+  <img src="diagrams/repo-13.svg" alt="iver56/audiomentations 在用例集流程中的位置：音频：加噪 / 变速 / 识别：— / 判定：— / 用例：噪声条件" width="720" height="300" loading="lazy">
+  <div class="repo-body">
+    <div class="repo-head"><span class="repo-rank">13</span><h4><a href="https://github.com/iver56/audiomentations">iver56/audiomentations</a></h4><span class="st st-doc">文档核验</span></div>
+    <dl>
+      <dt>核心机制</dt><dd>音频增强：加噪声、变速、混响等</dd>
+      <dt>能借给用例集什么</dt><dd>批量造噪声、变速条件的现成工具；本页用 numpy 自己生成路噪</dd>
+      <dt>证据</dt><dd>已安装，未调用</dd>
+      
+      <dt>试跑指令</dt><dd><code>pip install audiomentations</code></dd>
+    </dl>
+    <div class="repo-foot"><a href="https://github.com/iver56/audiomentations/commit/25f1dbf3570359865289fdb3ef716ad2895d7099">commit 25f1dbf ↗</a><span>★ 2,335 · MIT · 2026-12-14</span></div>
+  </div>
+</article><article class="card repo-card" id="r14" data-reveal>
+  <img src="diagrams/repo-14.svg" alt="jitsi/jiwer 在用例集流程中的位置：音频：— / 识别：— / 判定：WER / CER / 用例：判定标准" width="720" height="300" loading="lazy">
+  <div class="repo-body">
+    <div class="repo-head"><span class="repo-rank">14</span><h4><a href="https://github.com/jitsi/jiwer">jitsi/jiwer</a></h4><span class="st st-doc">文档核验</span></div>
+    <dl>
+      <dt>核心机制</dt><dd>计算词错误率 / 字错误率的 Python 库</dd>
+      <dt>能借给用例集什么</dt><dd>识别错误率的标准算法参照；本页 t1/t2 用自写的编辑距离，口径相同</dd>
+      <dt>证据</dt><dd>已安装，未调用；本页自写编辑距离计算 WER/CER</dd>
+      
+      <dt>试跑指令</dt><dd><code>pip install jiwer</code></dd>
+    </dl>
+    <div class="repo-foot"><a href="https://github.com/jitsi/jiwer/commit/2227002889f20f3fb19d523eeb322732cb67b431">commit 2227002 ↗</a><span>★ 955 · Apache-2.0 · 2026-04-16</span></div>
+  </div>
+</article><article class="card repo-card" id="r15" data-reveal>
+  <img src="diagrams/repo-15.svg" alt="HypothesisWorks/hypothesis 在用例集流程中的位置：音频：— / 识别：— / 判定：属性测试 / 用例：边界条件" width="720" height="300" loading="lazy">
+  <div class="repo-body">
+    <div class="repo-head"><span class="repo-rank">15</span><h4><a href="https://github.com/HypothesisWorks/hypothesis">HypothesisWorks/hypothesis</a></h4><span class="st st-doc">文档核验</span></div>
+    <dl>
+      <dt>核心机制</dt><dd>基于属性的测试：自动生成大量输入找反例</dd>
+      <dt>能借给用例集什么</dt><dd>把「静音输入不应产生指令」写成属性，让工具自己找反例</dd>
+      <dt>证据</dt><dd>读文档；本次未运行</dd>
+      <dt>许可</dt><dd>MPL-2.0</dd>
+      <dt>试跑指令</dt><dd><code>pip install hypothesis</code></dd>
+    </dl>
+    <div class="repo-foot"><a href="https://github.com/HypothesisWorks/hypothesis/commit/f4c37acc7a30bd44ed9ec9f3d331abb251c7878d">commit f4c37ac ↗</a><span>★ 9,413 · NOASSERTION · 2026-12-16</span></div>
+  </div>
+</article><article class="card repo-card" id="r16" data-reveal>
+  <img src="diagrams/repo-16.svg" alt="dequelabs/axe-core 在用例集流程中的位置：音频：— / 识别：— / 判定：可访问性 / 用例：生成器验收" width="720" height="300" loading="lazy">
+  <div class="repo-body">
+    <div class="repo-head"><span class="repo-rank">16</span><h4><a href="https://github.com/dequelabs/axe-core">dequelabs/axe-core</a></h4><span class="st st-ok">实测通过</span></div>
+    <dl>
+      <dt>核心机制</dt><dd>网页可访问性自动检查</dd>
+      <dt>能借给用例集什么</dt><dd>检查本页生成器的可访问性</dd>
+      <dt>证据</dt><dd>t4：axe 检查结果见 t4_out.json，含反向对照</dd>
+      <dt>许可</dt><dd>MPL-2.0</dd>
+      <dt>试跑指令</dt><dd><code>npm i axe-core</code></dd>
+    </dl>
+    <div class="repo-foot"><a href="https://github.com/dequelabs/axe-core/commit/2c38c3e16dc302b228424e60f42b3e8fa34c43ce">commit 2c38c3e ↗</a><span>★ 8,031 · MPL-2.0 · 2026-12-15</span></div>
+  </div>
+</article><article class="card repo-card" id="r17" data-reveal>
+  <img src="diagrams/repo-17.svg" alt="LCAV/pyroomacoustics 在用例集流程中的位置：音频：多声源仿真 / 识别：— / 判定：— / 用例：多人同说" width="720" height="300" loading="lazy">
+  <div class="repo-body">
+    <div class="repo-head"><span class="repo-rank">17</span><h4><a href="https://github.com/LCAV/pyroomacoustics">LCAV/pyroomacoustics</a></h4><span class="st st-doc">文档核验</span></div>
+    <dl>
+      <dt>核心机制</dt><dd>房间声学仿真，可以模拟多声源、混响和麦克风阵列</dd>
+      <dt>能借给用例集什么</dt><dd>多人同说、座位声源区分类用例的仿真工具</dd>
+      <dt>证据</dt><dd>读文档；本次未运行</dd>
+      
+      <dt>试跑指令</dt><dd><code>pip install pyroomacoustics</code></dd>
+    </dl>
+    <div class="repo-foot"><a href="https://github.com/LCAV/pyroomacoustics/commit/269dd9ead3b9ced1cf683d6bbf4cf30b7652be53">commit 269dd9e ↗</a><span>★ 2,031 · MIT · 2026-12-15</span></div>
+  </div>
+</article><article class="card repo-card" id="r18" data-reveal>
+  <img src="diagrams/repo-18.svg" alt="dscripka/openWakeWord 在用例集流程中的位置：音频：— / 识别：唤醒词 / 判定：误唤醒率 / 用例：误唤醒" width="720" height="300" loading="lazy">
+  <div class="repo-body">
+    <div class="repo-head"><span class="repo-rank">18</span><h4><a href="https://github.com/dscripka/openWakeWord">dscripka/openWakeWord</a></h4><span class="st st-doc">文档核验</span></div>
+    <dl>
+      <dt>核心机制</dt><dd>开源唤醒词检测，可自训练唤醒词</dd>
+      <dt>能借给用例集什么</dt><dd>误唤醒类用例的检测侧工具</dd>
+      <dt>证据</dt><dd>读 README；预训练唤醒词为英文，本次未运行</dd>
+      
+      <dt>试跑指令</dt><dd><code>pip install openwakeword</code></dd>
+    </dl>
+    <div class="repo-foot"><a href="https://github.com/dscripka/openWakeWord/commit/368c03716d1e92591906a84949bc477f3a834455">commit 368c037 ↗</a><span>★ 3,023 · Apache-2.0 · 2025-12-30</span></div>
+  </div>
+</article><article class="card repo-card" id="r19" data-reveal>
+  <img src="diagrams/repo-19.svg" alt="speechbrain/speechbrain 在用例集流程中的位置：音频：— / 识别：说话人识别 / 判定：— / 用例：多人同说" width="720" height="300" loading="lazy">
+  <div class="repo-body">
+    <div class="repo-head"><span class="repo-rank">19</span><h4><a href="https://github.com/speechbrain/speechbrain">speechbrain/speechbrain</a></h4><span class="st st-doc">文档核验</span></div>
+    <dl>
+      <dt>核心机制</dt><dd>语音工具包，含说话人识别、分离</dd>
+      <dt>能借给用例集什么</dt><dd>多人同说时区分说话人的参照</dd>
+      <dt>证据</dt><dd>读文档；本次未运行</dd>
+      
+      <dt>试跑指令</dt><dd><code>pip install speechbrain</code></dd>
+    </dl>
+    <div class="repo-foot"><a href="https://github.com/speechbrain/speechbrain/commit/c672b6607d195b1fd2bf6e66c4b1eb281798bc02">commit c672b66 ↗</a><span>★ 11,986 · Apache-2.0 · 2026-11-25</span></div>
+  </div>
+</article><article class="card repo-card" id="r20" data-reveal>
+  <img src="diagrams/repo-20.svg" alt="Picovoice/porcupine 在用例集流程中的位置：音频：— / 识别：唤醒词 / 判定：— / 用例：误唤醒" width="720" height="300" loading="lazy">
+  <div class="repo-body">
+    <div class="repo-head"><span class="repo-rank">20</span><h4><a href="https://github.com/Picovoice/porcupine">Picovoice/porcupine</a></h4><span class="st st-lim">实测受限</span></div>
+    <dl>
+      <dt>核心机制</dt><dd>商用唤醒词引擎，提供开源 SDK</dd>
+      <dt>能借给用例集什么</dt><dd>误唤醒用例的商用参照</dd>
+      <dt>证据</dt><dd>受限：运行需要在 Picovoice 控制台申请 AccessKey，本次不注册账号、不读取凭据</dd>
+      
+      <dt>试跑指令</dt><dd><code>pip install pvporcupine（需 AccessKey）</code></dd>
+    </dl>
+    <div class="repo-foot"><a href="https://github.com/Picovoice/porcupine/commit/08a4933538662034b923b2feef8905fdbe368875">commit 08a4933 ↗</a><span>★ 5,034 · Apache-2.0 · 2026-12-16</span></div>
+  </div>
+</article></div>
+</div>
+</section><section id="global" class="section section--white global">
+<div class="wrap">
+  <header class="section-head" data-reveal><p class="eyebrow"><span class="eyebrow-idx">WORLD</span>全球坐标 · 2026-12-17 查阅</p><h2 class="display">把用例放回世界的坐标系。</h2><p class="lead">13 份公开标准、设计指南、研究与产品文档，用来校准边界、术语和判定口径。它们不给现成答案，也不代表相关组织认可本站。</p></header>
+  <div class="ref-filters" role="group" aria-label="按类别筛选全球参照"><button type="button" class="filter-btn" data-cat="all" aria-pressed="true">全部</button><button type="button" class="filter-btn" data-cat="standard" aria-pressed="false">标准与法规</button><button type="button" class="filter-btn" data-cat="guide" aria-pressed="false">设计指南</button><button type="button" class="filter-btn" data-cat="research" aria-pressed="false">研究与论文</button><button type="button" class="filter-btn" data-cat="product" aria-pressed="false">产品与 API</button></div>
+  <div class="ref-grid" id="refGrid"><article class="refcard refcard--feature" data-cat="standard" data-reveal>
+  <div class="ref-feature-fig"><span class="ref-cat-pill">标准与法规</span><span class="ref-fig ref-fig--xl">2s / 12s</span><span class="ref-figcap">单次视线离路 / 累计离路</span></div>
+  <div class="ref-feature-body"><div class="ref-top"><span class="ref-org">NHTSA · 美国国家公路交通安全管理局</span><span class="ref-year">2013</span></div>
+<h3>分心看屏的两条红线</h3>
+<p>视觉-手动分心指南：单次视线离开道路不超过 2 秒、累计不超过 12 秒；行驶中禁用地址手动输入、看视频等任务。本页「驾驶中限制」用例的 2 秒 / 12 秒判定与它对齐，只看公开指南，不替代实车验证。</p>
+<a class="ref-link" href="https://www.federalregister.gov/documents/2013/04/26/2013-09883/visual-manual-nhtsa-driver-distraction-guidelines-for-in-vehicle-electronic-devices" target="_blank" rel="noopener noreferrer">Federal Register · 2013-04-26 ↗</a></div>
+</article><article class="refcard" data-cat="standard" data-reveal><span class="ref-cat">标准与法规</span><div class="ref-top"><span class="ref-org">ISO</span><span class="ref-year">2017</span></div><span class="ref-fig">15008</span><h3>车机屏幕的可读性基线</h3><p>ISO 15008:2017 规定行驶中车载屏幕的字符尺寸、对比度、亮度、眩光与图像稳定性。本页未购买正文，只核对官方摘要；它提醒屏幕侧预期也要写成可测的数值。</p><a class="ref-link" href="https://www.iso.org/standard/62784.html" target="_blank" rel="noopener noreferrer">iso.org · ISO 15008:2017 ↗</a></article><article class="refcard" data-cat="standard" data-reveal><span class="ref-cat">标准与法规</span><div class="ref-top"><span class="ref-org">ETSI</span><span class="ref-year">2009</span></div><span class="ref-fig">≈30 种语言</span><h3>通用语音命令词表</h3><p>ES 202 076 V2.1.1 为 ICT 设备定义最小命令词集合，覆盖约 30 种语言，只规定词表、不规定对话设计。「同一命令、不同说法」可直接用于方言与限定语法用例。</p><a class="ref-link" href="https://www.etsi.org/deliver/etsi_es/202000_202099/202076/02.01.01_60/es_202076v020101p.pdf" target="_blank" rel="noopener noreferrer">ETSI · PDF · V2.1.1 ↗</a></article><article class="refcard" data-cat="standard" data-reveal><span class="ref-cat">标准与法规</span><div class="ref-top"><span class="ref-org">W3C</span><span class="ref-year">2024</span></div><span class="ref-fig">24 px</span><h3>屏幕侧的无障碍底线</h3><p>WCAG 2.2 新增「目标尺寸最小 24×24 CSS px」，并要求字幕、音频控制、焦点可见。语音失败时屏幕必须提供可点按的替代路径，这些准则可以直接写成验收项。</p><a class="ref-link" href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">w3.org · WCAG 2.2 ↗</a></article><article class="refcard" data-cat="standard" data-reveal><span class="ref-cat">标准与法规</span><div class="ref-top"><span class="ref-org">W3C · Web Speech API</span><span class="ref-year">Living Spec</span></div><span class="ref-fig">接口 ≠ 可用</span><h3>浏览器语音接口只是入口</h3><p>社区规范定义了 SpeechRecognition 与 SpeechSynthesis 接口，但识别通常依赖在线服务，可用语音包因环境而异。本页只探测接口是否存在（无头 Chrome：接口在、语音包 0、麦克风调用 0），因此把浏览器识别标为受限。</p><a class="ref-link" href="https://wicg.github.io/speech-api/" target="_blank" rel="noopener noreferrer">wicg.github.io · Web Speech API ↗</a></article><article class="refcard" data-cat="guide" data-reveal><span class="ref-cat">设计指南</span><div class="ref-top"><span class="ref-org">Apple · Human Interface Guidelines</span><span class="ref-year">Siri</span></div><span class="ref-fig">听 + 看</span><h3>回应要同时能听、能看</h3><p>Apple 对 Siri 回应的要求：文字要清晰具体，语音回应必须能脱离屏幕独立成立，错误要说清原因。对应本页「预期反馈按语音 / 屏幕分栏写」和弱网失败时不能沉默。</p><a class="ref-link" href="https://developer.apple.com/design/human-interface-guidelines/siri" target="_blank" rel="noopener noreferrer">developer.apple.com · Siri HIG ↗</a></article><article class="refcard" data-cat="guide" data-reveal><span class="ref-cat">设计指南</span><div class="ref-top"><span class="ref-org">Google · Conversation Design</span><span class="ref-year">Errors</span></div><span class="ref-fig">最多 2 次</span><h3>无输入 / 无匹配的退路</h3><p>No Input 与 No Match 都最多重问两次，连续错误不超过 3 次，最后必须给出替代完成方式，不能停在死胡同。对应本页的超时、拒答与弱网无回复用例。</p><a class="ref-link" href="https://developers.google.com/assistant/conversation-design/errors" target="_blank" rel="noopener noreferrer">developers.google.com · Errors ↗</a></article><article class="refcard" data-cat="guide" data-reveal><span class="ref-cat">设计指南</span><div class="ref-top"><span class="ref-org">Google · Conversation Design</span><span class="ref-year">Confirmations</span></div><span class="ref-fig">显式 / 隐式</span><h3>确认留给高风险操作</h3><p>默认用隐式确认，只有难以撤销或代价高的操作才显式确认，并支持一步纠正。对应确认被打断、低置信与跨模态冲突里的最终状态唯一性。</p><a class="ref-link" href="https://developers.google.com/assistant/conversation-design/confirmations" target="_blank" rel="noopener noreferrer">developers.google.com · Confirmations ↗</a></article><article class="refcard" data-cat="guide" data-reveal><span class="ref-cat">设计指南</span><div class="ref-top"><span class="ref-org">Microsoft · HAX Toolkit</span><span class="ref-year">CHI 2019</span></div><span class="ref-fig">18 条</span><h3>系统出错时的设计准则</h3><p>面向人机交互的 18 条准则，覆盖初始、交互中、出错时、随时间四个阶段；高效纠正、存疑时缩小范围、说明原因三条，可直接对照异常流里的可恢复性与解释。</p><a class="ref-link" href="https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/" target="_blank" rel="noopener noreferrer">microsoft.com · HAX AI Guidelines ↗</a></article><article class="refcard" data-cat="research" data-reveal><span class="ref-cat">研究与论文</span><div class="ref-top"><span class="ref-org">OpenAI · arXiv 2212.04356</span><span class="ref-year">2022</span></div><span class="ref-fig">68 万小时</span><h3>弱监督训练与「幻觉」</h3><p>Whisper 用约 68 万小时弱监督音频训练；论文与模型卡都说明输入没有语音时可能输出不存在的文字，解码端用无语音概率阈值与 VAD 缓解。这给「负样本先行」提供了文献依据。</p><a class="ref-link" href="https://arxiv.org/abs/2212.04356" target="_blank" rel="noopener noreferrer">arxiv.org · 2212.04356 ↗</a></article><article class="refcard" data-cat="product" data-reveal><span class="ref-cat">产品与 API</span><div class="ref-top"><span class="ref-org">Apple · Siri</span><span class="ref-year">2026</span></div><span class="ref-fig">Siri AI</span><h3>产品风向：语音与屏幕合流</h3><p>Apple 将 Siri 描述为跨设备、可按场景选择语音或屏幕回应的助手（Siri AI 以 beta 推出，语言与地区分批开放）。入口越合并，语音 + 屏幕之间的冲突与降级用例越需要单独测。</p><a class="ref-link" href="https://www.apple.com/siri/" target="_blank" rel="noopener noreferrer">apple.com · Siri ↗</a></article><article class="refcard" data-cat="product" data-reveal><span class="ref-cat">产品与 API</span><div class="ref-top"><span class="ref-org">Google · Gemini Live API</span><span class="ref-year">Docs</span></div><span class="ref-fig">interrupted</span><h3>打断时先清空播放缓冲</h3><p>用户打断时服务端发送 interrupted 事件，客户端要立刻丢弃缓冲音频；开麦外放需要回声消除，否则模型会把自己的声音当成用户输入（自我打断）。可直接写成打断与误唤醒用例。</p><a class="ref-link" href="https://ai.google.dev/gemini-api/docs/live-guide" target="_blank" rel="noopener noreferrer">ai.google.dev · Live API guide ↗</a></article><article class="refcard" data-cat="product" data-reveal><span class="ref-cat">产品与 API</span><div class="ref-top"><span class="ref-org">OpenAI · Realtime API</span><span class="ref-year">Docs</span></div><span class="ref-fig">500 ms</span><h3>轮次检测是可调参数</h3><p>server_vad 默认 silence_duration_ms 为 500 ms，semantic_vad 按语义判断是否说完。阈值直接决定「用户说完了没有」，超时、半句补全与打断用例应把它列为变量。</p><a class="ref-link" href="https://developers.openai.com/api/docs/guides/realtime-vad" target="_blank" rel="noopener noreferrer">developers.openai.com · Realtime VAD ↗</a></article></div>
+  <p class="global-note">公开资料检索与链接核对：2026-12-17。标准与规范以官方发布为准；本页只引用公开摘要，不替代原文，也不意味着相关组织认可本站内容。ISO 与 Microsoft 页面可能对自动化访问返回限制，浏览器可正常打开。</p>
+</div>
+</section><section id="brief" class="section section--gray brief">
+<div class="wrap">
+  <header class="section-head" data-reveal><p class="eyebrow"><span class="eyebrow-idx">01</span>产品方案</p><h2 class="display">从一条用例，<br>到一个能卖的产品。</h2><p class="lead">先写清和方向 05 / 07 / 13 / 16 的分工，再列原需求没提、但做用例集必须先定的事，然后按 ①–⑤ 回答。</p></header>
+  <div class="bhead" data-reveal><h3>和前几个方向的关系</h3><p>借结构，不重复内容。</p></div>
+  <div class="rel-grid"><article class="rel-card" data-reveal><div class="rel-top"><h4><span class="rel-no">05</span> 汽车 HMI 知识库</h4></div><p class="rel-scope">座舱信息层级、状态机思路、分心约束</p><p class="rel-borrow">借状态机的分层（待唤醒 / 聆听 / 理解 / 确认 / 执行 / 播报）</p><p class="rel-avoid">不重复知识讲解</p></article><article class="rel-card" data-reveal><div class="rel-top"><h4><span class="rel-no">07</span> 交互走查 + 状态机异常流体检</h4></div><p class="rel-scope">给独立开发者做一次性走查服务</p><p class="rel-borrow">07 是按项目走查的服务</p><p class="rel-avoid">18 是可以反复用、可以导出的用例表，专门针对语音 + 屏幕</p></article><article class="rel-card" data-reveal><div class="rel-top"><h4><span class="rel-no">13</span> AI 产品交互模式拆解库</h4></div><p class="rel-scope">拒答、低置信、生成中等 AI 界面模式</p><p class="rel-borrow">借拒答和低置信的模式名</p><p class="rel-avoid">18 只写它们在语音里怎么测</p></article><article class="rel-card" data-reveal><div class="rel-top"><h4><span class="rel-no">16</span> 座舱交互拆解周刊</h4></div><p class="rel-scope">公开手册里的语音任务拆解、视线离路估算</p><p class="rel-borrow">驾驶中限制的判定引用 16 页面里的 NHTSA 单次 2 秒 / 累计 12 秒</p><p class="rel-avoid">不重复拆解具体车型</p></article></div>
+  <div class="bhead" data-reveal><h3>原需求没提、但要先定的 6 件事</h3><p>做用例集之前必须先有答案。</p></div>
+  <div class="decision-grid"><article class="decision-card" data-reveal><span class="decision-no">01</span><h4>先写负样本</h4><p>每类异常都要有「这时候系统应该什么都不做」的用例：t1 里 whisper.cpp 对静音和噪声 9/9 输出了文字，没有这类用例就测不出来。</p></article><article class="decision-card" data-reveal><span class="decision-no">02</span><h4>判定写成能数的东西：执行次数 = 0、几秒内有反馈、最终状态唯一，避免「体验良好」这类没法判的话</h4><p></p></article><article class="decision-card" data-reveal><span class="decision-no">03</span><h4>按风险分优先级，不按出现频率</h4><p>会误执行、涉及驾驶和隐私的放 P0。</p></article><article class="decision-card" data-reveal><span class="decision-no">04</span><h4>每条用例标依据：本页实测 / 引用 / 经验推断</h4><p>推断的要在项目里验证，不能当成标准。</p></article><article class="decision-card" data-reveal><span class="decision-no">05</span><h4>不把置信度当成唯一开关</h4><p>t2 里置信度 ≥0.9 的英文识别结果 21 条中 16 条有错字。</p></article><article class="decision-card" data-reveal><span class="decision-no">06</span><h4>用例只写可观察的行为，不写某家公司的实现方式，避免和任何内部规范撞车</h4><p></p></article></div>
+  <div class="bhead" data-reveal><h3>① 三类买家：在哪个阶段、要什么</h3></div>
+  <p class="callout" data-reveal>需求场景和付费触发点都是推断。本地数据没有这类用例集的直接成交样本；能力匹配（游戏状态机和边界审查经验）不等于有需求。</p>
+  <div class="buyer-grid"><article class="buyer-card" data-reveal><h4>座舱交互设计师</h4><p class="buyer-stage">方案评审前</p><p class="buyer-need">一张能对照的异常清单，评审时逐条问「这种情况我们怎么反馈」；需要语音和屏幕两侧的预期反馈写法</p><div class="buyer-trigger"><span>付费触发点（推断）</span><p>评审被问住、上线后被测试提了大量异常单</p></div></article><article class="buyer-card" data-reveal><h4>AI 硬件产品经理</h4><p class="buyer-stage">PRD 和验收标准阶段</p><p class="buyer-need">把异常写进验收标准：判定条件、优先级、哪些必须首版做</p><div class="buyer-trigger"><span>付费触发点（推断）</span><p>量产或发布前要列验收清单，缺一个系统的起点</p></div></article><article class="buyer-card" data-reveal><h4>测试工程师</h4><p class="buyer-stage">测试设计阶段</p><p class="buyer-need">结构化字段（前置 / 步骤 / 预期 / 判定 / 优先级），能导入用例管理工具；测试音频怎么造</p><div class="buyer-trigger"><span>付费触发点（推断）</span><p>新项目要在短时间内写出覆盖语音异常的用例</p></div></article></div>
+  <div class="bhead" data-reveal><h3>② MVP 结构与交付清单</h3><p>首版按「场景 × 模态组合 × 异常类型」组织，每个异常写 2–3 个变体，共 23 个变体模板；生成器按选择展开成具体用例。</p></div>
+  <div class="table-card"><div class="tw" tabindex="0" role="region" aria-label="表格 2，可横向滚动"><table class="table table--dense"><thead><tr><th>字段</th><th>写什么</th><th>示例</th></tr></thead><tbody><tr><td>用例 ID</td><td>场景-异常-模态-序号</td><td>car-overlap-voice+touch-1</td></tr><tr><td>场景 / 模态组合 / 异常类型</td><td>三个维度各取一个值</td><td>座舱 / 语音+触屏 / 多人同说</td></tr><tr><td>前置条件</td><td>测试开始前的状态</td><td>车内两人：主驾和副驾</td></tr><tr><td>步骤</td><td>可复现的操作序列</td><td>A 说指令，0.3 秒后 B 说另一条</td></tr><tr><td>预期反馈</td><td>按语音、屏幕、其他模态分别写</td><td>不把两句话拼成一条执行；屏幕显示两条候选</td></tr><tr><td>判定标准</td><td>可以数或可以计时的条件</td><td>拼接误执行 = 0</td></tr><tr><td>优先级</td><td>P0 / P1 / P2，按风险</td><td>P0</td></tr><tr><td>依据</td><td>本页实测 / 引用 / 经验推断，附证据</td><td>t1 / t2：两人同说词错误率 0.86 / 1.03</td></tr></tbody></table></div></div>
+  <div class="bhead" data-reveal><h3>首批覆盖的 6 个场景</h3><p>生成器目前内置座舱、家居、手机 3 类场景，每类 2 个代表任务；表里「通用 · 唤醒与退出」由误唤醒和超时两类异常覆盖。</p></div>
+  <div class="scenario-grid"><article class="scenario-card" data-reveal><span class="sc-no">01</span><h4>座舱</h4><p class="sc-task">导航：导航到最近的充电站</p><div class="sc-tags"><span>驾驶中限制</span><span>多人同说</span><span>半句指令</span></div></article><article class="scenario-card" data-reveal><span class="sc-no">02</span><h4>座舱</h4><p class="sc-task">车控：把空调调到 22 度</p><div class="sc-tags"><span>数值超范围</span><span>跨模态冲突</span><span>指令歧义</span></div></article><article class="scenario-card" data-reveal><span class="sc-no">03</span><h4>座舱</h4><p class="sc-task">通讯：给联系人打电话 / 发消息</p><div class="sc-tags"><span>隐私拒答</span><span>低置信</span><span>确认被打断</span></div></article><article class="scenario-card" data-reveal><span class="sc-no">04</span><h4>家居</h4><p class="sc-task">灯光与设备：把客厅灯调暗</p><div class="sc-tags"><span>电视声误唤醒</span><span>缺对象的指令</span></div></article><article class="scenario-card" data-reveal><span class="sc-no">05</span><h4>手机</h4><p class="sc-task">闹钟与日程：明早 7 点叫我起床</p><div class="sc-tags"><span>弱网无回复</span><span>超范围时间</span></div></article><article class="scenario-card" data-reveal><span class="sc-no">06</span><h4>通用</h4><p class="sc-task">唤醒与退出：唤醒后不说话 / 只有噪声</p><div class="sc-tags"><span>超时退出</span><span>静音出字</span></div></article></div>
+  <div class="bhead" data-reveal><h3>③ 定价阶梯（全部是假设）与更新、售后边界</h3></div>
+  <p class="callout" data-reveal>已知证据只有邻近品类：专业参考库模式如 SOOdesign 199 元 / 6,108（任务书已知数据，6,108 的具体口径未核实）。下表价格是待验证的假设。</p>
+  <div class="price-grid"><article class="price-card" data-reveal><div class="price-head"><span class="price-tier">个人版</span><span class="price-tag">假设价</span></div><p class="price-num">49–69 元</p><p class="price-body">6 个场景的用例表（CSV / 表格）+ 字段模板 + 测试音频制作方法</p><p class="price-check"><b>怎么验证</b>7 天内有人问价再挂价</p></article><article class="price-card price-card--hot" data-reveal><div class="price-head"><span class="price-tier">团队授权版</span><span class="price-tag">假设价</span></div><p class="price-num">299–499 元</p><p class="price-body">个人版 + 团队内部使用和改写授权（10 人以内）+ 一年内的更新</p><p class="price-check"><b>怎么验证</b>先看是否有人问「团队能不能用」</p></article><article class="price-card" data-reveal><div class="price-head"><span class="price-tier">含讲解版</span><span class="price-tag">假设价</span></div><p class="price-num">699–999 元</p><p class="price-body">团队版 + 1 次 60 分钟线上讲解，按买家项目挑重点用例</p><p class="price-check"><b>怎么验证</b>有团队版成交后再开</p></article></div>
+  <ul class="boundary-list" data-reveal><li>更新：每季度最多一次，增补场景或异常类型；已购版本不收回。</li><li>售后只管：文件打不开、字段含义解释、明显错字。</li><li>不管：替买家写项目专属用例、做测试执行、对买家产品的质量负责。</li><li>用例是检查清单，不是标准，也不保证产品通过任何认证；详情页要写明。</li></ul>
+  <div class="bhead" data-reveal><h3>④ 7 天最小验证</h3><p>成功线和止损线都是建议值，可以按你的同行圈子大小调整。</p></div>
+  <div class="day-grid"><article class="day-card" data-reveal><span class="day-d">D1</span><p class="day-do">选 1 个场景（建议座舱导航），用生成器出完整用例，人工逐条改写</p><p class="day-out"><span>产出</span>约 30 条用例的样例表</p></article><article class="day-card" data-reveal><span class="day-d">D2</span><p class="day-do">补齐依据：哪些有实测、哪些是推断；造 10 段测试音频</p><p class="day-out"><span>产出</span>带依据的样例表 + 音频说明</p></article><article class="day-card" data-reveal><span class="day-d">D3</span><p class="day-do">写公开解读文章草稿：讲 3 个最容易漏的异常和怎么判定</p><p class="day-out"><span>产出</span>文章草稿（由你本人发布）</p></article><article class="day-card" data-reveal><span class="day-d">D4–D6</span><p class="day-do">你把样例发给熟悉的同行（座舱设计、产品、测试各 2–3 人），收集反馈</p><p class="day-out"><span>产出</span>反馈记录（由你提供）</p></article><article class="day-card" data-reveal><span class="day-d">D7</span><p class="day-do">复盘：哪些用例被说有用、哪些被说缺失、有没有人问价</p><p class="day-out"><span>产出</span>数据表 + 下一步</p></article></div>
+  <div class="line-grid"><article class="line-card line-ok" data-reveal><span class="line-k">成功线</span><p class="line-v">至少 5 位从业者给出具体反馈（指出缺失或可直接用的条目），且至少 2 人问完整版价格；或文章收藏 ≥ 50</p><p class="line-n">满足就做个人版</p></article><article class="line-card line-stop" data-reveal><span class="line-k">止损线</span><p class="line-v">有效反馈少于 2 条且没人问价</p><p class="line-n">停手；样例表放进 HMI 作品集，作为异常流设计能力的证明</p></article></div>
+  <div class="bhead" data-reveal><h3>⑤ 3 条标题、样例结构、风险清单</h3></div>
+  <ol class="titles-list" data-reveal><li><span>01</span><p>座舱语音异常用例 30 条：误唤醒、打断、多人同说怎么判通过</p></li><li><span>02</span><p>语音 + 屏幕交互，最容易漏的 11 类异常（附可导出用例表）</p></li><li><span>03</span><p>静音也会被识别出字？用合成音频测了 189 段，整理成测试用例</p></li></ol>
+  <div class="table-card"><div class="tw" tabindex="0" role="region" aria-label="表格 3，可横向滚动"><table class="table table--dense"><thead><tr><th>样例段落</th><th>放什么</th></tr></thead><tbody><tr><td>开头</td><td>一个真实失败：静音输入被识别成一句话</td></tr><tr><td>覆盖矩阵</td><td>11 类异常 × 4 种模态组合的热力图</td></tr><tr><td>3 条样例用例</td><td>完整字段，各带依据</td></tr><tr><td>怎么用</td><td>评审时怎么对照、测试时怎么导入</td></tr><tr><td>边界</td><td>这是检查清单，不是行业标准</td></tr></tbody></table></div></div>
+  <ul class="risk-list" data-reveal><li><span aria-hidden="true">✓</span><p>不引用公司内部规范：只用公开资料、本页实测和经验推断。</p></li><li><span aria-hidden="true">✓</span><p>不冒充行业标准：页面和文件里都写「检查清单」，不写「标准」「规范认证」。</p></li><li><span aria-hidden="true">✓</span><p>注明来源：每条用例带依据；引用的数值写出处（如 NHTSA 2 秒 / 12 秒引自方向 16 页面）。</p></li><li><span aria-hidden="true">✓</span><p>不录制、不使用任何真人声音：测试音频全部用 espeak-ng 合成。</p></li><li><span aria-hidden="true">✓</span><p>AI 生成的 3 张场景图只做页面示意，不进交付物。</p></li></ul>
+  <figure class="ai-fig ai-fig--brief" data-reveal>
+    <img data-img="desk" alt="AI 生成示意图：桌上打印的测试用例表格，红笔圈出几行" width="720" height="540" loading="lazy">
+    <figcaption>示意图（AI 生成）：评审时对照用例表</figcaption>
+  </figure>
+  <div class="bhead" data-reveal><h3>需要你本人确认或提供</h3></div>
+  <ol class="confirm-list" data-reveal><li><span>01</span><p>首个场景选座舱导航是否合适。</p></li><li><span>02</span><p>同行反馈：请你提供 5 位以上同行的意见（文字或截图），我不联系任何人。</p></li><li><span>03</span><p>定价假设是否接受；有没有同类参考库的价格截图可以替换。</p></li><li><span>04</span><p>文章由你本人发布；我只给草稿。</p></li><li><span>05</span><p>是否需要真实中文语音测试集（需要你提供有授权的数据）；本次中文合成音频可懂度低。</p></li></ol>
+  <p class="next-step" data-reveal>建议下一步：先做 D1，把座舱导航场景的 30 条用例人工改一遍，再发给同行。</p>
+</div>
+</section><section id="salary" class="section section--white salary">
+<div class="wrap">
+  <header class="section-head" data-reveal><p class="eyebrow"><span class="eyebrow-idx">02</span>岗位价格 · 推断</p><h2 class="display">这套能力在 HMI 求职里<br>值多少。</h2><p class="lead">没有可核验的招聘数据，下面的区间是推断，只用来排优先级；投递前请用招聘平台的实时岗位校准。</p></header>
+  <div class="salary-grid"><article class="salary-card" data-reveal><div class="sal-top"><span class="sal-tier">入门</span><span class="sal-bar"><i style="--w:34%"></i></span></div><h3>交互设计（语音方向）、测试助理</h3><p class="sal-range">12–20 万</p><p class="sal-ev">一套带字段的异常用例表 + 生成器</p></article><article class="salary-card" data-reveal><div class="sal-top"><span class="sal-tier">中级</span><span class="sal-bar"><i style="--w:58%"></i></span></div><h3>座舱语音交互设计师、语音测试工程师</h3><p class="sal-range">20–35 万</p><p class="sal-ev">用合成音频跑过 3 个开源工具的失败数据，用例判定可以数</p></article><article class="salary-card" data-reveal><div class="sal-top"><span class="sal-tier">资深</span><span class="sal-bar"><i style="--w:80%"></i></span></div><h3>资深 HMI 交互 / 多模态交互设计</h3><p class="sal-range">35–60 万</p><p class="sal-ev">从风险出发排优先级、把置信度和语法限制的取舍写进设计</p></article><article class="salary-card" data-reveal><div class="sal-top"><span class="sal-tier">负责人</span><span class="sal-bar"><i style="--w:100%"></i></span></div><h3>多模态交互或语音体验负责人</h3><p class="sal-range">60 万以上</p><p class="sal-ev">能把异常覆盖做成团队的评审和验收流程</p></article></div>
+  <p class="callout" data-reveal>座舱语音的真实条件（车内声学、麦克风阵列、方言分布）远比本页合成音频复杂；这里的数字只说明方法，不代表车上表现。</p>
+</div>
+</section><section id="principles" class="section section--dark principles">
+<div class="wrap">
+  <header class="section-head" data-reveal><p class="eyebrow"><span class="eyebrow-idx">04</span>第一性原理</p><h2 class="display">七个问题，先写结论。</h2><p class="lead">每一问先写结论，再写依据。</p></header>
+  <div class="q-grid"><article class="qcard" data-reveal><span class="q-no">01</span><p class="q-q">买家买的是什么？</p><h3 class="q-a">评审和测试设计时少漏几类异常，少返工</h3><p class="q-ev">推断；三类买家的触发点都落在「被问住」和「被提单」</p></article><article class="qcard" data-reveal><span class="q-no">02</span><p class="q-q">一条用例最少要有什么？</p><h3 class="q-a">前置、步骤、可判定的预期、优先级</h3><p class="q-ev">缺判定标准的用例无法执行；本页每条都写成可数或可计时</p></article><article class="qcard" data-reveal><span class="q-no">03</span><p class="q-q">异常从哪里来？</p><h3 class="q-a">语音链路的每一步都会错：有没有人说话、说的是什么、要做什么、该不该做</h3><p class="q-ev">t3 测前一步，t1 / t2 测第二步，生成器覆盖后两步</p></article><article class="qcard" data-reveal><span class="q-no">04</span><p class="q-q">最容易漏的是哪类？</p><h3 class="q-a">「应该什么都不做」的情况</h3><p class="q-ev">t1：静音和噪声 9/9 出字；t3：WebRTC VAD 把路噪判成语音</p></article><article class="qcard" data-reveal><span class="q-no">05</span><p class="q-q">置信度能当开关吗？</p><h3 class="q-a">不能单独用</h3><p class="q-ev">t2：置信度 ≥0.9 仍有 16/21 条错字；t1：多人同说时概率反而更高</p></article><article class="qcard" data-reveal><span class="q-no">06</span><p class="q-q">为什么不直接用行业标准？</p><h3 class="q-a">语音 + 屏幕没有一份公开的完整用例标准（推断）；有的是分散的指南</h3><p class="q-ev">所以本方向定位为检查清单，并标注依据</p></article><article class="qcard" data-reveal><span class="q-no">07</span><p class="q-q">什么情况下不该做？</p><h3 class="q-a">7 天里同行反馈少、没人问价；或者团队都已有成熟的内部用例库</h3><p class="q-ev">推断；止损线见 ④</p></article></div>
+  <figure class="ai-fig ai-fig--wide" data-reveal>
+    <img data-img="cockpit" alt="AI 生成示意图：无品牌座舱中控屏上显示语音聆听状态的波形" width="720" height="405" loading="lazy">
+    <figcaption>示意图（AI 生成，虚构无品牌座舱）：屏幕与语音需要一起定义异常反馈</figcaption>
+  </figure>
+</div>
+</section><section id="scale" class="section section--gray scale">
+<div class="wrap">
+  <header class="section-head" data-reveal><p class="eyebrow"><span class="eyebrow-idx">06</span>规模思维</p><h2 class="display">放大 100 倍，先坏在哪。</h2><p class="lead">设想从 23 个变体模板变成 2,000 个、买家从几个人变成几百个团队，只分析不改代码。</p></header>
+  <div class="scale-grid"><article class="scale-card" data-reveal><h3>模板</h3><div class="scale-flow"><div><span>现在</span><p>_data.py 里手写</p></div><span class="scale-arrow" aria-hidden="true">→</span><div><span>放大 100 倍后</span><p>2,000 个变体</p></div></div><p class="scale-break"><b>先坏在哪</b>同一异常不同人写法不一致，判定口径会漂</p></article><article class="scale-card" data-reveal><h3>生成</h3><div class="scale-flow"><div><span>现在</span><p>浏览器里实时展开</p></div><span class="scale-arrow" aria-hidden="true">→</span><div><span>放大 100 倍后</span><p>上万条</p></div></div><p class="scale-break"><b>先坏在哪</b>页面列表和热力图会卡；要分页、要按需生成</p></article><article class="scale-card" data-reveal><h3>依据</h3><div class="scale-flow"><div><span>现在</span><p>3 个开源工具 + 合成音频</p></div><span class="scale-arrow" aria-hidden="true">→</span><div><span>放大 100 倍后</span><p>多语言、多口音</p></div></div><p class="scale-break"><b>先坏在哪</b>合成音频代表不了真实口音；需要授权的真实数据</p></article><article class="scale-card" data-reveal><h3>更新</h3><div class="scale-flow"><div><span>现在</span><p>改模板重新生成</p></div><span class="scale-arrow" aria-hidden="true">→</span><div><span>放大 100 倍后</span><p>多个版本被不同团队使用</p></div></div><p class="scale-break"><b>先坏在哪</b>要有版本号和变更记录，否则买家不知道改了什么</p></article><article class="scale-card" data-reveal><h3>授权</h3><div class="scale-flow"><div><span>现在</span><p>一句话</p></div><span class="scale-arrow" aria-hidden="true">→</span><div><span>放大 100 倍后</span><p>几百个团队</p></div></div><p class="scale-break"><b>先坏在哪</b>团队授权要能对上订单和人数</p></article></div>
+  <p class="next-step" data-reveal>最先要补的是模板的写法规范（判定必须可数）和版本记录。</p>
+</div>
+</section><section id="risks" class="section section--white risks">
+<div class="wrap">
+  <header class="section-head" data-reveal><p class="eyebrow"><span class="eyebrow-idx">07</span>风险清单</p><h2 class="display">20 项风险：方向 18 × HMI 主线</h2><p class="lead">每一项写本方向的做法，以及在 HMI 主线工作里的对应。</p></header>
+  <div class="table-card"><div class="tw" tabindex="0" role="region" aria-label="表格 4，可横向滚动"><table class="table table--dense risk-table"><thead><tr><th class="n">#</th><th>风险</th><th>本方向做法</th><th>HMI 主线对照</th></tr></thead><tbody><tr><td class="n">01</td><td class="risk-name">把检查清单说成行业标准</td><td>页面和导出文件都写「检查清单」，并标依据</td><td>评审材料里区分标准、指南和团队约定</td></tr><tr><td class="n">02</td><td class="risk-name">引用公司内部规范</td><td>只用公开资料、本页实测和经验推断</td><td>离职和跳槽后不带走前公司的内部文档</td></tr><tr><td class="n">03</td><td class="risk-name">合成音频代表不了真人</td><td>结论只说方法和失败形态，不报车上指标</td><td>车上测试用授权的真实数据和实车声学</td></tr><tr><td class="n">04</td><td class="risk-name">中文合成可懂度低</td><td>中文结果只作参考，主要结论用英文合成音频</td><td>中文测试集要覆盖口音和方言</td></tr><tr><td class="n">05</td><td class="risk-name">使用真人声音</td><td>全部用 espeak-ng 共振峰合成，不录音</td><td>采集用户语音要有授权和脱敏</td></tr><tr><td class="n">06</td><td class="risk-name">静音也出字</td><td>负样本用例：静音、路噪、嘈杂声输入的执行次数必须为 0</td><td>车上待唤醒和聆听态的空输入测试</td></tr><tr><td class="n">07</td><td class="risk-name">把置信度当开关</td><td>按操作风险决定是否确认</td><td>高风险操作（导航改目的地、打电话）一律确认</td></tr><tr><td class="n">08</td><td class="risk-name">VAD 把噪声当人声</td><td>t3 对比两种 VAD；用例写明噪声下的期望</td><td>车内风噪、胎噪条件下的 VAD 选型</td></tr><tr><td class="n">09</td><td class="risk-name">多人同说被拼接</td><td>P0 用例：拼接误执行 = 0</td><td>座舱按座位声源区分说话人</td></tr><tr><td class="n">10</td><td class="risk-name">半句被补全执行</td><td>半句指令执行次数 = 0，必须追问</td><td>限定语法提升准确率，但要防补全</td></tr><tr><td class="n">11</td><td class="risk-name">驾驶中长时间看屏</td><td>判定引用方向 16 的 2 秒 / 12 秒</td><td>行驶中可用功能清单</td></tr><tr><td class="n">12</td><td class="risk-name">判定写得不可测</td><td>每条判定可数或可计时</td><td>验收标准要能被测试执行</td></tr><tr><td class="n">13</td><td class="risk-name">优先级按频率排</td><td>按风险排：误执行、安全、隐私为 P0</td><td>需求排期时的风险评估</td></tr><tr><td class="n">14</td><td class="risk-name">价格没有依据</td><td>全部标假设，邻近证据写清口径</td><td>需求评审里区分事实和假设</td></tr><tr><td class="n">15</td><td class="risk-name">同行反馈被当成市场证据</td><td>反馈由你提供，只作定性参考</td><td>用户研究样本量和偏差</td></tr><tr><td class="n">16</td><td class="risk-name">替用户联系同行或发布</td><td>只给草稿，不联系、不发布</td><td>对外沟通的审批流程</td></tr><tr><td class="n">17</td><td class="risk-name">用例过多没人看</td><td>生成器默认先显示前 30 条，按优先级排序</td><td>测试资源有限时先跑 P0</td></tr><tr><td class="n">18</td><td class="risk-name">导出格式不兼容</td><td>CSV 带 UTF-8 BOM，JSON 带字段说明</td><td>和用例管理工具的字段映射</td></tr><tr><td class="n">19</td><td class="risk-name">更新承诺过多</td><td>更新频率写死为每季度最多一次</td><td>长期维护成本</td></tr><tr><td class="n">20</td><td class="risk-name">挤占主线求职时间</td><td>止损线写死，样例直接进作品集</td><td>作品集里展示异常流设计能力</td></tr></tbody></table></div></div>
+</div>
+</section><section id="models" class="section section--gray models">
+<div class="wrap">
+  <header class="section-head" data-reveal><p class="eyebrow"><span class="eyebrow-idx">08</span>思维模型</p><h2 class="display">20 个思维模型，逐项核对。</h2><p class="lead">每一个模型在方向 18 里的落点，以及在哪里可以看到；补充 6 个原清单没有的。</p></header>
+  <div class="model-grid"><article class="model-card" data-reveal><span class="model-no">01</span><h3>第一性原理</h3><p>把语音链路拆成：有没有人说话 → 说了什么 → 要做什么 → 该不该做</p><span class="model-where">04 七问</span></article><article class="model-card" data-reveal><span class="model-no">02</span><h3>负样本先行</h3><p>先测「应该什么都不做」的输入</p><span class="model-where">03 Top 3</span></article><article class="model-card" data-reveal><span class="model-no">03</span><h3>可证伪</h3><p>判定写成可数或可计时的条件</p><span class="model-where">01 ② 字段表</span></article><article class="model-card" data-reveal><span class="model-no">04</span><h3>风险分级</h3><p>P0 = 误执行、安全、隐私</p><span class="model-where">05 生成器</span></article><article class="model-card" data-reveal><span class="model-no">05</span><h3>证据分级</h3><p>实测 / 引用 / 推断三类依据</p><span class="model-where">05 热力图符号</span></article><article class="model-card" data-reveal><span class="model-no">06</span><h3>口径意识</h3><p>6,108 的口径未核实就写未核实</p><span class="model-where">01 ③</span></article><article class="model-card" data-reveal><span class="model-no">07</span><h3>对照实验</h3><p>同一批音频跑三种工具、两种 VAD</p><span class="model-where">t1–t3</span></article><article class="model-card" data-reveal><span class="model-no">08</span><h3>控制变量</h3><p>同一句话只改一个条件（噪声、语速、音量、截断、重叠）</p><span class="model-where">t0</span></article><article class="model-card" data-reveal><span class="model-no">09</span><h3>反向对照</h3><p>axe 插入一个没有标签的复选框，应被报出</p><span class="model-where">t4</span></article><article class="model-card" data-reveal><span class="model-no">10</span><h3>基础率</h3><p>置信度门槛要看通过的里面有多少是错的</p><span class="model-where">t2 门槛扫描</span></article><article class="model-card" data-reveal><span class="model-no">11</span><h3>取舍显性化</h3><p>限定语法提升准确率，但会把半句补全</p><span class="model-where">t2</span></article><article class="model-card" data-reveal><span class="model-no">12</span><h3>最小可行产品</h3><p>1 个场景 30 条用例就去问同行</p><span class="model-where">01 ④</span></article><article class="model-card" data-reveal><span class="model-no">13</span><h3>止损线</h3><p>反馈少于 2 条且没人问价就停</p><span class="model-where">01 ④</span></article><article class="model-card" data-reveal><span class="model-no">14</span><h3>覆盖矩阵</h3><p>异常 × 模态组合，空格就是漏测</p><span class="model-where">05 热力图</span></article><article class="model-card" data-reveal><span class="model-no">15</span><h3>组合爆炸控制</h3><p>只展开有意义的组合（如家居不测视线）</p><span class="model-where">05 生成器规则</span></article><article class="model-card" data-reveal><span class="model-no">16</span><h3>状态机思维</h3><p>每个状态的每条出边都要有用例</p><span class="model-where">01 关系表（借方向 05）</span></article><article class="model-card" data-reveal><span class="model-no">17</span><h3>规模思维</h3><p>放大 100 倍先坏在写法规范和版本</p><span class="model-where">06</span></article><article class="model-card" data-reveal><span class="model-no">18</span><h3>机会成本</h3><p>副业和 HMI 求职互相挤占</p><span class="model-where">07 第 20 条</span></article><article class="model-card" data-reveal><span class="model-no">19</span><h3>降级设计</h3><p>语音失败时必须有触屏路径</p><span class="model-where">用例：方言、噪声</span></article><article class="model-card" data-reveal><span class="model-no">20</span><h3>可复现</h3><p>每个数字都能用 trials 里的命令重跑</p><span class="model-where">trials/</span></article></div>
+  <h3 class="subhead subhead--light">补充模型</h3>
+  <div class="model-grid model-grid--extra"><article class="model-card model-card--extra" data-reveal><h3>沉默失败</h3><p>系统该沉默时没沉默（静音出字），和该反馈时没反馈同样要测</p></article><article class="model-card model-card--extra" data-reveal><h3>古德哈特定律</h3><p>只盯置信度或词错误率，会忽略误执行这个真正的结果</p></article><article class="model-card model-card--extra" data-reveal><h3>合成数据边界</h3><p>合成音频能暴露失败形态，不能给出真实错误率</p></article><article class="model-card model-card--extra" data-reveal><h3>命名即接口</h3><p>异常类型和字段名固定，导出后才能被工具接住</p></article><article class="model-card model-card--extra" data-reveal><h3>权限最小化</h3><p>不开麦克风、不读凭据，Web Speech 只探测接口</p></article><article class="model-card model-card--extra" data-reveal><h3>证据随用例</h3><p>每条用例带依据和证据句，评审时可以直接追溯</p></article></div>
+</div>
+</section><section id="rounds" class="section section--white rounds-sec">
+<div class="wrap">
+  <header class="section-head" data-reveal><p class="eyebrow"><span class="eyebrow-idx">09</span>去 AI 味</p><h2 class="display">5 轮迭代记录。</h2><p class="lead">每轮写发现、改动和检查结果。原始记录见 iterations/ROUND_LOG.md。</p></header>
+  <ol class="rounds"><li class="round-item" data-reveal><span class="round-badge">R1</span><div class="round-body"><h3>套话扫描</h3><p><b>发现</b>扫描 24 个套话词（迭代记录除外）：{&quot;而不是&quot;: 2, &quot;正好&quot;: 1}。「而不是」来自 2 条用例模板，展开后在页面上重复出现。</p><p><b>改动</b>改写 faster-whisper 借鉴句和 2 条判定，用「不只看」「不自动选」直接说。</p><p class="round-check"><span>检查</span>python 扫描 index.html（去掉本节）+ cases-data.js + app.js <i aria-hidden="true">→</i> <b>命中 {}</b></p></div></li><li class="round-item" data-reveal><span class="round-badge">R2</span><div class="round-body"><h3>事实对账</h3><p><b>发现</b>逐条对照页面和 trials 输出：t0 行把引擎字符串截成了「espeak-ng /usr/l」（截到了数据目录路径）=True；思维模型表写 axe 反向对照是「无 alt 图片」，t4 实际插入的是无标签复选框=True。</p><p><b>改动</b>t0 行改为用正则取版本号 1.52.0；模型表按 t4 实际写法改。</p><p class="round-check"><span>检查</span>grep &#x27;/usr/l&#x27;、&#x27;无 alt 图片&#x27;；grep &#x27;espeak-ng 1.52.0&#x27; <i aria-hidden="true">→</i> <b>/usr/l False；无 alt False；版本号 True</b></p></div></li><li class="round-item" data-reveal><span class="round-badge">R3</span><div class="round-body"><h3>数字口径</h3><p><b>发现</b>用例判定里写了「5 分钟」「3 秒」「连续两次」等硬数字，读起来像标准；成功 / 止损线只在表头写了建议值。页面「建议值」出现 2 次。</p><p><b>改动</b>生成器说明里写明判定时长和次数是建议值；④ 表前加一句说明。</p><p class="round-check"><span>检查</span>数「建议值」出现次数 <i aria-hidden="true">→</i> <b>2 → 4 次</b></p></div></li><li class="round-item" data-reveal><span class="round-badge">R4</span><div class="round-body"><h3>说大话检查</h3><p><b>发现</b>首屏写「依据来自本机实测」，但默认 43 条用例里只有 16 条是实测依据，25 条是经验推断；这句会让人以为全部实测过。</p><p><b>改动</b>首屏改成「一部分依据来自本机实测」，并写出 43 条里 16 条。</p><p class="round-check"><span>检查</span>对照 t4 默认用例数与页面 #sum 文本 <i aria-hidden="true">→</i> <b>t4 默认 43 条；页面 #sum：实测 16 · 引用 2 · 推断 25</b></p></div></li><li class="round-item" data-reveal><span class="round-badge">R5</span><div class="round-body"><h3>逐条读用例</h3><p><b>发现</b>按「读给测试同事听」逐条读生成结果：误唤醒用例的预期写「中控屏不弹出语音面板」，后面又自动追加「可在中控屏上点按完成、撤销或改正」，前后矛盾；② 写首批 6 个场景，生成器里只有 3 类，没交代对应关系。</p><p><b>改动</b>误唤醒类不再追加触屏 / 手势 / 视线的通用预期；6 个场景表前写明与生成器 3 类场景的对应。</p><p class="round-check"><span>检查</span>t4 重跑（用例数不变）+ 浏览器里查误唤醒用例预期 <i aria-hidden="true">→</i> <b>t4 20/20，默认 43 条、全量 205 条不变；座舱误唤醒 6 条用例里带「点按完成」的 0 条（改前每条带触屏的组合都有）</b></p></div></li></ol>
+</div>
+</section><section id="verify" class="section section--gray verify">
+<div class="wrap">
+  <header class="section-head" data-reveal><p class="eyebrow"><span class="eyebrow-idx">10</span>验证与证据口径</p><h2 class="display">每个数字，都能查到底。</h2><p class="lead">本页所有数字的出处和检查方式。</p></header>
+  <div class="table-card"><div class="tw" tabindex="0" role="region" aria-label="表格 5，可横向滚动"><table class="table table--dense"><thead><tr><th>检查</th><th>结果</th><th>文件</th></tr></thead><tbody><tr><td>GitHub 20 个项目</td><td>repo: 精确检索 + listCommits，2026-12-17 08:20:33–08:23:26（上海时间）</td><td>samples/raw-info.json、verified-repos.json</td></tr><tr><td>全球参照 13 条</td><td>公开标准 / 指南 / 论文 / 产品文档，2026-12-17 核对链接与公开摘要；仅引用公开页面，不替代原文</td><td>本页 #global</td></tr><tr><td>测试音频（t0）</td><td>espeak-ng 1.52.0 合成 189 段、共 535 秒；中英各 10 条指令 × 9 种条件 + 9 段负样本</td><td>trials/t0_audio.json</td></tr><tr><td>whisper.cpp（t1）</td><td>负样本 9/9 出字；英文干净 0.294 → 两人同说 0.86（WER）</td><td>trials/t1_out.json</td></tr><tr><td>Vosk（t2）</td><td>英文 0 dB：自由识别 WER 0.944、限定语法 0.042；置信度 ≥0.9 的 21 条中 16 条有错；负样本自由识别 10/18 出字</td><td>trials/t2_out.json</td></tr><tr><td>VAD（t3）</td><td>纯路噪被判成语音：Silero 0/3，WebRTC 3/3；干净音频 Silero 起点中位 0.48 s</td><td>trials/t3_out.json</td></tr><tr><td>用例生成器（t4）</td><td>20/20 项通过；axe：critical 0、serious 0、moderate 0、minor 0</td><td>trials/t4_out.json</td></tr></tbody></table></div></div><div class="notes-card" data-reveal><h3>证据口径</h3><ul><li>测试音频全部由 espeak-ng 共振峰合成，噪声由 numpy 生成；没有录制或使用任何真人声音。「嘈杂人声」是合成语音倒放叠加，没有可懂内容。</li><li>合成音频只用来暴露失败形态（静音出字、置信度失灵、噪声误判），不代表真人或车上的识别率；中文合成可懂度低，中文结论只作参考。</li><li>「实测通过」只指开源工具在本机跑过（t0–t4）；每组条件只有 10 条，数字有波动，只看方向。</li><li>Web Speech API：页面只探测接口是否存在，不开麦克风；浏览器识别依赖在线服务，本次标为受限。</li><li>用例是检查清单，不是行业标准，也不来自任何公司的内部规范；依据为「经验推断」的条目需要按项目验证。</li><li>价格、阈值、成功线和止损线是建议值或假设；年薪区间是推断；SOOdesign 199 元 / 6,108 来自任务书，6,108 的口径未核实。</li><li>3 张场景图为 AI 生成，无品牌；证据图、仓库图和数据可视化由脚本绘制。</li><li>全球参照只引用公开可访问的标准摘要、设计指南、论文与产品文档；链接核对日期 2026-12-17。</li><li>没有发帖、上架、私信或联系任何人；没有读取或展示凭据；没有打开小红书。</li></ul></div>
+</div>
+</section>
 </main>
-<footer><span>方向 18 · 2026-12-17 · 测试音频全部合成 · 证据口径见 #verify</span><a href="#top">回到顶部 ↑</a></footer>
-<script src="cases-data.js"></script><script src="branch-note.js"></script><script src="assets-data-hero.js"></script><script src="assets-data-desk.js"></script><script src="assets-data-cockpit.js"></script><script src="app.js"></script></body></html>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand"><span class="brand-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13v-2M8 16V8M12 18V6M16 16V8M20 13v-2"/></svg></span><div><b>方向 18</b><span>多模态语音 + 屏幕交互异常用例集</span></div></div>
+    <p class="foot-note">2026-12-17 · 测试音频全部合成 · 证据口径见 <a href="#verify">#verify</a></p>
+    <div class="foot-links"><a href="https://github.com/wulinjun007/sidebiz-18-multimodal-voice-test-cases">GitHub 仓库 ↗</a><a href="#top">回到顶部 ↑</a></div>
+  </div>
+</footer>
+<script src="cases-data.js"></script>
+<script src="branch-note.js"></script>
+<script src="assets-data-hero.js"></script>
+<script src="assets-data-desk.js"></script>
+<script src="assets-data-cockpit.js"></script>
+<script src="app.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

@@ -180,15 +180,6 @@
 - allure-framework/allure2：测试报告工具，和本页 CSV / JSON 导出重复
 - TEN-framework/ten-framework：许可证 NOASSERTION，功能与 pipecat / livekit 重复
 
-### Top 3 试跑
-- whisper.cpp：负样本 9/9 出字；英文 WER 干净 0.294 / 0dB 0.458 / 两人同说 0.86；两人同说 token 概率 0.722 高于干净 0.707。
-- Vosk：英文 0dB 自由 0.944 vs 限定语法 0.042；置信度 ≥0.9 的 21 条中 16 条有错；半句 1/10 被补成完整指令。
-- Silero VAD：路噪 0/3 误判（WebRTC 3/3），合成嘈杂人声 3/3。
-- 生成器：20/20；axe {'critical': 0, 'serious': 0, 'moderate': 0, 'minor': 0}。
-
-最值得移植：负样本先行。
-
-
 ## 04 第一性原理 7 问
 
 每一问先写结论，再写依据。
@@ -216,6 +207,24 @@
 | 授权 | 一句话 | 几百个团队 | 团队授权要能对上订单和人数 |
 
 最先要补的是模板的写法规范（判定必须可数）和版本记录。
+
+## 全球公开参照（13 条）
+
+- **NHTSA · 美国国家公路交通安全管理局 · 分心看屏的两条红线（2013）**：视觉-手动分心指南：单次视线离开道路不超过 2 秒、累计不超过 12 秒；行驶中禁用地址手动输入、看视频等任务。本页「驾驶中限制」用例的 2 秒 / 12 秒判定与它对齐，只看公开指南，不替代实车验证。 [Federal Register · 2013-04-26](https://www.federalregister.gov/documents/2013/04/26/2013-09883/visual-manual-nhtsa-driver-distraction-guidelines-for-in-vehicle-electronic-devices)
+- **ISO · 车机屏幕的可读性基线（2017）**：ISO 15008:2017 规定行驶中车载屏幕的字符尺寸、对比度、亮度、眩光与图像稳定性。本页未购买正文，只核对官方摘要；它提醒屏幕侧预期也要写成可测的数值。 [iso.org · ISO 15008:2017](https://www.iso.org/standard/62784.html)
+- **ETSI · 通用语音命令词表（2009）**：ES 202 076 V2.1.1 为 ICT 设备定义最小命令词集合，覆盖约 30 种语言，只规定词表、不规定对话设计。「同一命令、不同说法」可直接用于方言与限定语法用例。 [ETSI · PDF · V2.1.1](https://www.etsi.org/deliver/etsi_es/202000_202099/202076/02.01.01_60/es_202076v020101p.pdf)
+- **W3C · 屏幕侧的无障碍底线（2024）**：WCAG 2.2 新增「目标尺寸最小 24×24 CSS px」，并要求字幕、音频控制、焦点可见。语音失败时屏幕必须提供可点按的替代路径，这些准则可以直接写成验收项。 [w3.org · WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+- **W3C · Web Speech API · 浏览器语音接口只是入口（Living Spec）**：社区规范定义了 SpeechRecognition 与 SpeechSynthesis 接口，但识别通常依赖在线服务，可用语音包因环境而异。本页只探测接口是否存在（无头 Chrome：接口在、语音包 0、麦克风调用 0），因此把浏览器识别标为受限。 [wicg.github.io · Web Speech API](https://wicg.github.io/speech-api/)
+- **Apple · Human Interface Guidelines · 回应要同时能听、能看（Siri）**：Apple 对 Siri 回应的要求：文字要清晰具体，语音回应必须能脱离屏幕独立成立，错误要说清原因。对应本页「预期反馈按语音 / 屏幕分栏写」和弱网失败时不能沉默。 [developer.apple.com · Siri HIG](https://developer.apple.com/design/human-interface-guidelines/siri)
+- **Google · Conversation Design · 无输入 / 无匹配的退路（Errors）**：No Input 与 No Match 都最多重问两次，连续错误不超过 3 次，最后必须给出替代完成方式，不能停在死胡同。对应本页的超时、拒答与弱网无回复用例。 [developers.google.com · Errors](https://developers.google.com/assistant/conversation-design/errors)
+- **Google · Conversation Design · 确认留给高风险操作（Confirmations）**：默认用隐式确认，只有难以撤销或代价高的操作才显式确认，并支持一步纠正。对应确认被打断、低置信与跨模态冲突里的最终状态唯一性。 [developers.google.com · Confirmations](https://developers.google.com/assistant/conversation-design/confirmations)
+- **Microsoft · HAX Toolkit · 系统出错时的设计准则（CHI 2019）**：面向人机交互的 18 条准则，覆盖初始、交互中、出错时、随时间四个阶段；高效纠正、存疑时缩小范围、说明原因三条，可直接对照异常流里的可恢复性与解释。 [microsoft.com · HAX AI Guidelines](https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/)
+- **OpenAI · arXiv 2212.04356 · 弱监督训练与「幻觉」（2022）**：Whisper 用约 68 万小时弱监督音频训练；论文与模型卡都说明输入没有语音时可能输出不存在的文字，解码端用无语音概率阈值与 VAD 缓解。这给「负样本先行」提供了文献依据。 [arxiv.org · 2212.04356](https://arxiv.org/abs/2212.04356)
+- **Apple · Siri · 产品风向：语音与屏幕合流（2026）**：Apple 将 Siri 描述为跨设备、可按场景选择语音或屏幕回应的助手（Siri AI 以 beta 推出，语言与地区分批开放）。入口越合并，语音 + 屏幕之间的冲突与降级用例越需要单独测。 [apple.com · Siri](https://www.apple.com/siri/)
+- **Google · Gemini Live API · 打断时先清空播放缓冲（Docs）**：用户打断时服务端发送 interrupted 事件，客户端要立刻丢弃缓冲音频；开麦外放需要回声消除，否则模型会把自己的声音当成用户输入（自我打断）。可直接写成打断与误唤醒用例。 [ai.google.dev · Live API guide](https://ai.google.dev/gemini-api/docs/live-guide)
+- **OpenAI · Realtime API · 轮次检测是可调参数（Docs）**：server_vad 默认 silence_duration_ms 为 500 ms，semantic_vad 按语义判断是否说完。阈值直接决定「用户说完了没有」，超时、半句补全与打断用例应把它列为变量。 [developers.openai.com · Realtime VAD](https://developers.openai.com/api/docs/guides/realtime-vad)
+
+公开资料检索与链接核对：2026-12-17。标准与规范以官方发布为准；本页只引用公开摘要，不替代原文，也不意味着相关组织认可本站内容。ISO 与 Microsoft 页面可能对自动化访问返回限制，浏览器可正常打开。
 
 ## 05 用例生成器与覆盖矩阵
 见在线页面；模板 samples/case-templates.json，示例导出 samples/sample-car-cases.csv / .json。
