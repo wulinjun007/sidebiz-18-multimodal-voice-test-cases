@@ -1,0 +1,213 @@
+{
+ "at": "2026-12-17T00:53:16.161Z",
+ "base": "https://wulinjun007.github.io/sidebiz-18-multimodal-voice-test-cases/",
+ "summary": {
+  "checks": 20,
+  "passed": 20,
+  "axe": {
+   "critical": 0,
+   "serious": 0,
+   "moderate": 0,
+   "minor": 0
+  },
+  "defaultCases": 43,
+  "fullCases": 205,
+  "carCases": 87,
+  "p0Full": 58,
+  "evFull": 84,
+  "webSpeech": {
+   "recognition": true,
+   "synthesis": true,
+   "voices": 0,
+   "micCalls": 0
+  }
+ },
+ "checks": [
+  {
+   "name": "默认选择（座舱 · 语音+触屏 · 11 类异常）用例数与独立计算一致",
+   "pass": true,
+   "info": "43 vs 43"
+  },
+  {
+   "name": "12 种场景 × 模态组合：页面用例数全部等于独立计算",
+   "pass": true,
+   "info": "[\"car/voice:21=21\",\"car/voice+touch:43=43\",\"car/voice+touch+gesture+gaze:87=87\",\"home/voice:19=19\",\"home/voice+touch:39=39\",\"home/voice+touch+gesture+gaze:59=59\",\"phone/voice:19=19\",\"phone/voice+touch:39=39\",\"phone/voice+touch+gesture+gaze:59=59\",\"car+home+phone/voice:59=59\",\"car+home+phone/voice+touch:121=121\",\"car+home+phone/voice+touch+gesture+gaze:205=205\"]"
+  },
+  {
+   "name": "规则：驾驶限制只出在座舱、跨模态冲突只出在双模态组合、座舱无 P2、家居无视线、手机无手势",
+   "pass": true,
+   "info": "{\"drvNonCar\":0,\"drv\":8,\"conf1\":0,\"conf\":7,\"carP2\":0,\"homeGaze\":0,\"phoneGesture\":0,\"ids\":205,\"n\":205,\"sorted\":true}"
+  },
+  {
+   "name": "全量用例 ID 不重复，按 P0→P1→P2 排序",
+   "pass": true,
+   "info": "205/205"
+  },
+  {
+   "name": "优先级筛选 P0：只剩 P0，条数与独立计算一致",
+   "pass": true,
+   "info": "58"
+  },
+  {
+   "name": "「只看有依据」：去掉经验推断条目，条数一致",
+   "pass": true,
+   "info": "84"
+  },
+  {
+   "name": "热力图：红圈 / 三角 / 蓝叉数量与格内依据一致，格内数字合计 = 用例数",
+   "pass": true,
+   "info": "{\"circles\":24,\"wantCircles\":24,\"tri\":4,\"wantTri\":4,\"cross\":15,\"wantCross\":15,\"sumN\":205,\"n\":205}"
+  },
+  {
+   "name": "列表先显示 30 条，「显示全部」后显示全部",
+   "pass": true,
+   "info": "30 → 205"
+  },
+  {
+   "name": "CSV：UTF-8 BOM、12 个表头、行数 = 用例数、每行 12 列",
+   "pass": true,
+   "info": "voice-screen-cases-car.csv 87 行"
+  },
+  {
+   "name": "JSON：可解析，count = cases.length = 用例数，含 selection 与 fields",
+   "pass": true,
+   "info": "voice-screen-cases-car.json"
+  },
+  {
+   "name": "不选异常：0 条并给出空状态提示",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "「全选 / 全不选」按钮恢复 11 类",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "键盘：空格勾选「家居」后用例重新生成，Tab 移到下一项",
+   "pass": true,
+   "info": "43→82 tab→scene:phone"
+  },
+  {
+   "name": "Web Speech 探测只读接口：有输出，getUserMedia 与 recognition.start 调用次数均为 0",
+   "pass": true,
+   "info": "{\"tag\":\"BUTTON\",\"recognition\":true,\"synthesis\":true,\"voices\":0,\"mic\":{\"gum\":0,\"start\":0}}"
+  },
+  {
+   "name": "三分支：每个分支按钮点亮各自的连线与节点",
+   "pass": true,
+   "info": "[\"n:5/6\",\"t:6/7\",\"r:7/7\"]"
+  },
+  {
+   "name": "页面图片全部加载、都有 alt",
+   "pass": true,
+   "info": "{\"n\":24,\"bad\":[],\"noAlt\":0}"
+  },
+  {
+   "name": "页面无脚本错误",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "axe 无 critical / serious 违规",
+   "pass": true,
+   "info": "{\"c\":{\"critical\":0,\"serious\":0,\"moderate\":0,\"minor\":0},\"ids\":[]}"
+  },
+  {
+   "name": "axe 反向对照：插入无标签复选框会被报出",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "手机 390 px：无横向溢出，表单占满宽度",
+   "pass": true,
+   "info": "{\"sw\":390,\"bad\":[],\"form\":320}"
+  }
+ ],
+ "grid": [
+  {
+   "sc": "car",
+   "mods": "voice",
+   "page": 21,
+   "indep": 21
+  },
+  {
+   "sc": "car",
+   "mods": "voice+touch",
+   "page": 43,
+   "indep": 43
+  },
+  {
+   "sc": "car",
+   "mods": "voice+touch+gesture+gaze",
+   "page": 87,
+   "indep": 87
+  },
+  {
+   "sc": "home",
+   "mods": "voice",
+   "page": 19,
+   "indep": 19
+  },
+  {
+   "sc": "home",
+   "mods": "voice+touch",
+   "page": 39,
+   "indep": 39
+  },
+  {
+   "sc": "home",
+   "mods": "voice+touch+gesture+gaze",
+   "page": 59,
+   "indep": 59
+  },
+  {
+   "sc": "phone",
+   "mods": "voice",
+   "page": 19,
+   "indep": 19
+  },
+  {
+   "sc": "phone",
+   "mods": "voice+touch",
+   "page": 39,
+   "indep": 39
+  },
+  {
+   "sc": "phone",
+   "mods": "voice+touch+gesture+gaze",
+   "page": 59,
+   "indep": 59
+  },
+  {
+   "sc": "car+home+phone",
+   "mods": "voice",
+   "page": 59,
+   "indep": 59
+  },
+  {
+   "sc": "car+home+phone",
+   "mods": "voice+touch",
+   "page": 121,
+   "indep": 121
+  },
+  {
+   "sc": "car+home+phone",
+   "mods": "voice+touch+gesture+gaze",
+   "page": 205,
+   "indep": 205
+  }
+ ],
+ "heat": {
+  "circles": 24,
+  "wantCircles": 24,
+  "tri": 4,
+  "wantTri": 4,
+  "cross": 15,
+  "wantCross": 15,
+  "sumN": 205,
+  "n": 205
+ },
+ "axeIds": [],
+ "probeText": "SpeechRecognition：浏览器提供了接口（是否可用还取决于麦克风权限和浏览器的识别服务；本页不会开启麦克风）\nspeechSynthesis：有接口，当前可用声音 0 个"
+}
