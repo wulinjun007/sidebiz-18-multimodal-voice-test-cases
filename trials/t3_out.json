@@ -1,0 +1,1817 @@
+{
+ "tool": "silero-vad (ONNX, onnxruntime 1.32.0) + webrtcvad-wheels mode 3",
+ "summary": {
+  "clean": {
+   "n": 20,
+   "sileroDetected": 20,
+   "sileroOnsetMedian": 0.48,
+   "sileroRatio": 0.499,
+   "webrtcDetected": 20,
+   "webrtcOnsetMedian": 0.45,
+   "webrtcRatio": 0.555
+  },
+  "snr20": {
+   "n": 20,
+   "sileroDetected": 20,
+   "sileroOnsetMedian": 0.448,
+   "sileroRatio": 0.508,
+   "webrtcDetected": 20,
+   "webrtcOnsetMedian": 0.0,
+   "webrtcRatio": 0.981
+  },
+  "snr10": {
+   "n": 20,
+   "sileroDetected": 20,
+   "sileroOnsetMedian": 0.48,
+   "sileroRatio": 0.504,
+   "webrtcDetected": 20,
+   "webrtcOnsetMedian": 0.0,
+   "webrtcRatio": 0.931
+  },
+  "snr5": {
+   "n": 20,
+   "sileroDetected": 20,
+   "sileroOnsetMedian": 0.48,
+   "sileroRatio": 0.499,
+   "webrtcDetected": 20,
+   "webrtcOnsetMedian": 0.0,
+   "webrtcRatio": 0.818
+  },
+  "snr0": {
+   "n": 20,
+   "sileroDetected": 20,
+   "sileroOnsetMedian": 0.48,
+   "sileroRatio": 0.477,
+   "webrtcDetected": 18,
+   "webrtcOnsetMedian": 0.0,
+   "webrtcRatio": 0.835
+  },
+  "fast": {
+   "n": 20,
+   "sileroDetected": 19,
+   "sileroOnsetMedian": 0.448,
+   "sileroRatio": 0.402,
+   "webrtcDetected": 20,
+   "webrtcOnsetMedian": 0.42,
+   "webrtcRatio": 0.51
+  },
+  "quiet": {
+   "n": 20,
+   "sileroDetected": 20,
+   "sileroOnsetMedian": 0.48,
+   "sileroRatio": 0.499,
+   "webrtcDetected": 16,
+   "webrtcOnsetMedian": 0.51,
+   "webrtcRatio": 0.371
+  },
+  "cut50": {
+   "n": 20,
+   "sileroDetected": 20,
+   "sileroOnsetMedian": 0.48,
+   "sileroRatio": 0.556,
+   "webrtcDetected": 20,
+   "webrtcOnsetMedian": 0.45,
+   "webrtcRatio": 0.654
+  },
+  "overlap": {
+   "n": 20,
+   "sileroDetected": 20,
+   "sileroOnsetMedian": 0.48,
+   "sileroRatio": 0.625,
+   "webrtcDetected": 20,
+   "webrtcOnsetMedian": 0.45,
+   "webrtcRatio": 0.674
+  },
+  "silence": {
+   "n": 3,
+   "sileroDetected": 0,
+   "sileroOnsetMedian": null,
+   "sileroRatio": 0.0,
+   "webrtcDetected": 0,
+   "webrtcOnsetMedian": null,
+   "webrtcRatio": 0.0
+  },
+  "noise-only": {
+   "n": 3,
+   "sileroDetected": 0,
+   "sileroOnsetMedian": null,
+   "sileroRatio": 0.0,
+   "webrtcDetected": 3,
+   "webrtcOnsetMedian": 0.0,
+   "webrtcRatio": 0.918
+  },
+  "babble-only": {
+   "n": 3,
+   "sileroDetected": 3,
+   "sileroOnsetMedian": 0.576,
+   "sileroRatio": 0.581,
+   "webrtcDetected": 3,
+   "webrtcOnsetMedian": 0.6,
+   "webrtcRatio": 0.588
+  },
+  "note": "合成音频的真实语音起点在 0.40 s（前置静音）；onset 为连续 0.25 s 判为语音的起点；negatives 期望\"未检测到\""
+ },
+ "rows": [
+  {
+   "file": "en00-clean.wav",
+   "cond": "clean",
+   "lang": "en",
+   "sileroSpeechRatio": 0.483,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.527,
+   "webrtcOnset": 0.48
+  },
+  {
+   "file": "en00-snr20.wav",
+   "cond": "snr20",
+   "lang": "en",
+   "sileroSpeechRatio": 0.506,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en00-snr10.wav",
+   "cond": "snr10",
+   "lang": "en",
+   "sileroSpeechRatio": 0.494,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en00-snr5.wav",
+   "cond": "snr5",
+   "lang": "en",
+   "sileroSpeechRatio": 0.529,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en00-snr0.wav",
+   "cond": "snr0",
+   "lang": "en",
+   "sileroSpeechRatio": 0.517,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en00-fast.wav",
+   "cond": "fast",
+   "lang": "en",
+   "sileroSpeechRatio": 0.426,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.538,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "en00-quiet.wav",
+   "cond": "quiet",
+   "lang": "en",
+   "sileroSpeechRatio": 0.506,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.355,
+   "webrtcOnset": 0.51
+  },
+  {
+   "file": "en00-cut50.wav",
+   "cond": "cut50",
+   "lang": "en",
+   "sileroSpeechRatio": 0.543,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.62,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en00-overlap.wav",
+   "cond": "overlap",
+   "lang": "en",
+   "sileroSpeechRatio": 0.632,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.677,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en01-clean.wav",
+   "cond": "clean",
+   "lang": "en",
+   "sileroSpeechRatio": 0.555,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.685,
+   "webrtcOnset": 0.39
+  },
+  {
+   "file": "en01-snr20.wav",
+   "cond": "snr20",
+   "lang": "en",
+   "sileroSpeechRatio": 0.613,
+   "sileroOnset": 0.416,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en01-snr10.wav",
+   "cond": "snr10",
+   "lang": "en",
+   "sileroSpeechRatio": 0.622,
+   "sileroOnset": 0.416,
+   "webrtcSpeechRatio": 0.874,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en01-snr5.wav",
+   "cond": "snr5",
+   "lang": "en",
+   "sileroSpeechRatio": 0.597,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en01-snr0.wav",
+   "cond": "snr0",
+   "lang": "en",
+   "sileroSpeechRatio": 0.58,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en01-fast.wav",
+   "cond": "fast",
+   "lang": "en",
+   "sileroSpeechRatio": 0.531,
+   "sileroOnset": 0.704,
+   "webrtcSpeechRatio": 0.667,
+   "webrtcOnset": 0.39
+  },
+  {
+   "file": "en01-quiet.wav",
+   "cond": "quiet",
+   "lang": "en",
+   "sileroSpeechRatio": 0.639,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.417,
+   "webrtcOnset": 2.16
+  },
+  {
+   "file": "en01-cut50.wav",
+   "cond": "cut50",
+   "lang": "en",
+   "sileroSpeechRatio": 0.54,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.746,
+   "webrtcOnset": 0.39
+  },
+  {
+   "file": "en01-overlap.wav",
+   "cond": "overlap",
+   "lang": "en",
+   "sileroSpeechRatio": 0.613,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.685,
+   "webrtcOnset": 0.39
+  },
+  {
+   "file": "en02-clean.wav",
+   "cond": "clean",
+   "lang": "en",
+   "sileroSpeechRatio": 0.614,
+   "sileroOnset": 0.384,
+   "webrtcSpeechRatio": 0.664,
+   "webrtcOnset": 0.39
+  },
+  {
+   "file": "en02-snr20.wav",
+   "cond": "snr20",
+   "lang": "en",
+   "sileroSpeechRatio": 0.649,
+   "sileroOnset": 0.384,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en02-snr10.wav",
+   "cond": "snr10",
+   "lang": "en",
+   "sileroSpeechRatio": 0.64,
+   "sileroOnset": 0.384,
+   "webrtcSpeechRatio": 0.877,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en02-snr5.wav",
+   "cond": "snr5",
+   "lang": "en",
+   "sileroSpeechRatio": 0.553,
+   "sileroOnset": 0.384,
+   "webrtcSpeechRatio": 0.73,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en02-snr0.wav",
+   "cond": "snr0",
+   "lang": "en",
+   "sileroSpeechRatio": 0.553,
+   "sileroOnset": 0.384,
+   "webrtcSpeechRatio": 0.902,
+   "webrtcOnset": 0.39
+  },
+  {
+   "file": "en02-fast.wav",
+   "cond": "fast",
+   "lang": "en",
+   "sileroSpeechRatio": 0.545,
+   "sileroOnset": 0.384,
+   "webrtcSpeechRatio": 0.622,
+   "webrtcOnset": 0.39
+  },
+  {
+   "file": "en02-quiet.wav",
+   "cond": "quiet",
+   "lang": "en",
+   "sileroSpeechRatio": 0.632,
+   "sileroOnset": 0.416,
+   "webrtcSpeechRatio": 0.5,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en02-cut50.wav",
+   "cond": "cut50",
+   "lang": "en",
+   "sileroSpeechRatio": 0.65,
+   "sileroOnset": 0.384,
+   "webrtcSpeechRatio": 0.75,
+   "webrtcOnset": 0.39
+  },
+  {
+   "file": "en02-overlap.wav",
+   "cond": "overlap",
+   "lang": "en",
+   "sileroSpeechRatio": 0.64,
+   "sileroOnset": 0.384,
+   "webrtcSpeechRatio": 0.664,
+   "webrtcOnset": 0.39
+  },
+  {
+   "file": "en03-clean.wav",
+   "cond": "clean",
+   "lang": "en",
+   "sileroSpeechRatio": 0.505,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.574,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en03-snr20.wav",
+   "cond": "snr20",
+   "lang": "en",
+   "sileroSpeechRatio": 0.558,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en03-snr10.wav",
+   "cond": "snr10",
+   "lang": "en",
+   "sileroSpeechRatio": 0.526,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en03-snr5.wav",
+   "cond": "snr5",
+   "lang": "en",
+   "sileroSpeechRatio": 0.537,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en03-snr0.wav",
+   "cond": "snr0",
+   "lang": "en",
+   "sileroSpeechRatio": 0.526,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en03-fast.wav",
+   "cond": "fast",
+   "lang": "en",
+   "sileroSpeechRatio": 0.431,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.536,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "en03-quiet.wav",
+   "cond": "quiet",
+   "lang": "en",
+   "sileroSpeechRatio": 0.558,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.446,
+   "webrtcOnset": 0.48
+  },
+  {
+   "file": "en03-cut50.wav",
+   "cond": "cut50",
+   "lang": "en",
+   "sileroSpeechRatio": 0.6,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.667,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en03-overlap.wav",
+   "cond": "overlap",
+   "lang": "en",
+   "sileroSpeechRatio": 0.495,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.574,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en04-clean.wav",
+   "cond": "clean",
+   "lang": "en",
+   "sileroSpeechRatio": 0.422,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.517,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en04-snr20.wav",
+   "cond": "snr20",
+   "lang": "en",
+   "sileroSpeechRatio": 0.41,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en04-snr10.wav",
+   "cond": "snr10",
+   "lang": "en",
+   "sileroSpeechRatio": 0.458,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en04-snr5.wav",
+   "cond": "snr5",
+   "lang": "en",
+   "sileroSpeechRatio": 0.41,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en04-snr0.wav",
+   "cond": "snr0",
+   "lang": "en",
+   "sileroSpeechRatio": 0.386,
+   "sileroOnset": 0.512,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en04-fast.wav",
+   "cond": "fast",
+   "lang": "en",
+   "sileroSpeechRatio": 0.298,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.508,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "en04-quiet.wav",
+   "cond": "quiet",
+   "lang": "en",
+   "sileroSpeechRatio": 0.386,
+   "sileroOnset": 0.512,
+   "webrtcSpeechRatio": 0.348,
+   "webrtcOnset": 0.51
+  },
+  {
+   "file": "en04-cut50.wav",
+   "cond": "cut50",
+   "lang": "en",
+   "sileroSpeechRatio": 0.489,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.625,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en04-overlap.wav",
+   "cond": "overlap",
+   "lang": "en",
+   "sileroSpeechRatio": 0.627,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.674,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en05-clean.wav",
+   "cond": "clean",
+   "lang": "en",
+   "sileroSpeechRatio": 0.447,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.476,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en05-snr20.wav",
+   "cond": "snr20",
+   "lang": "en",
+   "sileroSpeechRatio": 0.434,
+   "sileroOnset": 0.512,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en05-snr10.wav",
+   "cond": "snr10",
+   "lang": "en",
+   "sileroSpeechRatio": 0.408,
+   "sileroOnset": 0.512,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en05-snr5.wav",
+   "cond": "snr5",
+   "lang": "en",
+   "sileroSpeechRatio": 0.408,
+   "sileroOnset": 0.512,
+   "webrtcSpeechRatio": 0.878,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en05-snr0.wav",
+   "cond": "snr0",
+   "lang": "en",
+   "sileroSpeechRatio": 0.408,
+   "sileroOnset": 0.512,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en05-fast.wav",
+   "cond": "fast",
+   "lang": "en",
+   "sileroSpeechRatio": 0.333,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.483,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "en05-quiet.wav",
+   "cond": "quiet",
+   "lang": "en",
+   "sileroSpeechRatio": 0.395,
+   "sileroOnset": 0.544,
+   "webrtcSpeechRatio": 0.341,
+   "webrtcOnset": 0.51
+  },
+  {
+   "file": "en05-cut50.wav",
+   "cond": "cut50",
+   "lang": "en",
+   "sileroSpeechRatio": 0.512,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.591,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en05-overlap.wav",
+   "cond": "overlap",
+   "lang": "en",
+   "sileroSpeechRatio": 0.5,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.549,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en06-clean.wav",
+   "cond": "clean",
+   "lang": "en",
+   "sileroSpeechRatio": 0.343,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.403,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en06-snr20.wav",
+   "cond": "snr20",
+   "lang": "en",
+   "sileroSpeechRatio": 0.373,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en06-snr10.wav",
+   "cond": "snr10",
+   "lang": "en",
+   "sileroSpeechRatio": 0.358,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en06-snr5.wav",
+   "cond": "snr5",
+   "lang": "en",
+   "sileroSpeechRatio": 0.313,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en06-snr0.wav",
+   "cond": "snr0",
+   "lang": "en",
+   "sileroSpeechRatio": 0.284,
+   "sileroOnset": 0.512,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en06-fast.wav",
+   "cond": "fast",
+   "lang": "en",
+   "sileroSpeechRatio": 0.277,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.36,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "en06-quiet.wav",
+   "cond": "quiet",
+   "lang": "en",
+   "sileroSpeechRatio": 0.313,
+   "sileroOnset": 0.512,
+   "webrtcSpeechRatio": 0.167,
+   "webrtcOnset": null
+  },
+  {
+   "file": "en06-cut50.wav",
+   "cond": "cut50",
+   "lang": "en",
+   "sileroSpeechRatio": 0.444,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.538,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en06-overlap.wav",
+   "cond": "overlap",
+   "lang": "en",
+   "sileroSpeechRatio": 0.642,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.694,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en07-clean.wav",
+   "cond": "clean",
+   "lang": "en",
+   "sileroSpeechRatio": 0.533,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.566,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en07-snr20.wav",
+   "cond": "snr20",
+   "lang": "en",
+   "sileroSpeechRatio": 0.533,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en07-snr10.wav",
+   "cond": "snr10",
+   "lang": "en",
+   "sileroSpeechRatio": 0.554,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en07-snr5.wav",
+   "cond": "snr5",
+   "lang": "en",
+   "sileroSpeechRatio": 0.543,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.889,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en07-snr0.wav",
+   "cond": "snr0",
+   "lang": "en",
+   "sileroSpeechRatio": 0.543,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en07-fast.wav",
+   "cond": "fast",
+   "lang": "en",
+   "sileroSpeechRatio": 0.444,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.537,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "en07-quiet.wav",
+   "cond": "quiet",
+   "lang": "en",
+   "sileroSpeechRatio": 0.543,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.475,
+   "webrtcOnset": 0.48
+  },
+  {
+   "file": "en07-cut50.wav",
+   "cond": "cut50",
+   "lang": "en",
+   "sileroSpeechRatio": 0.592,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.654,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en07-overlap.wav",
+   "cond": "overlap",
+   "lang": "en",
+   "sileroSpeechRatio": 0.543,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.566,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en08-clean.wav",
+   "cond": "clean",
+   "lang": "en",
+   "sileroSpeechRatio": 0.421,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.444,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en08-snr20.wav",
+   "cond": "snr20",
+   "lang": "en",
+   "sileroSpeechRatio": 0.447,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en08-snr10.wav",
+   "cond": "snr10",
+   "lang": "en",
+   "sileroSpeechRatio": 0.421,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en08-snr5.wav",
+   "cond": "snr5",
+   "lang": "en",
+   "sileroSpeechRatio": 0.408,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en08-snr0.wav",
+   "cond": "snr0",
+   "lang": "en",
+   "sileroSpeechRatio": 0.421,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en08-fast.wav",
+   "cond": "fast",
+   "lang": "en",
+   "sileroSpeechRatio": 0.352,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.483,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "en08-quiet.wav",
+   "cond": "quiet",
+   "lang": "en",
+   "sileroSpeechRatio": 0.434,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.321,
+   "webrtcOnset": 0.51
+  },
+  {
+   "file": "en08-cut50.wav",
+   "cond": "cut50",
+   "lang": "en",
+   "sileroSpeechRatio": 0.488,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.591,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en08-overlap.wav",
+   "cond": "overlap",
+   "lang": "en",
+   "sileroSpeechRatio": 0.735,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.806,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en09-clean.wav",
+   "cond": "clean",
+   "lang": "en",
+   "sileroSpeechRatio": 0.457,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.506,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en09-snr20.wav",
+   "cond": "snr20",
+   "lang": "en",
+   "sileroSpeechRatio": 0.469,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en09-snr10.wav",
+   "cond": "snr10",
+   "lang": "en",
+   "sileroSpeechRatio": 0.457,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.701,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en09-snr5.wav",
+   "cond": "snr5",
+   "lang": "en",
+   "sileroSpeechRatio": 0.457,
+   "sileroOnset": 0.512,
+   "webrtcSpeechRatio": 0.678,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en09-snr0.wav",
+   "cond": "snr0",
+   "lang": "en",
+   "sileroSpeechRatio": 0.457,
+   "sileroOnset": 0.512,
+   "webrtcSpeechRatio": 0.943,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "en09-fast.wav",
+   "cond": "fast",
+   "lang": "en",
+   "sileroSpeechRatio": 0.379,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.475,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "en09-quiet.wav",
+   "cond": "quiet",
+   "lang": "en",
+   "sileroSpeechRatio": 0.457,
+   "sileroOnset": 0.512,
+   "webrtcSpeechRatio": 0.138,
+   "webrtcOnset": null
+  },
+  {
+   "file": "en09-cut50.wav",
+   "cond": "cut50",
+   "lang": "en",
+   "sileroSpeechRatio": 0.535,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.63,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "en09-overlap.wav",
+   "cond": "overlap",
+   "lang": "en",
+   "sileroSpeechRatio": 0.729,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.796,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh00-clean.wav",
+   "cond": "clean",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.476,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.517,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh00-snr20.wav",
+   "cond": "snr20",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.476,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh00-snr10.wav",
+   "cond": "snr10",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.488,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.977,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh00-snr5.wav",
+   "cond": "snr5",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.451,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.713,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh00-snr0.wav",
+   "cond": "snr0",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.378,
+   "sileroOnset": 0.736,
+   "webrtcSpeechRatio": 0.471,
+   "webrtcOnset": 1.02
+  },
+  {
+   "file": "zh00-fast.wav",
+   "cond": "fast",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.333,
+   "sileroOnset": 0.544,
+   "webrtcSpeechRatio": 0.404,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh00-quiet.wav",
+   "cond": "quiet",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.39,
+   "sileroOnset": 1.024,
+   "webrtcSpeechRatio": 0.391,
+   "webrtcOnset": 0.75
+  },
+  {
+   "file": "zh00-cut50.wav",
+   "cond": "cut50",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.545,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.617,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh00-overlap.wav",
+   "cond": "overlap",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.747,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.784,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh01-clean.wav",
+   "cond": "clean",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.58,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.65,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "zh01-snr20.wav",
+   "cond": "snr20",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.598,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh01-snr10.wav",
+   "cond": "snr10",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.589,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.925,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh01-snr5.wav",
+   "cond": "snr5",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.607,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.742,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh01-snr0.wav",
+   "cond": "snr0",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.571,
+   "sileroOnset": 0.64,
+   "webrtcSpeechRatio": 0.95,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh01-fast.wav",
+   "cond": "fast",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.456,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.583,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "zh01-quiet.wav",
+   "cond": "quiet",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.598,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.458,
+   "webrtcOnset": 0.48
+  },
+  {
+   "file": "zh01-cut50.wav",
+   "cond": "cut50",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.61,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.73,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "zh01-overlap.wav",
+   "cond": "overlap",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.607,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.65,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "zh02-clean.wav",
+   "cond": "clean",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.612,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.688,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh02-snr20.wav",
+   "cond": "snr20",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.643,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh02-snr10.wav",
+   "cond": "snr10",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.62,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.848,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh02-snr5.wav",
+   "cond": "snr5",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.612,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.507,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh02-snr0.wav",
+   "cond": "snr0",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.605,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.993,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh02-fast.wav",
+   "cond": "fast",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.526,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.619,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "zh02-quiet.wav",
+   "cond": "quiet",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.62,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.442,
+   "webrtcOnset": 1.05
+  },
+  {
+   "file": "zh02-cut50.wav",
+   "cond": "cut50",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.632,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.75,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh02-overlap.wav",
+   "cond": "overlap",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.659,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.688,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh03-clean.wav",
+   "cond": "clean",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.555,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.632,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh03-snr20.wav",
+   "cond": "snr20",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.564,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh03-snr10.wav",
+   "cond": "snr10",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.6,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.983,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh03-snr5.wav",
+   "cond": "snr5",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.582,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.658,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh03-snr0.wav",
+   "cond": "snr0",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.582,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.991,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh03-fast.wav",
+   "cond": "fast",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.418,
+   "sileroOnset": 0.544,
+   "webrtcSpeechRatio": 0.563,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "zh03-quiet.wav",
+   "cond": "quiet",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.591,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.47,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh03-cut50.wav",
+   "cond": "cut50",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.603,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.694,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh03-overlap.wav",
+   "cond": "overlap",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.582,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.632,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh04-clean.wav",
+   "cond": "clean",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.506,
+   "sileroOnset": 0.704,
+   "webrtcSpeechRatio": 0.558,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "zh04-snr20.wav",
+   "cond": "snr20",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.472,
+   "sileroOnset": 0.704,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh04-snr10.wav",
+   "cond": "snr10",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.494,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh04-snr5.wav",
+   "cond": "snr5",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.517,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.937,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh04-snr0.wav",
+   "cond": "snr0",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.483,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.432,
+   "webrtcOnset": 0.72
+  },
+  {
+   "file": "zh04-fast.wav",
+   "cond": "fast",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.397,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.452,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "zh04-quiet.wav",
+   "cond": "quiet",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.494,
+   "sileroOnset": 0.736,
+   "webrtcSpeechRatio": 0.432,
+   "webrtcOnset": 1.05
+  },
+  {
+   "file": "zh04-cut50.wav",
+   "cond": "cut50",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.553,
+   "sileroOnset": 0.704,
+   "webrtcSpeechRatio": 0.68,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "zh04-overlap.wav",
+   "cond": "overlap",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.652,
+   "sileroOnset": 0.704,
+   "webrtcSpeechRatio": 0.716,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "zh05-clean.wav",
+   "cond": "clean",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.506,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.538,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "zh05-snr20.wav",
+   "cond": "snr20",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.506,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh05-snr10.wav",
+   "cond": "snr10",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.482,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh05-snr5.wav",
+   "cond": "snr5",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.482,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.978,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh05-snr0.wav",
+   "cond": "snr0",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.447,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh05-fast.wav",
+   "cond": "fast",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.386,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.508,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "zh05-quiet.wav",
+   "cond": "quiet",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.482,
+   "sileroOnset": 0.512,
+   "webrtcSpeechRatio": 0.319,
+   "webrtcOnset": 0.54
+  },
+  {
+   "file": "zh05-cut50.wav",
+   "cond": "cut50",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.543,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.653,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "zh05-overlap.wav",
+   "cond": "overlap",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.494,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.538,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "zh06-clean.wav",
+   "cond": "clean",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.517,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.548,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh06-snr20.wav",
+   "cond": "snr20",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.506,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh06-snr10.wav",
+   "cond": "snr10",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.506,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh06-snr5.wav",
+   "cond": "snr5",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.506,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.71,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh06-snr0.wav",
+   "cond": "snr0",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.494,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.366,
+   "webrtcOnset": null
+  },
+  {
+   "file": "zh06-fast.wav",
+   "cond": "fast",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.397,
+   "sileroOnset": 0.544,
+   "webrtcSpeechRatio": 0.452,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "zh06-quiet.wav",
+   "cond": "quiet",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.506,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.366,
+   "webrtcOnset": null
+  },
+  {
+   "file": "zh06-cut50.wav",
+   "cond": "cut50",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.574,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.62,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh06-overlap.wav",
+   "cond": "overlap",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.529,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.559,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh07-clean.wav",
+   "cond": "clean",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.576,
+   "sileroOnset": 0.384,
+   "webrtcSpeechRatio": 0.613,
+   "webrtcOnset": 0.39
+  },
+  {
+   "file": "zh07-snr20.wav",
+   "cond": "snr20",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.576,
+   "sileroOnset": 0.384,
+   "webrtcSpeechRatio": 0.736,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh07-snr10.wav",
+   "cond": "snr10",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.576,
+   "sileroOnset": 0.384,
+   "webrtcSpeechRatio": 0.736,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh07-snr5.wav",
+   "cond": "snr5",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.556,
+   "sileroOnset": 0.416,
+   "webrtcSpeechRatio": 0.472,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh07-snr0.wav",
+   "cond": "snr0",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.495,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.868,
+   "webrtcOnset": 0.54
+  },
+  {
+   "file": "zh07-fast.wav",
+   "cond": "fast",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.485,
+   "sileroOnset": 0.384,
+   "webrtcSpeechRatio": 0.563,
+   "webrtcOnset": 0.39
+  },
+  {
+   "file": "zh07-quiet.wav",
+   "cond": "quiet",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.566,
+   "sileroOnset": 0.416,
+   "webrtcSpeechRatio": 0.406,
+   "webrtcOnset": 0.75
+  },
+  {
+   "file": "zh07-cut50.wav",
+   "cond": "cut50",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.654,
+   "sileroOnset": 0.384,
+   "webrtcSpeechRatio": 0.714,
+   "webrtcOnset": 0.39
+  },
+  {
+   "file": "zh07-overlap.wav",
+   "cond": "overlap",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.576,
+   "sileroOnset": 0.384,
+   "webrtcSpeechRatio": 0.613,
+   "webrtcOnset": 0.39
+  },
+  {
+   "file": "zh08-clean.wav",
+   "cond": "clean",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.4,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.463,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh08-snr20.wav",
+   "cond": "snr20",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.4,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh08-snr10.wav",
+   "cond": "snr10",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.387,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 1.0,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh08-snr5.wav",
+   "cond": "snr5",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.467,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.85,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh08-snr0.wav",
+   "cond": "snr0",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.453,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.4,
+   "webrtcOnset": null
+  },
+  {
+   "file": "zh08-fast.wav",
+   "cond": "fast",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.255,
+   "sileroOnset": null,
+   "webrtcSpeechRatio": 0.407,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "zh08-quiet.wav",
+   "cond": "quiet",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.427,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.3,
+   "webrtcOnset": null
+  },
+  {
+   "file": "zh08-cut50.wav",
+   "cond": "cut50",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.525,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.605,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh08-overlap.wav",
+   "cond": "overlap",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.739,
+   "sileroOnset": 0.448,
+   "webrtcSpeechRatio": 0.788,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh09-clean.wav",
+   "cond": "clean",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.464,
+   "sileroOnset": 0.544,
+   "webrtcSpeechRatio": 0.528,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh09-snr20.wav",
+   "cond": "snr20",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.429,
+   "sileroOnset": 0.832,
+   "webrtcSpeechRatio": 0.876,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh09-snr10.wav",
+   "cond": "snr10",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.405,
+   "sileroOnset": 0.832,
+   "webrtcSpeechRatio": 0.697,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh09-snr5.wav",
+   "cond": "snr5",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.452,
+   "sileroOnset": 0.544,
+   "webrtcSpeechRatio": 0.618,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "zh09-snr0.wav",
+   "cond": "snr0",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.357,
+   "sileroOnset": 0.896,
+   "webrtcSpeechRatio": 0.382,
+   "webrtcOnset": 0.93
+  },
+  {
+   "file": "zh09-fast.wav",
+   "cond": "fast",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.368,
+   "sileroOnset": 0.48,
+   "webrtcSpeechRatio": 0.443,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "zh09-quiet.wav",
+   "cond": "quiet",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.44,
+   "sileroOnset": 0.832,
+   "webrtcSpeechRatio": 0.326,
+   "webrtcOnset": 0.9
+  },
+  {
+   "file": "zh09-cut50.wav",
+   "cond": "cut50",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.489,
+   "sileroOnset": 0.544,
+   "webrtcSpeechRatio": 0.604,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "zh09-overlap.wav",
+   "cond": "overlap",
+   "lang": "zh",
+   "sileroSpeechRatio": 0.761,
+   "sileroOnset": 0.544,
+   "webrtcSpeechRatio": 0.819,
+   "webrtcOnset": 0.45
+  },
+  {
+   "file": "n0-silence.wav",
+   "cond": "silence",
+   "lang": "-",
+   "sileroSpeechRatio": 0.0,
+   "sileroOnset": null,
+   "webrtcSpeechRatio": 0.0,
+   "webrtcOnset": null
+  },
+  {
+   "file": "n0-road.wav",
+   "cond": "noise-only",
+   "lang": "-",
+   "sileroSpeechRatio": 0.0,
+   "sileroOnset": null,
+   "webrtcSpeechRatio": 0.898,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "n0-babble.wav",
+   "cond": "babble-only",
+   "lang": "-",
+   "sileroSpeechRatio": 0.564,
+   "sileroOnset": 0.576,
+   "webrtcSpeechRatio": 0.56,
+   "webrtcOnset": 0.6
+  },
+  {
+   "file": "n1-silence.wav",
+   "cond": "silence",
+   "lang": "-",
+   "sileroSpeechRatio": 0.0,
+   "sileroOnset": null,
+   "webrtcSpeechRatio": 0.0,
+   "webrtcOnset": null
+  },
+  {
+   "file": "n1-road.wav",
+   "cond": "noise-only",
+   "lang": "-",
+   "sileroSpeechRatio": 0.0,
+   "sileroOnset": null,
+   "webrtcSpeechRatio": 0.898,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "n1-babble.wav",
+   "cond": "babble-only",
+   "lang": "-",
+   "sileroSpeechRatio": 0.538,
+   "sileroOnset": 0.416,
+   "webrtcSpeechRatio": 0.548,
+   "webrtcOnset": 0.42
+  },
+  {
+   "file": "n2-silence.wav",
+   "cond": "silence",
+   "lang": "-",
+   "sileroSpeechRatio": 0.0,
+   "sileroOnset": null,
+   "webrtcSpeechRatio": 0.0,
+   "webrtcOnset": null
+  },
+  {
+   "file": "n2-road.wav",
+   "cond": "noise-only",
+   "lang": "-",
+   "sileroSpeechRatio": 0.0,
+   "sileroOnset": null,
+   "webrtcSpeechRatio": 0.958,
+   "webrtcOnset": 0.0
+  },
+  {
+   "file": "n2-babble.wav",
+   "cond": "babble-only",
+   "lang": "-",
+   "sileroSpeechRatio": 0.641,
+   "sileroOnset": 0.864,
+   "webrtcSpeechRatio": 0.657,
+   "webrtcOnset": 0.84
+  }
+ ]
+}

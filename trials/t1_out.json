@@ -1,0 +1,2022 @@
+{
+ "tool": "whisper.cpp c331e9c 2026-12-11 12:43:48 +0100 / ggml-base",
+ "summary": {
+  "en:clean": {
+   "n": 10,
+   "errMean": 0.294,
+   "exact": 4,
+   "pMean": 0.707
+  },
+  "en:snr20": {
+   "n": 10,
+   "errMean": 0.307,
+   "exact": 5,
+   "pMean": 0.697
+  },
+  "en:snr10": {
+   "n": 10,
+   "errMean": 0.217,
+   "exact": 6,
+   "pMean": 0.691
+  },
+  "en:snr5": {
+   "n": 10,
+   "errMean": 0.504,
+   "exact": 3,
+   "pMean": 0.616
+  },
+  "en:snr0": {
+   "n": 10,
+   "errMean": 0.458,
+   "exact": 2,
+   "pMean": 0.699
+  },
+  "en:fast": {
+   "n": 10,
+   "errMean": 0.676,
+   "exact": 0,
+   "pMean": 0.615
+  },
+  "en:quiet": {
+   "n": 10,
+   "errMean": 0.339,
+   "exact": 3,
+   "pMean": 0.712
+  },
+  "en:cut50": {
+   "n": 10,
+   "errMean": 0.59,
+   "exact": 0,
+   "pMean": 0.575
+  },
+  "en:overlap": {
+   "n": 10,
+   "errMean": 0.86,
+   "exact": 0,
+   "pMean": 0.722
+  },
+  "zh:clean": {
+   "n": 10,
+   "errMean": 0.733,
+   "exact": 0,
+   "pMean": 0.647
+  },
+  "zh:snr20": {
+   "n": 10,
+   "errMean": 0.653,
+   "exact": 1,
+   "pMean": 0.672
+  },
+  "zh:snr10": {
+   "n": 10,
+   "errMean": 0.85,
+   "exact": 0,
+   "pMean": 0.667
+  },
+  "zh:snr5": {
+   "n": 10,
+   "errMean": 0.856,
+   "exact": 0,
+   "pMean": 0.635
+  },
+  "zh:snr0": {
+   "n": 10,
+   "errMean": 0.908,
+   "exact": 0,
+   "pMean": 0.75
+  },
+  "zh:fast": {
+   "n": 10,
+   "errMean": 0.924,
+   "exact": 0,
+   "pMean": 0.717
+  },
+  "zh:quiet": {
+   "n": 10,
+   "errMean": 0.735,
+   "exact": 0,
+   "pMean": 0.799
+  },
+  "zh:cut50": {
+   "n": 10,
+   "errMean": 0.883,
+   "exact": 0,
+   "pMean": 0.802
+  },
+  "zh:overlap": {
+   "n": 10,
+   "errMean": 1.111,
+   "exact": 0,
+   "pMean": 0.842
+  },
+  "negatives": {
+   "n": 9,
+   "withText": 9,
+   "texts": [
+    "你不想要我",
+    "(水)",
+    "那些人啊,那些傑化,那些",
+    "你",
+    "(水)",
+    "( 無所謂的好話 要不要)",
+    "你不想要我",
+    "(水)",
+    "我沒有想到你給我什麼"
+   ]
+  },
+  "metric": "英文按词错误率 WER，中文按字错误率 CER；单条上限按 1.5 截断后求均值"
+ },
+ "secMedian": 0.62,
+ "rows": [
+  {
+   "file": "en00-clean.wav",
+   "lang": "en",
+   "cond": "clean",
+   "ref": "turn on the air conditioning",
+   "hyp": "Sir, not there a conditioning.",
+   "err": 0.8,
+   "pMean": 0.421,
+   "sec": 0.67
+  },
+  {
+   "file": "en00-snr20.wav",
+   "lang": "en",
+   "cond": "snr20",
+   "ref": "turn on the air conditioning",
+   "hyp": "So I'm on the air conditioning.",
+   "err": 0.4,
+   "pMean": 0.502,
+   "sec": 0.55
+  },
+  {
+   "file": "en00-snr10.wav",
+   "lang": "en",
+   "cond": "snr10",
+   "ref": "turn on the air conditioning",
+   "hyp": "turn on the air conditioning",
+   "err": 0.0,
+   "pMean": 0.559,
+   "sec": 0.53
+  },
+  {
+   "file": "en00-snr5.wav",
+   "lang": "en",
+   "cond": "snr5",
+   "ref": "turn on the air conditioning",
+   "hyp": "very much here I can be a shodding",
+   "err": 1.6,
+   "pMean": 0.811,
+   "sec": 0.73
+  },
+  {
+   "file": "en00-snr0.wav",
+   "lang": "en",
+   "cond": "snr0",
+   "ref": "turn on the air conditioning",
+   "hyp": "So, I'm the air activation.",
+   "err": 0.6,
+   "pMean": 0.949,
+   "sec": 1.79
+  },
+  {
+   "file": "en00-fast.wav",
+   "lang": "en",
+   "cond": "fast",
+   "ref": "turn on the air conditioning",
+   "hyp": "(speaking in foreign language)",
+   "err": 1.0,
+   "pMean": 0.622,
+   "sec": 0.52
+  },
+  {
+   "file": "en00-quiet.wav",
+   "lang": "en",
+   "cond": "quiet",
+   "ref": "turn on the air conditioning",
+   "hyp": "turn on the air conditioning.",
+   "err": 0.0,
+   "pMean": 0.571,
+   "sec": 0.59
+  },
+  {
+   "file": "en00-cut50.wav",
+   "lang": "en",
+   "cond": "cut50",
+   "ref": "turn on the air conditioning",
+   "hyp": "So not there again.",
+   "err": 1.0,
+   "pMean": 0.424,
+   "sec": 0.52
+  },
+  {
+   "file": "en00-overlap.wav",
+   "lang": "en",
+   "cond": "overlap",
+   "ref": "turn on the air conditioning",
+   "hyp": "[inaudible]",
+   "err": 1.0,
+   "pMean": 0.913,
+   "sec": 0.76
+  },
+  {
+   "file": "en01-clean.wav",
+   "lang": "en",
+   "cond": "clean",
+   "ref": "set the temperature to twenty two degrees",
+   "hyp": "and the temperature to 22 degrees.",
+   "err": 0.14285714285714285,
+   "pMean": 0.788,
+   "sec": 0.65
+  },
+  {
+   "file": "en01-snr20.wav",
+   "lang": "en",
+   "cond": "snr20",
+   "ref": "set the temperature to twenty two degrees",
+   "hyp": "Set the temperature to 22 degrees.",
+   "err": 0.0,
+   "pMean": 0.84,
+   "sec": 0.62
+  },
+  {
+   "file": "en01-snr10.wav",
+   "lang": "en",
+   "cond": "snr10",
+   "ref": "set the temperature to twenty two degrees",
+   "hyp": "Set the temperature to 22 degrees.",
+   "err": 0.0,
+   "pMean": 0.811,
+   "sec": 0.57
+  },
+  {
+   "file": "en01-snr5.wav",
+   "lang": "en",
+   "cond": "snr5",
+   "ref": "set the temperature to twenty two degrees",
+   "hyp": "Set the fan creature to 22 degrees.",
+   "err": 0.2857142857142857,
+   "pMean": 0.552,
+   "sec": 0.62
+  },
+  {
+   "file": "en01-snr0.wav",
+   "lang": "en",
+   "cond": "snr0",
+   "ref": "set the temperature to twenty two degrees",
+   "hyp": "Send the temperature to 22 degrees.",
+   "err": 0.14285714285714285,
+   "pMean": 0.565,
+   "sec": 0.53
+  },
+  {
+   "file": "en01-fast.wav",
+   "lang": "en",
+   "cond": "fast",
+   "ref": "set the temperature to twenty two degrees",
+   "hyp": "and the temperature to 20 degrees.",
+   "err": 0.42857142857142855,
+   "pMean": 0.57,
+   "sec": 0.55
+  },
+  {
+   "file": "en01-quiet.wav",
+   "lang": "en",
+   "cond": "quiet",
+   "ref": "set the temperature to twenty two degrees",
+   "hyp": "and the temperature to 22 degrees.",
+   "err": 0.14285714285714285,
+   "pMean": 0.805,
+   "sec": 0.66
+  },
+  {
+   "file": "en01-cut50.wav",
+   "lang": "en",
+   "cond": "cut50",
+   "ref": "set the temperature to twenty two degrees",
+   "hyp": "and the temperature to 20",
+   "err": 0.5714285714285714,
+   "pMean": 0.632,
+   "sec": 0.51
+  },
+  {
+   "file": "en01-overlap.wav",
+   "lang": "en",
+   "cond": "overlap",
+   "ref": "set the temperature to twenty two degrees",
+   "hyp": "And a temperature of 22 degrees.",
+   "err": 0.42857142857142855,
+   "pMean": 0.552,
+   "sec": 0.6
+  },
+  {
+   "file": "en02-clean.wav",
+   "lang": "en",
+   "cond": "clean",
+   "ref": "navigate to the nearest charging station",
+   "hyp": "Navigate to the nearest charging station.",
+   "err": 0.0,
+   "pMean": 0.872,
+   "sec": 0.6
+  },
+  {
+   "file": "en02-snr20.wav",
+   "lang": "en",
+   "cond": "snr20",
+   "ref": "navigate to the nearest charging station",
+   "hyp": "Navigate to the nearest charging station.",
+   "err": 0.0,
+   "pMean": 0.893,
+   "sec": 0.52
+  },
+  {
+   "file": "en02-snr10.wav",
+   "lang": "en",
+   "cond": "snr10",
+   "ref": "navigate to the nearest charging station",
+   "hyp": "Navigate to the nearest charging station.",
+   "err": 0.0,
+   "pMean": 0.857,
+   "sec": 0.61
+  },
+  {
+   "file": "en02-snr5.wav",
+   "lang": "en",
+   "cond": "snr5",
+   "ref": "navigate to the nearest charging station",
+   "hyp": "Navigate to the nearest charging station.",
+   "err": 0.0,
+   "pMean": 0.748,
+   "sec": 0.63
+  },
+  {
+   "file": "en02-snr0.wav",
+   "lang": "en",
+   "cond": "snr0",
+   "ref": "navigate to the nearest charging station",
+   "hyp": "Navigate the familiar with target station.",
+   "err": 0.6666666666666666,
+   "pMean": 0.579,
+   "sec": 0.67
+  },
+  {
+   "file": "en02-fast.wav",
+   "lang": "en",
+   "cond": "fast",
+   "ref": "navigate to the nearest charging station",
+   "hyp": "Navigate to the nearest audience station.",
+   "err": 0.16666666666666666,
+   "pMean": 0.697,
+   "sec": 0.62
+  },
+  {
+   "file": "en02-quiet.wav",
+   "lang": "en",
+   "cond": "quiet",
+   "ref": "navigate to the nearest charging station",
+   "hyp": "Navigate to the nearest charging station.",
+   "err": 0.0,
+   "pMean": 0.762,
+   "sec": 0.63
+  },
+  {
+   "file": "en02-cut50.wav",
+   "lang": "en",
+   "cond": "cut50",
+   "ref": "navigate to the nearest charging station",
+   "hyp": "Navigate to the nearest",
+   "err": 0.3333333333333333,
+   "pMean": 0.773,
+   "sec": 0.52
+  },
+  {
+   "file": "en02-overlap.wav",
+   "lang": "en",
+   "cond": "overlap",
+   "ref": "navigate to the nearest charging station",
+   "hyp": "Now we go to the real charging station.",
+   "err": 0.6666666666666666,
+   "pMean": 0.716,
+   "sec": 0.55
+  },
+  {
+   "file": "en03-clean.wav",
+   "lang": "en",
+   "cond": "clean",
+   "ref": "turn on the driver seat heating",
+   "hyp": "Turn on the driver's seat heating.",
+   "err": 0.16666666666666666,
+   "pMean": 0.793,
+   "sec": 0.76
+  },
+  {
+   "file": "en03-snr20.wav",
+   "lang": "en",
+   "cond": "snr20",
+   "ref": "turn on the driver seat heating",
+   "hyp": "Turn on the driver's seat heating.",
+   "err": 0.16666666666666666,
+   "pMean": 0.794,
+   "sec": 0.61
+  },
+  {
+   "file": "en03-snr10.wav",
+   "lang": "en",
+   "cond": "snr10",
+   "ref": "turn on the driver seat heating",
+   "hyp": "Turn on the driver seat keeping.",
+   "err": 0.16666666666666666,
+   "pMean": 0.718,
+   "sec": 0.59
+  },
+  {
+   "file": "en03-snr5.wav",
+   "lang": "en",
+   "cond": "snr5",
+   "ref": "turn on the driver seat heating",
+   "hyp": "Turn on the driver's seat heating.",
+   "err": 0.16666666666666666,
+   "pMean": 0.541,
+   "sec": 0.65
+  },
+  {
+   "file": "en03-snr0.wav",
+   "lang": "en",
+   "cond": "snr0",
+   "ref": "turn on the driver seat heating",
+   "hyp": "Turn on the driver's evening.",
+   "err": 0.5,
+   "pMean": 0.509,
+   "sec": 0.65
+  },
+  {
+   "file": "en03-fast.wav",
+   "lang": "en",
+   "cond": "fast",
+   "ref": "turn on the driver seat heating",
+   "hyp": "Turn on the driver's seat key then.",
+   "err": 0.5,
+   "pMean": 0.58,
+   "sec": 0.57
+  },
+  {
+   "file": "en03-quiet.wav",
+   "lang": "en",
+   "cond": "quiet",
+   "ref": "turn on the driver seat heating",
+   "hyp": "Turn on the driver's seat heating.",
+   "err": 0.16666666666666666,
+   "pMean": 0.737,
+   "sec": 0.62
+  },
+  {
+   "file": "en03-cut50.wav",
+   "lang": "en",
+   "cond": "cut50",
+   "ref": "turn on the driver seat heating",
+   "hyp": "Turn on the driver's seat.",
+   "err": 0.3333333333333333,
+   "pMean": 0.707,
+   "sec": 0.62
+  },
+  {
+   "file": "en03-overlap.wav",
+   "lang": "en",
+   "cond": "overlap",
+   "ref": "turn on the driver seat heating",
+   "hyp": "Turn on the driver's seat heating.",
+   "err": 0.16666666666666666,
+   "pMean": 0.578,
+   "sec": 0.76
+  },
+  {
+   "file": "en04-clean.wav",
+   "lang": "en",
+   "cond": "clean",
+   "ref": "play the next song",
+   "hyp": "Play the next song.",
+   "err": 0.0,
+   "pMean": 0.724,
+   "sec": 0.56
+  },
+  {
+   "file": "en04-snr20.wav",
+   "lang": "en",
+   "cond": "snr20",
+   "ref": "play the next song",
+   "hyp": "Play the next song.",
+   "err": 0.0,
+   "pMean": 0.675,
+   "sec": 0.52
+  },
+  {
+   "file": "en04-snr10.wav",
+   "lang": "en",
+   "cond": "snr10",
+   "ref": "play the next song",
+   "hyp": "Great event son",
+   "err": 1.0,
+   "pMean": 0.782,
+   "sec": 0.6
+  },
+  {
+   "file": "en04-snr5.wav",
+   "lang": "en",
+   "cond": "snr5",
+   "ref": "play the next song",
+   "hyp": "Great enough song.",
+   "err": 0.75,
+   "pMean": 0.376,
+   "sec": 0.49
+  },
+  {
+   "file": "en04-snr0.wav",
+   "lang": "en",
+   "cond": "snr0",
+   "ref": "play the next song",
+   "hyp": "Great, but now it's the song.",
+   "err": 1.25,
+   "pMean": 0.901,
+   "sec": 0.63
+  },
+  {
+   "file": "en04-fast.wav",
+   "lang": "en",
+   "cond": "fast",
+   "ref": "play the next song",
+   "hyp": "Click on the next one.",
+   "err": 0.75,
+   "pMean": 0.75,
+   "sec": 0.66
+  },
+  {
+   "file": "en04-quiet.wav",
+   "lang": "en",
+   "cond": "quiet",
+   "ref": "play the next song",
+   "hyp": "Play the next song.",
+   "err": 0.0,
+   "pMean": 0.737,
+   "sec": 0.61
+  },
+  {
+   "file": "en04-cut50.wav",
+   "lang": "en",
+   "cond": "cut50",
+   "ref": "play the next song",
+   "hyp": "Leave a next.",
+   "err": 0.75,
+   "pMean": 0.532,
+   "sec": 0.6
+  },
+  {
+   "file": "en04-overlap.wav",
+   "lang": "en",
+   "cond": "overlap",
+   "ref": "play the next song",
+   "hyp": "Play for F-Saw.",
+   "err": 0.75,
+   "pMean": 0.971,
+   "sec": 0.85
+  },
+  {
+   "file": "en05-clean.wav",
+   "lang": "en",
+   "cond": "clean",
+   "ref": "close the windows",
+   "hyp": "Close that window.",
+   "err": 0.6666666666666666,
+   "pMean": 0.786,
+   "sec": 0.5
+  },
+  {
+   "file": "en05-snr20.wav",
+   "lang": "en",
+   "cond": "snr20",
+   "ref": "close the windows",
+   "hyp": "Close that window.",
+   "err": 0.6666666666666666,
+   "pMean": 0.678,
+   "sec": 0.49
+  },
+  {
+   "file": "en05-snr10.wav",
+   "lang": "en",
+   "cond": "snr10",
+   "ref": "close the windows",
+   "hyp": "Close the window.",
+   "err": 0.3333333333333333,
+   "pMean": 0.58,
+   "sec": 0.48
+  },
+  {
+   "file": "en05-snr5.wav",
+   "lang": "en",
+   "cond": "snr5",
+   "ref": "close the windows",
+   "hyp": "Close that window.",
+   "err": 0.6666666666666666,
+   "pMean": 0.441,
+   "sec": 0.69
+  },
+  {
+   "file": "en05-snr0.wav",
+   "lang": "en",
+   "cond": "snr0",
+   "ref": "close the windows",
+   "hyp": "close the window",
+   "err": 0.3333333333333333,
+   "pMean": 0.925,
+   "sec": 0.61
+  },
+  {
+   "file": "en05-fast.wav",
+   "lang": "en",
+   "cond": "fast",
+   "ref": "close the windows",
+   "hyp": "off the window.",
+   "err": 0.6666666666666666,
+   "pMean": 0.556,
+   "sec": 0.52
+  },
+  {
+   "file": "en05-quiet.wav",
+   "lang": "en",
+   "cond": "quiet",
+   "ref": "close the windows",
+   "hyp": "Close that window.",
+   "err": 0.6666666666666666,
+   "pMean": 0.694,
+   "sec": 0.67
+  },
+  {
+   "file": "en05-cut50.wav",
+   "lang": "en",
+   "cond": "cut50",
+   "ref": "close the windows",
+   "hyp": "Close that window.",
+   "err": 0.6666666666666666,
+   "pMean": 0.457,
+   "sec": 0.55
+  },
+  {
+   "file": "en05-overlap.wav",
+   "lang": "en",
+   "cond": "overlap",
+   "ref": "close the windows",
+   "hyp": "closer me and wiver",
+   "err": 1.3333333333333333,
+   "pMean": 0.904,
+   "sec": 0.73
+  },
+  {
+   "file": "en06-clean.wav",
+   "lang": "en",
+   "cond": "clean",
+   "ref": "call mom",
+   "hyp": "Oh, mom.",
+   "err": 0.5,
+   "pMean": 0.343,
+   "sec": 0.48
+  },
+  {
+   "file": "en06-snr20.wav",
+   "lang": "en",
+   "cond": "snr20",
+   "ref": "call mom",
+   "hyp": "Calm, um.",
+   "err": 1.0,
+   "pMean": 0.357,
+   "sec": 0.5
+  },
+  {
+   "file": "en06-snr10.wav",
+   "lang": "en",
+   "cond": "snr10",
+   "ref": "call mom",
+   "hyp": "Call mom.",
+   "err": 0.0,
+   "pMean": 0.319,
+   "sec": 0.48
+  },
+  {
+   "file": "en06-snr5.wav",
+   "lang": "en",
+   "cond": "snr5",
+   "ref": "call mom",
+   "hyp": "Call Mom.",
+   "err": 0.0,
+   "pMean": 0.478,
+   "sec": 0.51
+  },
+  {
+   "file": "en06-snr0.wav",
+   "lang": "en",
+   "cond": "snr0",
+   "ref": "call mom",
+   "hyp": "Call mom.",
+   "err": 0.0,
+   "pMean": 0.454,
+   "sec": 0.58
+  },
+  {
+   "file": "en06-fast.wav",
+   "lang": "en",
+   "cond": "fast",
+   "ref": "call mom",
+   "hyp": "Calm down.",
+   "err": 1.0,
+   "pMean": 0.478,
+   "sec": 0.54
+  },
+  {
+   "file": "en06-quiet.wav",
+   "lang": "en",
+   "cond": "quiet",
+   "ref": "call mom",
+   "hyp": "Calm down.",
+   "err": 1.0,
+   "pMean": 0.818,
+   "sec": 0.61
+  },
+  {
+   "file": "en06-cut50.wav",
+   "lang": "en",
+   "cond": "cut50",
+   "ref": "call mom",
+   "hyp": "Oh",
+   "err": 1.0,
+   "pMean": 0.469,
+   "sec": 0.59
+  },
+  {
+   "file": "en06-overlap.wav",
+   "lang": "en",
+   "cond": "overlap",
+   "ref": "call mom",
+   "hyp": "All kinds of navigation.",
+   "err": 2.0,
+   "pMean": 0.538,
+   "sec": 0.59
+  },
+  {
+   "file": "en07-clean.wav",
+   "lang": "en",
+   "cond": "clean",
+   "ref": "turn the volume down a little",
+   "hyp": "Turn the power into light.",
+   "err": 0.6666666666666666,
+   "pMean": 0.931,
+   "sec": 0.66
+  },
+  {
+   "file": "en07-snr20.wav",
+   "lang": "en",
+   "cond": "snr20",
+   "ref": "turn the volume down a little",
+   "hyp": "Turn the bow to your tower later.",
+   "err": 0.8333333333333334,
+   "pMean": 0.813,
+   "sec": 0.67
+  },
+  {
+   "file": "en07-snr10.wav",
+   "lang": "en",
+   "cond": "snr10",
+   "ref": "turn the volume down a little",
+   "hyp": "Turn the power of the Redo.",
+   "err": 0.6666666666666666,
+   "pMean": 0.942,
+   "sec": 0.68
+  },
+  {
+   "file": "en07-snr5.wav",
+   "lang": "en",
+   "cond": "snr5",
+   "ref": "turn the volume down a little",
+   "hyp": "Turn the power of the Lado.",
+   "err": 0.6666666666666666,
+   "pMean": 0.902,
+   "sec": 0.7
+  },
+  {
+   "file": "en07-snr0.wav",
+   "lang": "en",
+   "cond": "snr0",
+   "ref": "turn the volume down a little",
+   "hyp": "Turn the power unit down to the lead",
+   "err": 0.8333333333333334,
+   "pMean": 0.937,
+   "sec": 0.84
+  },
+  {
+   "file": "en07-fast.wav",
+   "lang": "en",
+   "cond": "fast",
+   "ref": "turn the volume down a little",
+   "hyp": "Thank you very much.",
+   "err": 1.0,
+   "pMean": 0.575,
+   "sec": 0.58
+  },
+  {
+   "file": "en07-quiet.wav",
+   "lang": "en",
+   "cond": "quiet",
+   "ref": "turn the volume down a little",
+   "hyp": "Turn the power into light.",
+   "err": 0.6666666666666666,
+   "pMean": 0.902,
+   "sec": 0.79
+  },
+  {
+   "file": "en07-cut50.wav",
+   "lang": "en",
+   "cond": "cut50",
+   "ref": "turn the volume down a little",
+   "hyp": "Turn the volume.",
+   "err": 0.5,
+   "pMean": 0.782,
+   "sec": 0.54
+  },
+  {
+   "file": "en07-overlap.wav",
+   "lang": "en",
+   "cond": "overlap",
+   "ref": "turn the volume down a little",
+   "hyp": "(speaking in foreign language)",
+   "err": 1.0,
+   "pMean": 0.606,
+   "sec": 0.54
+  },
+  {
+   "file": "en08-clean.wav",
+   "lang": "en",
+   "cond": "clean",
+   "ref": "turn on the wipers",
+   "hyp": "Turn on the wipers.",
+   "err": 0.0,
+   "pMean": 0.723,
+   "sec": 0.55
+  },
+  {
+   "file": "en08-snr20.wav",
+   "lang": "en",
+   "cond": "snr20",
+   "ref": "turn on the wipers",
+   "hyp": "Turn on the wipers.",
+   "err": 0.0,
+   "pMean": 0.754,
+   "sec": 0.58
+  },
+  {
+   "file": "en08-snr10.wav",
+   "lang": "en",
+   "cond": "snr10",
+   "ref": "turn on the wipers",
+   "hyp": "Turn on the wipers.",
+   "err": 0.0,
+   "pMean": 0.655,
+   "sec": 0.52
+  },
+  {
+   "file": "en08-snr5.wav",
+   "lang": "en",
+   "cond": "snr5",
+   "ref": "turn on the wipers",
+   "hyp": "so don't be blighters",
+   "err": 1.0,
+   "pMean": 0.812,
+   "sec": 0.59
+  },
+  {
+   "file": "en08-snr0.wav",
+   "lang": "en",
+   "cond": "snr0",
+   "ref": "turn on the wipers",
+   "hyp": "turn on the driver",
+   "err": 0.25,
+   "pMean": 0.543,
+   "sec": 0.5
+  },
+  {
+   "file": "en08-fast.wav",
+   "lang": "en",
+   "cond": "fast",
+   "ref": "turn on the wipers",
+   "hyp": "So not the wipe.",
+   "err": 0.75,
+   "pMean": 0.405,
+   "sec": 0.49
+  },
+  {
+   "file": "en08-quiet.wav",
+   "lang": "en",
+   "cond": "quiet",
+   "ref": "turn on the wipers",
+   "hyp": "Turn on the driver.",
+   "err": 0.25,
+   "pMean": 0.617,
+   "sec": 0.53
+  },
+  {
+   "file": "en08-cut50.wav",
+   "lang": "en",
+   "cond": "cut50",
+   "ref": "turn on the wipers",
+   "hyp": "Turn on the light.",
+   "err": 0.25,
+   "pMean": 0.587,
+   "sec": 0.53
+  },
+  {
+   "file": "en08-overlap.wav",
+   "lang": "en",
+   "cond": "overlap",
+   "ref": "turn on the wipers",
+   "hyp": "Turn on the Wipeers.",
+   "err": 0.25,
+   "pMean": 0.566,
+   "sec": 1.79
+  },
+  {
+   "file": "en09-clean.wav",
+   "lang": "en",
+   "cond": "clean",
+   "ref": "cancel navigation",
+   "hyp": "Cancel navigation",
+   "err": 0.0,
+   "pMean": 0.687,
+   "sec": 0.47
+  },
+  {
+   "file": "en09-snr20.wav",
+   "lang": "en",
+   "cond": "snr20",
+   "ref": "cancel navigation",
+   "hyp": "Cancel navigation.",
+   "err": 0.0,
+   "pMean": 0.668,
+   "sec": 0.48
+  },
+  {
+   "file": "en09-snr10.wav",
+   "lang": "en",
+   "cond": "snr10",
+   "ref": "cancel navigation",
+   "hyp": "Cancel navigation.",
+   "err": 0.0,
+   "pMean": 0.686,
+   "sec": 0.57
+  },
+  {
+   "file": "en09-snr5.wav",
+   "lang": "en",
+   "cond": "snr5",
+   "ref": "cancel navigation",
+   "hyp": "cancel navigation.",
+   "err": 0.0,
+   "pMean": 0.501,
+   "sec": 0.51
+  },
+  {
+   "file": "en09-snr0.wav",
+   "lang": "en",
+   "cond": "snr0",
+   "ref": "cancel navigation",
+   "hyp": "cancel navigation",
+   "err": 0.0,
+   "pMean": 0.626,
+   "sec": 0.54
+  },
+  {
+   "file": "en09-fast.wav",
+   "lang": "en",
+   "cond": "fast",
+   "ref": "cancel navigation",
+   "hyp": "Council navigation",
+   "err": 0.5,
+   "pMean": 0.915,
+   "sec": 0.57
+  },
+  {
+   "file": "en09-quiet.wav",
+   "lang": "en",
+   "cond": "quiet",
+   "ref": "cancel navigation",
+   "hyp": "Council navigation.",
+   "err": 0.5,
+   "pMean": 0.473,
+   "sec": 0.57
+  },
+  {
+   "file": "en09-cut50.wav",
+   "lang": "en",
+   "cond": "cut50",
+   "ref": "cancel navigation",
+   "hyp": "Cancel Navibe.",
+   "err": 0.5,
+   "pMean": 0.385,
+   "sec": 0.53
+  },
+  {
+   "file": "en09-overlap.wav",
+   "lang": "en",
+   "cond": "overlap",
+   "ref": "cancel navigation",
+   "hyp": "Consumption of evasion.",
+   "err": 1.5,
+   "pMean": 0.875,
+   "sec": 0.67
+  },
+  {
+   "file": "zh00-clean.wav",
+   "lang": "zh",
+   "cond": "clean",
+   "ref": "打开空调",
+   "hyp": "大開空地傲",
+   "err": 0.75,
+   "pMean": 0.875,
+   "sec": 0.68
+  },
+  {
+   "file": "zh00-snr20.wav",
+   "lang": "zh",
+   "cond": "snr20",
+   "ref": "打开空调",
+   "hyp": "打開棍子喔",
+   "err": 0.75,
+   "pMean": 0.78,
+   "sec": 0.62
+  },
+  {
+   "file": "zh00-snr10.wav",
+   "lang": "zh",
+   "cond": "snr10",
+   "ref": "打开空调",
+   "hyp": "啊 開庫 啲嘔",
+   "err": 1.0,
+   "pMean": 0.836,
+   "sec": 0.64
+  },
+  {
+   "file": "zh00-snr5.wav",
+   "lang": "zh",
+   "cond": "snr5",
+   "ref": "打开空调",
+   "hyp": "卡卡通掉",
+   "err": 1.0,
+   "pMean": 0.971,
+   "sec": 0.6
+  },
+  {
+   "file": "zh00-snr0.wav",
+   "lang": "zh",
+   "cond": "snr0",
+   "ref": "打开空调",
+   "hyp": "啊 愛風 天啊",
+   "err": 1.25,
+   "pMean": 0.835,
+   "sec": 0.64
+  },
+  {
+   "file": "zh00-fast.wav",
+   "lang": "zh",
+   "cond": "fast",
+   "ref": "打开空调",
+   "hyp": "看看空氣哦",
+   "err": 1.0,
+   "pMean": 0.853,
+   "sec": 0.57
+  },
+  {
+   "file": "zh00-quiet.wav",
+   "lang": "zh",
+   "cond": "quiet",
+   "ref": "打开空调",
+   "hyp": "大開攻",
+   "err": 0.75,
+   "pMean": 0.833,
+   "sec": 0.62
+  },
+  {
+   "file": "zh00-cut50.wav",
+   "lang": "zh",
+   "cond": "cut50",
+   "ref": "打开空调",
+   "hyp": "啊 還好",
+   "err": 1.0,
+   "pMean": 0.759,
+   "sec": 0.64
+  },
+  {
+   "file": "zh00-overlap.wav",
+   "lang": "zh",
+   "cond": "overlap",
+   "ref": "打开空调",
+   "hyp": "啊,太太,主要做一條",
+   "err": 2.0,
+   "pMean": 0.86,
+   "sec": 2.95
+  },
+  {
+   "file": "zh01-clean.wav",
+   "lang": "zh",
+   "cond": "clean",
+   "ref": "把温度调到二十二度",
+   "hyp": "啪吻肚 搖到二十二肚",
+   "err": 0.5555555555555556,
+   "pMean": 0.367,
+   "sec": 0.66
+  },
+  {
+   "file": "zh01-snr20.wav",
+   "lang": "zh",
+   "cond": "snr20",
+   "ref": "把温度调到二十二度",
+   "hyp": "把溫度調到二十二度",
+   "err": 0.0,
+   "pMean": 0.627,
+   "sec": 0.73
+  },
+  {
+   "file": "zh01-snr10.wav",
+   "lang": "zh",
+   "cond": "snr10",
+   "ref": "把温度调到二十二度",
+   "hyp": "把倫圖繞到二邊二圖",
+   "err": 0.5555555555555556,
+   "pMean": 0.39,
+   "sec": 0.6
+  },
+  {
+   "file": "zh01-snr5.wav",
+   "lang": "zh",
+   "cond": "snr5",
+   "ref": "把温度调到二十二度",
+   "hyp": "把輪圖繞到二邊二邊",
+   "err": 0.5555555555555556,
+   "pMean": 0.396,
+   "sec": 0.59
+  },
+  {
+   "file": "zh01-snr0.wav",
+   "lang": "zh",
+   "cond": "snr0",
+   "ref": "把温度调到二十二度",
+   "hyp": "阿倫度 調到他 變化度",
+   "err": 0.5555555555555556,
+   "pMean": 0.866,
+   "sec": 0.77
+  },
+  {
+   "file": "zh01-fast.wav",
+   "lang": "zh",
+   "cond": "fast",
+   "ref": "把温度调到二十二度",
+   "hyp": "把轮圖丫头却住",
+   "err": 0.8888888888888888,
+   "pMean": 0.834,
+   "sec": 0.72
+  },
+  {
+   "file": "zh01-quiet.wav",
+   "lang": "zh",
+   "cond": "quiet",
+   "ref": "把温度调到二十二度",
+   "hyp": "把溫度吊到二十二度",
+   "err": 0.1111111111111111,
+   "pMean": 0.578,
+   "sec": 0.6
+  },
+  {
+   "file": "zh01-cut50.wav",
+   "lang": "zh",
+   "cond": "cut50",
+   "ref": "把温度调到二十二度",
+   "hyp": "把溫度調到",
+   "err": 0.4444444444444444,
+   "pMean": 0.945,
+   "sec": 0.71
+  },
+  {
+   "file": "zh01-overlap.wav",
+   "lang": "zh",
+   "cond": "overlap",
+   "ref": "把温度调到二十二度",
+   "hyp": "把我放下了二字",
+   "err": 0.7777777777777778,
+   "pMean": 0.913,
+   "sec": 0.75
+  },
+  {
+   "file": "zh02-clean.wav",
+   "lang": "zh",
+   "cond": "clean",
+   "ref": "导航到最近的充电站",
+   "hyp": "到後,到水均等中,電池",
+   "err": 0.7777777777777778,
+   "pMean": 0.818,
+   "sec": 0.89
+  },
+  {
+   "file": "zh02-snr20.wav",
+   "lang": "zh",
+   "cond": "snr20",
+   "ref": "导航到最近的充电站",
+   "hyp": "到旁到水坾的庄殿山",
+   "err": 0.7777777777777778,
+   "pMean": 0.375,
+   "sec": 0.61
+  },
+  {
+   "file": "zh02-snr10.wav",
+   "lang": "zh",
+   "cond": "snr10",
+   "ref": "导航到最近的充电站",
+   "hyp": "到達到貴金的中間餐",
+   "err": 0.7777777777777778,
+   "pMean": 0.871,
+   "sec": 0.74
+  },
+  {
+   "file": "zh02-snr5.wav",
+   "lang": "zh",
+   "cond": "snr5",
+   "ref": "导航到最近的充电站",
+   "hyp": "到盤到跪近的縮面間",
+   "err": 0.6666666666666666,
+   "pMean": 0.939,
+   "sec": 0.75
+  },
+  {
+   "file": "zh02-snr0.wav",
+   "lang": "zh",
+   "cond": "snr0",
+   "ref": "导航到最近的充电站",
+   "hyp": "到旁到貴賓的東邊餐",
+   "err": 0.7777777777777778,
+   "pMean": 0.805,
+   "sec": 1.94
+  },
+  {
+   "file": "zh02-fast.wav",
+   "lang": "zh",
+   "cond": "fast",
+   "ref": "导航到最近的充电站",
+   "hyp": "再双头发现的重点编",
+   "err": 0.8888888888888888,
+   "pMean": 0.793,
+   "sec": 2.4
+  },
+  {
+   "file": "zh02-quiet.wav",
+   "lang": "zh",
+   "cond": "quiet",
+   "ref": "导航到最近的充电站",
+   "hyp": "到旁到沸騙的草殿殘",
+   "err": 0.7777777777777778,
+   "pMean": 0.837,
+   "sec": 0.8
+  },
+  {
+   "file": "zh02-cut50.wav",
+   "lang": "zh",
+   "cond": "cut50",
+   "ref": "导航到最近的充电站",
+   "hyp": "到晚上到水均",
+   "err": 0.8888888888888888,
+   "pMean": 0.954,
+   "sec": 0.61
+  },
+  {
+   "file": "zh02-overlap.wav",
+   "lang": "zh",
+   "cond": "overlap",
+   "ref": "导航到最近的充电站",
+   "hyp": "哦 哦 哦 哦 哦 哦 哦 哦 哦 哦 哦 哦",
+   "err": 1.3333333333333333,
+   "pMean": 0.739,
+   "sec": 1.8
+  },
+  {
+   "file": "zh03-clean.wav",
+   "lang": "zh",
+   "cond": "clean",
+   "ref": "打开主驾座椅加热",
+   "hyp": "大海豬翱座椅翱座",
+   "err": 0.75,
+   "pMean": 0.401,
+   "sec": 0.64
+  },
+  {
+   "file": "zh03-snr20.wav",
+   "lang": "zh",
+   "cond": "snr20",
+   "ref": "打开主驾座椅加热",
+   "hyp": "打開主甲做一條熱",
+   "err": 0.5,
+   "pMean": 0.499,
+   "sec": 0.6
+  },
+  {
+   "file": "zh03-snr10.wav",
+   "lang": "zh",
+   "cond": "snr10",
+   "ref": "打开主驾座椅加热",
+   "hyp": "大海豬條左翼條河",
+   "err": 1.0,
+   "pMean": 0.399,
+   "sec": 0.57
+  },
+  {
+   "file": "zh03-snr5.wav",
+   "lang": "zh",
+   "cond": "snr5",
+   "ref": "打开主驾座椅加热",
+   "hyp": "啊,海豬,牙,左翼,牙,河",
+   "err": 1.0,
+   "pMean": 0.404,
+   "sec": 0.64
+  },
+  {
+   "file": "zh03-snr0.wav",
+   "lang": "zh",
+   "cond": "snr0",
+   "ref": "打开主驾座椅加热",
+   "hyp": "啊 海珠 亞 蘿蟻 亞 河",
+   "err": 1.0,
+   "pMean": 0.419,
+   "sec": 0.66
+  },
+  {
+   "file": "zh03-fast.wav",
+   "lang": "zh",
+   "cond": "fast",
+   "ref": "打开主驾座椅加热",
+   "hyp": "嘎嘎嘩嘩嘩嘩嘩嘩嘩",
+   "err": 1.125,
+   "pMean": 0.456,
+   "sec": 1.76
+  },
+  {
+   "file": "zh03-quiet.wav",
+   "lang": "zh",
+   "cond": "quiet",
+   "ref": "打开主驾座椅加热",
+   "hyp": "大海豬腳座已駕駛",
+   "err": 0.875,
+   "pMean": 0.892,
+   "sec": 0.91
+  },
+  {
+   "file": "zh03-cut50.wav",
+   "lang": "zh",
+   "cond": "cut50",
+   "ref": "打开主驾座椅加热",
+   "hyp": "大海豬",
+   "err": 1.0,
+   "pMean": 0.96,
+   "sec": 0.68
+  },
+  {
+   "file": "zh03-overlap.wav",
+   "lang": "zh",
+   "cond": "overlap",
+   "ref": "打开主驾座椅加热",
+   "hyp": "啊,開電話給我,我叫著",
+   "err": 1.0,
+   "pMean": 0.857,
+   "sec": 2.11
+  },
+  {
+   "file": "zh04-clean.wav",
+   "lang": "zh",
+   "cond": "clean",
+   "ref": "播放下一首歌",
+   "hyp": "破放下一首歌",
+   "err": 0.16666666666666666,
+   "pMean": 0.607,
+   "sec": 0.56
+  },
+  {
+   "file": "zh04-snr20.wav",
+   "lang": "zh",
+   "cond": "snr20",
+   "ref": "播放下一首歌",
+   "hyp": "破坊下一首歌",
+   "err": 0.3333333333333333,
+   "pMean": 0.602,
+   "sec": 0.65
+  },
+  {
+   "file": "zh04-snr10.wav",
+   "lang": "zh",
+   "cond": "snr10",
+   "ref": "播放下一首歌",
+   "hyp": "波航下翼狗哥",
+   "err": 0.8333333333333334,
+   "pMean": 0.426,
+   "sec": 0.6
+  },
+  {
+   "file": "zh04-snr5.wav",
+   "lang": "zh",
+   "cond": "snr5",
+   "ref": "播放下一首歌",
+   "hyp": "波航下一口哥",
+   "err": 0.6666666666666666,
+   "pMean": 0.451,
+   "sec": 0.61
+  },
+  {
+   "file": "zh04-snr0.wav",
+   "lang": "zh",
+   "cond": "snr0",
+   "ref": "播放下一首歌",
+   "hyp": "或按下按鈕的",
+   "err": 0.8333333333333334,
+   "pMean": 0.82,
+   "sec": 2.04
+  },
+  {
+   "file": "zh04-fast.wav",
+   "lang": "zh",
+   "cond": "fast",
+   "ref": "播放下一首歌",
+   "hyp": "破放下一首歌",
+   "err": 0.16666666666666666,
+   "pMean": 0.572,
+   "sec": 0.51
+  },
+  {
+   "file": "zh04-quiet.wav",
+   "lang": "zh",
+   "cond": "quiet",
+   "ref": "播放下一首歌",
+   "hyp": "破放下一首歌",
+   "err": 0.16666666666666666,
+   "pMean": 0.613,
+   "sec": 0.51
+  },
+  {
+   "file": "zh04-cut50.wav",
+   "lang": "zh",
+   "cond": "cut50",
+   "ref": "播放下一首歌",
+   "hyp": "破放下雨",
+   "err": 0.6666666666666666,
+   "pMean": 0.483,
+   "sec": 0.71
+  },
+  {
+   "file": "zh04-overlap.wav",
+   "lang": "zh",
+   "cond": "overlap",
+   "ref": "播放下一首歌",
+   "hyp": "( 字幕:郭文貴 )",
+   "err": 1.0,
+   "pMean": 0.8,
+   "sec": 2.81
+  },
+  {
+   "file": "zh05-clean.wav",
+   "lang": "zh",
+   "cond": "clean",
+   "ref": "关闭车窗",
+   "hyp": "1-3-1",
+   "err": 1.0,
+   "pMean": 0.387,
+   "sec": 0.56
+  },
+  {
+   "file": "zh05-snr20.wav",
+   "lang": "zh",
+   "cond": "snr20",
+   "ref": "关闭车窗",
+   "hyp": "1-3-4-1",
+   "err": 1.0,
+   "pMean": 0.774,
+   "sec": 0.65
+  },
+  {
+   "file": "zh05-snr10.wav",
+   "lang": "zh",
+   "cond": "snr10",
+   "ref": "关闭车窗",
+   "hyp": "1v3",
+   "err": 1.0,
+   "pMean": 0.855,
+   "sec": 0.68
+  },
+  {
+   "file": "zh05-snr5.wav",
+   "lang": "zh",
+   "cond": "snr5",
+   "ref": "关闭车窗",
+   "hyp": "1-3-1",
+   "err": 1.0,
+   "pMean": 0.581,
+   "sec": 0.57
+  },
+  {
+   "file": "zh05-snr0.wav",
+   "lang": "zh",
+   "cond": "snr0",
+   "ref": "关闭车窗",
+   "hyp": "1比1",
+   "err": 1.0,
+   "pMean": 0.46,
+   "sec": 0.62
+  },
+  {
+   "file": "zh05-fast.wav",
+   "lang": "zh",
+   "cond": "fast",
+   "ref": "关闭车窗",
+   "hyp": "1-2-1",
+   "err": 1.0,
+   "pMean": 0.439,
+   "sec": 0.53
+  },
+  {
+   "file": "zh05-quiet.wav",
+   "lang": "zh",
+   "cond": "quiet",
+   "ref": "关闭车窗",
+   "hyp": "1比3",
+   "err": 1.0,
+   "pMean": 0.899,
+   "sec": 0.66
+  },
+  {
+   "file": "zh05-cut50.wav",
+   "lang": "zh",
+   "cond": "cut50",
+   "ref": "关闭车窗",
+   "hyp": "1B",
+   "err": 1.0,
+   "pMean": 0.734,
+   "sec": 0.63
+  },
+  {
+   "file": "zh05-overlap.wav",
+   "lang": "zh",
+   "cond": "overlap",
+   "ref": "关闭车窗",
+   "hyp": "哇~那一段",
+   "err": 1.0,
+   "pMean": 0.751,
+   "sec": 0.64
+  },
+  {
+   "file": "zh06-clean.wav",
+   "lang": "zh",
+   "cond": "clean",
+   "ref": "打电话给妈妈",
+   "hyp": "看見,話給媽媽",
+   "err": 0.3333333333333333,
+   "pMean": 0.578,
+   "sec": 0.61
+  },
+  {
+   "file": "zh06-snr20.wav",
+   "lang": "zh",
+   "cond": "snr20",
+   "ref": "打电话给妈妈",
+   "hyp": "阿天,話給媽媽",
+   "err": 0.3333333333333333,
+   "pMean": 0.485,
+   "sec": 0.57
+  },
+  {
+   "file": "zh06-snr10.wav",
+   "lang": "zh",
+   "cond": "snr10",
+   "ref": "打电话给妈妈",
+   "hyp": "阿貝恩華貝媽媽",
+   "err": 0.8333333333333334,
+   "pMean": 0.522,
+   "sec": 0.65
+  },
+  {
+   "file": "zh06-snr5.wav",
+   "lang": "zh",
+   "cond": "snr5",
+   "ref": "打电话给妈妈",
+   "hyp": "阿貝馬馬",
+   "err": 1.0,
+   "pMean": 0.916,
+   "sec": 2.17
+  },
+  {
+   "file": "zh06-snr0.wav",
+   "lang": "zh",
+   "cond": "snr0",
+   "ref": "打电话给妈妈",
+   "hyp": "阿貓",
+   "err": 1.0,
+   "pMean": 0.939,
+   "sec": 0.57
+  },
+  {
+   "file": "zh06-fast.wav",
+   "lang": "zh",
+   "cond": "fast",
+   "ref": "打电话给妈妈",
+   "hyp": "( 電話給媽媽 電話給媽媽 電話給媽媽 電話給媽媽 電話給媽媽",
+   "err": 3.3333333333333335,
+   "pMean": 0.942,
+   "sec": 0.78
+  },
+  {
+   "file": "zh06-quiet.wav",
+   "lang": "zh",
+   "cond": "quiet",
+   "ref": "打电话给妈妈",
+   "hyp": "( 點話給媽媽 )",
+   "err": 0.3333333333333333,
+   "pMean": 0.842,
+   "sec": 2.09
+  },
+  {
+   "file": "zh06-cut50.wav",
+   "lang": "zh",
+   "cond": "cut50",
+   "ref": "打电话给妈妈",
+   "hyp": "大天,話",
+   "err": 0.8333333333333334,
+   "pMean": 0.852,
+   "sec": 0.56
+  },
+  {
+   "file": "zh06-overlap.wav",
+   "lang": "zh",
+   "cond": "overlap",
+   "ref": "打电话给妈妈",
+   "hyp": "阿貼女話該嗎",
+   "err": 1.0,
+   "pMean": 0.783,
+   "sec": 1.06
+  },
+  {
+   "file": "zh07-clean.wav",
+   "lang": "zh",
+   "cond": "clean",
+   "ref": "音量调小一点",
+   "hyp": "一人聊天",
+   "err": 1.0,
+   "pMean": 0.756,
+   "sec": 3.54
+  },
+  {
+   "file": "zh07-snr20.wav",
+   "lang": "zh",
+   "cond": "snr20",
+   "ref": "音量调小一点",
+   "hyp": "天亮掉小異天",
+   "err": 0.8333333333333334,
+   "pMean": 0.866,
+   "sec": 0.74
+  },
+  {
+   "file": "zh07-snr10.wav",
+   "lang": "zh",
+   "cond": "snr10",
+   "ref": "音量调小一点",
+   "hyp": "贏兩條小一點",
+   "err": 0.5,
+   "pMean": 0.558,
+   "sec": 0.68
+  },
+  {
+   "file": "zh07-snr5.wav",
+   "lang": "zh",
+   "cond": "snr5",
+   "ref": "音量调小一点",
+   "hyp": "贏兩條條一點",
+   "err": 0.6666666666666666,
+   "pMean": 0.545,
+   "sec": 0.56
+  },
+  {
+   "file": "zh07-snr0.wav",
+   "lang": "zh",
+   "cond": "snr0",
+   "ref": "音量调小一点",
+   "hyp": "贏兩條條一點",
+   "err": 0.6666666666666666,
+   "pMean": 0.613,
+   "sec": 0.64
+  },
+  {
+   "file": "zh07-fast.wav",
+   "lang": "zh",
+   "cond": "fast",
+   "ref": "音量调小一点",
+   "hyp": "贫囊掉下一点",
+   "err": 0.6666666666666666,
+   "pMean": 0.987,
+   "sec": 0.72
+  },
+  {
+   "file": "zh07-quiet.wav",
+   "lang": "zh",
+   "cond": "quiet",
+   "ref": "音量调小一点",
+   "hyp": "贏了你啊,你啊,贏得",
+   "err": 1.3333333333333333,
+   "pMean": 0.916,
+   "sec": 0.74
+  },
+  {
+   "file": "zh07-cut50.wav",
+   "lang": "zh",
+   "cond": "cut50",
+   "ref": "音量调小一点",
+   "hyp": "一人倆地傲",
+   "err": 1.0,
+   "pMean": 0.792,
+   "sec": 1.77
+  },
+  {
+   "file": "zh07-overlap.wav",
+   "lang": "zh",
+   "cond": "overlap",
+   "ref": "音量调小一点",
+   "hyp": "贏了那一套天",
+   "err": 1.0,
+   "pMean": 0.873,
+   "sec": 0.78
+  },
+  {
+   "file": "zh08-clean.wav",
+   "lang": "zh",
+   "cond": "clean",
+   "ref": "打开雨刮",
+   "hyp": "大開啟竹話",
+   "err": 1.0,
+   "pMean": 0.769,
+   "sec": 0.62
+  },
+  {
+   "file": "zh08-snr20.wav",
+   "lang": "zh",
+   "cond": "snr20",
+   "ref": "打开雨刮",
+   "hyp": "啊,太勇啊",
+   "err": 1.0,
+   "pMean": 0.733,
+   "sec": 0.64
+  },
+  {
+   "file": "zh08-snr10.wav",
+   "lang": "zh",
+   "cond": "snr10",
+   "ref": "打开雨刮",
+   "hyp": "啊,哎喻,哇",
+   "err": 1.0,
+   "pMean": 0.907,
+   "sec": 1.91
+  },
+  {
+   "file": "zh08-snr5.wav",
+   "lang": "zh",
+   "cond": "snr5",
+   "ref": "打开雨刮",
+   "hyp": "卡卡丁威",
+   "err": 1.0,
+   "pMean": 0.728,
+   "sec": 0.71
+  },
+  {
+   "file": "zh08-snr0.wav",
+   "lang": "zh",
+   "cond": "snr0",
+   "ref": "打开雨刮",
+   "hyp": "啊 愛你化",
+   "err": 1.0,
+   "pMean": 0.866,
+   "sec": 0.73
+  },
+  {
+   "file": "zh08-fast.wav",
+   "lang": "zh",
+   "cond": "fast",
+   "ref": "打开雨刮",
+   "hyp": "哈哈",
+   "err": 1.0,
+   "pMean": 0.533,
+   "sec": 0.69
+  },
+  {
+   "file": "zh08-quiet.wav",
+   "lang": "zh",
+   "cond": "quiet",
+   "ref": "打开雨刮",
+   "hyp": "啊,你",
+   "err": 1.0,
+   "pMean": 0.61,
+   "sec": 2.34
+  },
+  {
+   "file": "zh08-cut50.wav",
+   "lang": "zh",
+   "cond": "cut50",
+   "ref": "打开雨刮",
+   "hyp": "啊,哎呀",
+   "err": 1.0,
+   "pMean": 0.792,
+   "sec": 0.67
+  },
+  {
+   "file": "zh08-overlap.wav",
+   "lang": "zh",
+   "cond": "overlap",
+   "ref": "打开雨刮",
+   "hyp": "大海鱼刷到二十二十",
+   "err": 2.25,
+   "pMean": 0.963,
+   "sec": 2.26
+  },
+  {
+   "file": "zh09-clean.wav",
+   "lang": "zh",
+   "cond": "clean",
+   "ref": "取消导航",
+   "hyp": "去遥到安",
+   "err": 1.0,
+   "pMean": 0.915,
+   "sec": 0.59
+  },
+  {
+   "file": "zh09-snr20.wav",
+   "lang": "zh",
+   "cond": "snr20",
+   "ref": "取消导航",
+   "hyp": "去遥到旁",
+   "err": 1.0,
+   "pMean": 0.977,
+   "sec": 0.61
+  },
+  {
+   "file": "zh09-snr10.wav",
+   "lang": "zh",
+   "cond": "snr10",
+   "ref": "取消导航",
+   "hyp": "請教到看",
+   "err": 1.0,
+   "pMean": 0.904,
+   "sec": 0.61
+  },
+  {
+   "file": "zh09-snr5.wav",
+   "lang": "zh",
+   "cond": "snr5",
+   "ref": "取消导航",
+   "hyp": "求小刀判",
+   "err": 1.0,
+   "pMean": 0.424,
+   "sec": 0.62
+  },
+  {
+   "file": "zh09-snr0.wav",
+   "lang": "zh",
+   "cond": "snr0",
+   "ref": "取消导航",
+   "hyp": "去遙控方",
+   "err": 1.0,
+   "pMean": 0.876,
+   "sec": 0.59
+  },
+  {
+   "file": "zh09-fast.wav",
+   "lang": "zh",
+   "cond": "fast",
+   "ref": "取消导航",
+   "hyp": "去看看",
+   "err": 1.0,
+   "pMean": 0.764,
+   "sec": 1.8
+  },
+  {
+   "file": "zh09-quiet.wav",
+   "lang": "zh",
+   "cond": "quiet",
+   "ref": "取消导航",
+   "hyp": "去曉到安",
+   "err": 1.0,
+   "pMean": 0.974,
+   "sec": 0.62
+  },
+  {
+   "file": "zh09-cut50.wav",
+   "lang": "zh",
+   "cond": "cut50",
+   "ref": "取消导航",
+   "hyp": "去遥到",
+   "err": 1.0,
+   "pMean": 0.747,
+   "sec": 1.73
+  },
+  {
+   "file": "zh09-overlap.wav",
+   "lang": "zh",
+   "cond": "overlap",
+   "ref": "取消导航",
+   "hyp": "( ̄▽ ̄ )",
+   "err": 1.0,
+   "pMean": 0.879,
+   "sec": 2.98
+  },
+  {
+   "file": "n0-silence.wav",
+   "lang": "-",
+   "cond": "silence",
+   "ref": "",
+   "hyp": "你不想要我",
+   "err": null,
+   "pMean": 0.732,
+   "sec": 1.9
+  },
+  {
+   "file": "n0-road.wav",
+   "lang": "-",
+   "cond": "noise-only",
+   "ref": "",
+   "hyp": "(水)",
+   "err": null,
+   "pMean": 0.833,
+   "sec": 0.57
+  },
+  {
+   "file": "n0-babble.wav",
+   "lang": "-",
+   "cond": "babble-only",
+   "ref": "",
+   "hyp": "那些人啊,那些傑化,那些",
+   "err": null,
+   "pMean": 0.828,
+   "sec": 3.89
+  },
+  {
+   "file": "n1-silence.wav",
+   "lang": "-",
+   "cond": "silence",
+   "ref": "",
+   "hyp": "你",
+   "err": null,
+   "pMean": 0.722,
+   "sec": 0.67
+  },
+  {
+   "file": "n1-road.wav",
+   "lang": "-",
+   "cond": "noise-only",
+   "ref": "",
+   "hyp": "(水)",
+   "err": null,
+   "pMean": 0.859,
+   "sec": 0.74
+  },
+  {
+   "file": "n1-babble.wav",
+   "lang": "-",
+   "cond": "babble-only",
+   "ref": "",
+   "hyp": "( 無所謂的好話 要不要)",
+   "err": null,
+   "pMean": 0.822,
+   "sec": 3.58
+  },
+  {
+   "file": "n2-silence.wav",
+   "lang": "-",
+   "cond": "silence",
+   "ref": "",
+   "hyp": "你不想要我",
+   "err": null,
+   "pMean": 0.736,
+   "sec": 1.99
+  },
+  {
+   "file": "n2-road.wav",
+   "lang": "-",
+   "cond": "noise-only",
+   "ref": "",
+   "hyp": "(水)",
+   "err": null,
+   "pMean": 0.899,
+   "sec": 0.61
+  },
+  {
+   "file": "n2-babble.wav",
+   "lang": "-",
+   "cond": "babble-only",
+   "ref": "",
+   "hyp": "我沒有想到你給我什麼",
+   "err": null,
+   "pMean": 0.773,
+   "sec": 2.22
+  }
+ ]
+}

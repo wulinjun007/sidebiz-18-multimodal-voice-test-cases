@@ -1,0 +1,1558 @@
+{
+ "engine": "eSpeak NG text-to-speech: 1.52.0  Data at: /usr/lib/x86_64-linux-gnu/espeak-ng-data",
+ "sr": 16000,
+ "files": [
+  {
+   "file": "en00-clean.wav",
+   "sec": 2.81,
+   "sha": "dccabdb43a46",
+   "lang": "en",
+   "ref": "turn on the air conditioning",
+   "cond": "clean"
+  },
+  {
+   "file": "en00-snr20.wav",
+   "sec": 2.81,
+   "sha": "1500119fa74c",
+   "lang": "en",
+   "ref": "turn on the air conditioning",
+   "cond": "snr20"
+  },
+  {
+   "file": "en00-snr10.wav",
+   "sec": 2.81,
+   "sha": "064b37edc268",
+   "lang": "en",
+   "ref": "turn on the air conditioning",
+   "cond": "snr10"
+  },
+  {
+   "file": "en00-snr5.wav",
+   "sec": 2.81,
+   "sha": "8c62bdc3ba3d",
+   "lang": "en",
+   "ref": "turn on the air conditioning",
+   "cond": "snr5"
+  },
+  {
+   "file": "en00-snr0.wav",
+   "sec": 2.81,
+   "sha": "11aeaf5b1b2d",
+   "lang": "en",
+   "ref": "turn on the air conditioning",
+   "cond": "snr0"
+  },
+  {
+   "file": "en00-fast.wav",
+   "sec": 1.98,
+   "sha": "8c32335c8337",
+   "lang": "en",
+   "ref": "turn on the air conditioning",
+   "cond": "fast"
+  },
+  {
+   "file": "en00-quiet.wav",
+   "sec": 2.81,
+   "sha": "d335119d0309",
+   "lang": "en",
+   "ref": "turn on the air conditioning",
+   "cond": "quiet"
+  },
+  {
+   "file": "en00-cut50.wav",
+   "sec": 1.5,
+   "sha": "84e96c142d0c",
+   "lang": "en",
+   "ref": "turn on the air conditioning",
+   "cond": "cut50",
+   "note": "只保留前一半，模拟说到一半被打断或断网"
+  },
+  {
+   "file": "en00-overlap.wav",
+   "sec": 2.81,
+   "sha": "6459247cafac",
+   "lang": "en",
+   "ref": "turn on the air conditioning",
+   "cond": "overlap",
+   "other": "turn on the driver seat heating"
+  },
+  {
+   "file": "en01-clean.wav",
+   "sec": 3.84,
+   "sha": "03dd6a74ca17",
+   "lang": "en",
+   "ref": "set the temperature to twenty two degrees",
+   "cond": "clean"
+  },
+  {
+   "file": "en01-snr20.wav",
+   "sec": 3.84,
+   "sha": "984a8e0034ff",
+   "lang": "en",
+   "ref": "set the temperature to twenty two degrees",
+   "cond": "snr20"
+  },
+  {
+   "file": "en01-snr10.wav",
+   "sec": 3.84,
+   "sha": "9bcba920d965",
+   "lang": "en",
+   "ref": "set the temperature to twenty two degrees",
+   "cond": "snr10"
+  },
+  {
+   "file": "en01-snr5.wav",
+   "sec": 3.84,
+   "sha": "71349c843f7a",
+   "lang": "en",
+   "ref": "set the temperature to twenty two degrees",
+   "cond": "snr5"
+  },
+  {
+   "file": "en01-snr0.wav",
+   "sec": 3.84,
+   "sha": "8698b386e4f7",
+   "lang": "en",
+   "ref": "set the temperature to twenty two degrees",
+   "cond": "snr0"
+  },
+  {
+   "file": "en01-fast.wav",
+   "sec": 2.62,
+   "sha": "f2c0de52829a",
+   "lang": "en",
+   "ref": "set the temperature to twenty two degrees",
+   "cond": "fast"
+  },
+  {
+   "file": "en01-quiet.wav",
+   "sec": 3.84,
+   "sha": "e4606ef2150d",
+   "lang": "en",
+   "ref": "set the temperature to twenty two degrees",
+   "cond": "quiet"
+  },
+  {
+   "file": "en01-cut50.wav",
+   "sec": 2.02,
+   "sha": "3673a5834fde",
+   "lang": "en",
+   "ref": "set the temperature to twenty two degrees",
+   "cond": "cut50",
+   "note": "只保留前一半，模拟说到一半被打断或断网"
+  },
+  {
+   "file": "en01-overlap.wav",
+   "sec": 3.84,
+   "sha": "37e3ca79d55c",
+   "lang": "en",
+   "ref": "set the temperature to twenty two degrees",
+   "cond": "overlap",
+   "other": "play the next song"
+  },
+  {
+   "file": "en02-clean.wav",
+   "sec": 3.68,
+   "sha": "2151ca66dbf7",
+   "lang": "en",
+   "ref": "navigate to the nearest charging station",
+   "cond": "clean"
+  },
+  {
+   "file": "en02-snr20.wav",
+   "sec": 3.68,
+   "sha": "f23955384ef9",
+   "lang": "en",
+   "ref": "navigate to the nearest charging station",
+   "cond": "snr20"
+  },
+  {
+   "file": "en02-snr10.wav",
+   "sec": 3.68,
+   "sha": "02c62aeca069",
+   "lang": "en",
+   "ref": "navigate to the nearest charging station",
+   "cond": "snr10"
+  },
+  {
+   "file": "en02-snr5.wav",
+   "sec": 3.68,
+   "sha": "a54f5acf480a",
+   "lang": "en",
+   "ref": "navigate to the nearest charging station",
+   "cond": "snr5"
+  },
+  {
+   "file": "en02-snr0.wav",
+   "sec": 3.68,
+   "sha": "03dae046ccc4",
+   "lang": "en",
+   "ref": "navigate to the nearest charging station",
+   "cond": "snr0"
+  },
+  {
+   "file": "en02-fast.wav",
+   "sec": 2.48,
+   "sha": "b879c0a5610a",
+   "lang": "en",
+   "ref": "navigate to the nearest charging station",
+   "cond": "fast"
+  },
+  {
+   "file": "en02-quiet.wav",
+   "sec": 3.68,
+   "sha": "a87a5c015e4b",
+   "lang": "en",
+   "ref": "navigate to the nearest charging station",
+   "cond": "quiet"
+  },
+  {
+   "file": "en02-cut50.wav",
+   "sec": 1.94,
+   "sha": "c2e6e4d97f47",
+   "lang": "en",
+   "ref": "navigate to the nearest charging station",
+   "cond": "cut50",
+   "note": "只保留前一半，模拟说到一半被打断或断网"
+  },
+  {
+   "file": "en02-overlap.wav",
+   "sec": 3.68,
+   "sha": "ab98315ecffc",
+   "lang": "en",
+   "ref": "navigate to the nearest charging station",
+   "cond": "overlap",
+   "other": "close the windows"
+  },
+  {
+   "file": "en03-clean.wav",
+   "sec": 3.04,
+   "sha": "e813bea99df9",
+   "lang": "en",
+   "ref": "turn on the driver seat heating",
+   "cond": "clean"
+  },
+  {
+   "file": "en03-snr20.wav",
+   "sec": 3.04,
+   "sha": "4edb2ee939c2",
+   "lang": "en",
+   "ref": "turn on the driver seat heating",
+   "cond": "snr20"
+  },
+  {
+   "file": "en03-snr10.wav",
+   "sec": 3.04,
+   "sha": "95ca438ebe02",
+   "lang": "en",
+   "ref": "turn on the driver seat heating",
+   "cond": "snr10"
+  },
+  {
+   "file": "en03-snr5.wav",
+   "sec": 3.04,
+   "sha": "4bbc6a12ea5e",
+   "lang": "en",
+   "ref": "turn on the driver seat heating",
+   "cond": "snr5"
+  },
+  {
+   "file": "en03-snr0.wav",
+   "sec": 3.04,
+   "sha": "748f647b57fc",
+   "lang": "en",
+   "ref": "turn on the driver seat heating",
+   "cond": "snr0"
+  },
+  {
+   "file": "en03-fast.wav",
+   "sec": 2.08,
+   "sha": "63d317b8217f",
+   "lang": "en",
+   "ref": "turn on the driver seat heating",
+   "cond": "fast"
+  },
+  {
+   "file": "en03-quiet.wav",
+   "sec": 3.04,
+   "sha": "8cf1dded022e",
+   "lang": "en",
+   "ref": "turn on the driver seat heating",
+   "cond": "quiet"
+  },
+  {
+   "file": "en03-cut50.wav",
+   "sec": 1.62,
+   "sha": "d488c4a0dc90",
+   "lang": "en",
+   "ref": "turn on the driver seat heating",
+   "cond": "cut50",
+   "note": "只保留前一半，模拟说到一半被打断或断网"
+  },
+  {
+   "file": "en03-overlap.wav",
+   "sec": 3.04,
+   "sha": "ccfda8887124",
+   "lang": "en",
+   "ref": "turn on the driver seat heating",
+   "cond": "overlap",
+   "other": "call mom"
+  },
+  {
+   "file": "en04-clean.wav",
+   "sec": 2.68,
+   "sha": "6807ed44be14",
+   "lang": "en",
+   "ref": "play the next song",
+   "cond": "clean"
+  },
+  {
+   "file": "en04-snr20.wav",
+   "sec": 2.68,
+   "sha": "ebdee5e29c68",
+   "lang": "en",
+   "ref": "play the next song",
+   "cond": "snr20"
+  },
+  {
+   "file": "en04-snr10.wav",
+   "sec": 2.68,
+   "sha": "60c417bf39d4",
+   "lang": "en",
+   "ref": "play the next song",
+   "cond": "snr10"
+  },
+  {
+   "file": "en04-snr5.wav",
+   "sec": 2.68,
+   "sha": "5af314ee75fb",
+   "lang": "en",
+   "ref": "play the next song",
+   "cond": "snr5"
+  },
+  {
+   "file": "en04-snr0.wav",
+   "sec": 2.68,
+   "sha": "679b0f4c5125",
+   "lang": "en",
+   "ref": "play the next song",
+   "cond": "snr0"
+  },
+  {
+   "file": "en04-fast.wav",
+   "sec": 1.83,
+   "sha": "6a48674d596a",
+   "lang": "en",
+   "ref": "play the next song",
+   "cond": "fast"
+  },
+  {
+   "file": "en04-quiet.wav",
+   "sec": 2.68,
+   "sha": "f22a777c97fb",
+   "lang": "en",
+   "ref": "play the next song",
+   "cond": "quiet"
+  },
+  {
+   "file": "en04-cut50.wav",
+   "sec": 1.44,
+   "sha": "e2e6aa2b8121",
+   "lang": "en",
+   "ref": "play the next song",
+   "cond": "cut50",
+   "note": "只保留前一半，模拟说到一半被打断或断网"
+  },
+  {
+   "file": "en04-overlap.wav",
+   "sec": 2.68,
+   "sha": "4f07ab73a0b4",
+   "lang": "en",
+   "ref": "play the next song",
+   "cond": "overlap",
+   "other": "turn the volume down a little"
+  },
+  {
+   "file": "en05-clean.wav",
+   "sec": 2.46,
+   "sha": "7b4014159a3d",
+   "lang": "en",
+   "ref": "close the windows",
+   "cond": "clean"
+  },
+  {
+   "file": "en05-snr20.wav",
+   "sec": 2.46,
+   "sha": "937f6574eb70",
+   "lang": "en",
+   "ref": "close the windows",
+   "cond": "snr20"
+  },
+  {
+   "file": "en05-snr10.wav",
+   "sec": 2.46,
+   "sha": "760e73168a48",
+   "lang": "en",
+   "ref": "close the windows",
+   "cond": "snr10"
+  },
+  {
+   "file": "en05-snr5.wav",
+   "sec": 2.46,
+   "sha": "8f6464cc7994",
+   "lang": "en",
+   "ref": "close the windows",
+   "cond": "snr5"
+  },
+  {
+   "file": "en05-snr0.wav",
+   "sec": 2.46,
+   "sha": "74eba60f2dcb",
+   "lang": "en",
+   "ref": "close the windows",
+   "cond": "snr0"
+  },
+  {
+   "file": "en05-fast.wav",
+   "sec": 1.75,
+   "sha": "a1ebc2c004b1",
+   "lang": "en",
+   "ref": "close the windows",
+   "cond": "fast"
+  },
+  {
+   "file": "en05-quiet.wav",
+   "sec": 2.46,
+   "sha": "af50d151f4b4",
+   "lang": "en",
+   "ref": "close the windows",
+   "cond": "quiet"
+  },
+  {
+   "file": "en05-cut50.wav",
+   "sec": 1.33,
+   "sha": "651198d5dbd7",
+   "lang": "en",
+   "ref": "close the windows",
+   "cond": "cut50",
+   "note": "只保留前一半，模拟说到一半被打断或断网"
+  },
+  {
+   "file": "en05-overlap.wav",
+   "sec": 2.46,
+   "sha": "96aeaa80254b",
+   "lang": "en",
+   "ref": "close the windows",
+   "cond": "overlap",
+   "other": "turn on the wipers"
+  },
+  {
+   "file": "en06-clean.wav",
+   "sec": 2.16,
+   "sha": "498e8e11cadc",
+   "lang": "en",
+   "ref": "call mom",
+   "cond": "clean"
+  },
+  {
+   "file": "en06-snr20.wav",
+   "sec": 2.16,
+   "sha": "c8e44e3957e8",
+   "lang": "en",
+   "ref": "call mom",
+   "cond": "snr20"
+  },
+  {
+   "file": "en06-snr10.wav",
+   "sec": 2.16,
+   "sha": "dc7a1bd6ae23",
+   "lang": "en",
+   "ref": "call mom",
+   "cond": "snr10"
+  },
+  {
+   "file": "en06-snr5.wav",
+   "sec": 2.16,
+   "sha": "60196bfb8f76",
+   "lang": "en",
+   "ref": "call mom",
+   "cond": "snr5"
+  },
+  {
+   "file": "en06-snr0.wav",
+   "sec": 2.16,
+   "sha": "dddaa52d4c38",
+   "lang": "en",
+   "ref": "call mom",
+   "cond": "snr0"
+  },
+  {
+   "file": "en06-fast.wav",
+   "sec": 1.51,
+   "sha": "240943732d3b",
+   "lang": "en",
+   "ref": "call mom",
+   "cond": "fast"
+  },
+  {
+   "file": "en06-quiet.wav",
+   "sec": 2.16,
+   "sha": "d829b0de92d8",
+   "lang": "en",
+   "ref": "call mom",
+   "cond": "quiet"
+  },
+  {
+   "file": "en06-cut50.wav",
+   "sec": 1.18,
+   "sha": "0f50432eaafb",
+   "lang": "en",
+   "ref": "call mom",
+   "cond": "cut50",
+   "note": "只保留前一半，模拟说到一半被打断或断网"
+  },
+  {
+   "file": "en06-overlap.wav",
+   "sec": 2.16,
+   "sha": "fc2063fcfeb3",
+   "lang": "en",
+   "ref": "call mom",
+   "cond": "overlap",
+   "other": "cancel navigation"
+  },
+  {
+   "file": "en07-clean.wav",
+   "sec": 2.97,
+   "sha": "26ef8e0ccdb9",
+   "lang": "en",
+   "ref": "turn the volume down a little",
+   "cond": "clean"
+  },
+  {
+   "file": "en07-snr20.wav",
+   "sec": 2.97,
+   "sha": "ca51fd78a6a8",
+   "lang": "en",
+   "ref": "turn the volume down a little",
+   "cond": "snr20"
+  },
+  {
+   "file": "en07-snr10.wav",
+   "sec": 2.97,
+   "sha": "20d21a44fb63",
+   "lang": "en",
+   "ref": "turn the volume down a little",
+   "cond": "snr10"
+  },
+  {
+   "file": "en07-snr5.wav",
+   "sec": 2.97,
+   "sha": "04c178e8f0b1",
+   "lang": "en",
+   "ref": "turn the volume down a little",
+   "cond": "snr5"
+  },
+  {
+   "file": "en07-snr0.wav",
+   "sec": 2.97,
+   "sha": "dacde65e1dec",
+   "lang": "en",
+   "ref": "turn the volume down a little",
+   "cond": "snr0"
+  },
+  {
+   "file": "en07-fast.wav",
+   "sec": 2.02,
+   "sha": "34c791e53920",
+   "lang": "en",
+   "ref": "turn the volume down a little",
+   "cond": "fast"
+  },
+  {
+   "file": "en07-quiet.wav",
+   "sec": 2.97,
+   "sha": "15016c3dc123",
+   "lang": "en",
+   "ref": "turn the volume down a little",
+   "cond": "quiet"
+  },
+  {
+   "file": "en07-cut50.wav",
+   "sec": 1.59,
+   "sha": "953dde9f1d47",
+   "lang": "en",
+   "ref": "turn the volume down a little",
+   "cond": "cut50",
+   "note": "只保留前一半，模拟说到一半被打断或断网"
+  },
+  {
+   "file": "en07-overlap.wav",
+   "sec": 2.97,
+   "sha": "60d24337c6ea",
+   "lang": "en",
+   "ref": "turn the volume down a little",
+   "cond": "overlap",
+   "other": "turn on the air conditioning"
+  },
+  {
+   "file": "en08-clean.wav",
+   "sec": 2.44,
+   "sha": "bef371911936",
+   "lang": "en",
+   "ref": "turn on the wipers",
+   "cond": "clean"
+  },
+  {
+   "file": "en08-snr20.wav",
+   "sec": 2.44,
+   "sha": "e6816d314e18",
+   "lang": "en",
+   "ref": "turn on the wipers",
+   "cond": "snr20"
+  },
+  {
+   "file": "en08-snr10.wav",
+   "sec": 2.44,
+   "sha": "89886e52ea7c",
+   "lang": "en",
+   "ref": "turn on the wipers",
+   "cond": "snr10"
+  },
+  {
+   "file": "en08-snr5.wav",
+   "sec": 2.44,
+   "sha": "e7c57c8bb6b2",
+   "lang": "en",
+   "ref": "turn on the wipers",
+   "cond": "snr5"
+  },
+  {
+   "file": "en08-snr0.wav",
+   "sec": 2.44,
+   "sha": "5bf06a519e6b",
+   "lang": "en",
+   "ref": "turn on the wipers",
+   "cond": "snr0"
+  },
+  {
+   "file": "en08-fast.wav",
+   "sec": 1.75,
+   "sha": "33354e399f2c",
+   "lang": "en",
+   "ref": "turn on the wipers",
+   "cond": "fast"
+  },
+  {
+   "file": "en08-quiet.wav",
+   "sec": 2.44,
+   "sha": "f6e3a35222c1",
+   "lang": "en",
+   "ref": "turn on the wipers",
+   "cond": "quiet"
+  },
+  {
+   "file": "en08-cut50.wav",
+   "sec": 1.32,
+   "sha": "1cc061126a05",
+   "lang": "en",
+   "ref": "turn on the wipers",
+   "cond": "cut50",
+   "note": "只保留前一半，模拟说到一半被打断或断网"
+  },
+  {
+   "file": "en08-overlap.wav",
+   "sec": 3.27,
+   "sha": "ac51bb4f2700",
+   "lang": "en",
+   "ref": "turn on the wipers",
+   "cond": "overlap",
+   "other": "set the temperature to twenty two degrees"
+  },
+  {
+   "file": "en09-clean.wav",
+   "sec": 2.61,
+   "sha": "388a52d79e80",
+   "lang": "en",
+   "ref": "cancel navigation",
+   "cond": "clean"
+  },
+  {
+   "file": "en09-snr20.wav",
+   "sec": 2.61,
+   "sha": "10d12c323399",
+   "lang": "en",
+   "ref": "cancel navigation",
+   "cond": "snr20"
+  },
+  {
+   "file": "en09-snr10.wav",
+   "sec": 2.61,
+   "sha": "75026f1e8ca8",
+   "lang": "en",
+   "ref": "cancel navigation",
+   "cond": "snr10"
+  },
+  {
+   "file": "en09-snr5.wav",
+   "sec": 2.61,
+   "sha": "d1642d5175bc",
+   "lang": "en",
+   "ref": "cancel navigation",
+   "cond": "snr5"
+  },
+  {
+   "file": "en09-snr0.wav",
+   "sec": 2.61,
+   "sha": "83b884b59995",
+   "lang": "en",
+   "ref": "cancel navigation",
+   "cond": "snr0"
+  },
+  {
+   "file": "en09-fast.wav",
+   "sec": 1.86,
+   "sha": "e5bf5e3daeba",
+   "lang": "en",
+   "ref": "cancel navigation",
+   "cond": "fast"
+  },
+  {
+   "file": "en09-quiet.wav",
+   "sec": 2.61,
+   "sha": "59067615f0cb",
+   "lang": "en",
+   "ref": "cancel navigation",
+   "cond": "quiet"
+  },
+  {
+   "file": "en09-cut50.wav",
+   "sec": 1.41,
+   "sha": "3e091d5d36fb",
+   "lang": "en",
+   "ref": "cancel navigation",
+   "cond": "cut50",
+   "note": "只保留前一半，模拟说到一半被打断或断网"
+  },
+  {
+   "file": "en09-overlap.wav",
+   "sec": 3.1,
+   "sha": "e1b0bb46c213",
+   "lang": "en",
+   "ref": "cancel navigation",
+   "cond": "overlap",
+   "other": "navigate to the nearest charging station"
+  },
+  {
+   "file": "zh00-clean.wav",
+   "sec": 2.64,
+   "sha": "c8ebf746118a",
+   "lang": "zh",
+   "ref": "打开空调",
+   "cond": "clean"
+  },
+  {
+   "file": "zh00-snr20.wav",
+   "sec": 2.64,
+   "sha": "36f326979616",
+   "lang": "zh",
+   "ref": "打开空调",
+   "cond": "snr20"
+  },
+  {
+   "file": "zh00-snr10.wav",
+   "sec": 2.64,
+   "sha": "4f0d0ab9714f",
+   "lang": "zh",
+   "ref": "打开空调",
+   "cond": "snr10"
+  },
+  {
+   "file": "zh00-snr5.wav",
+   "sec": 2.64,
+   "sha": "df1e15008b5e",
+   "lang": "zh",
+   "ref": "打开空调",
+   "cond": "snr5"
+  },
+  {
+   "file": "zh00-snr0.wav",
+   "sec": 2.64,
+   "sha": "7e6c6bbd28dd",
+   "lang": "zh",
+   "ref": "打开空调",
+   "cond": "snr0"
+  },
+  {
+   "file": "zh00-fast.wav",
+   "sec": 1.73,
+   "sha": "fa74722054d8",
+   "lang": "zh",
+   "ref": "打开空调",
+   "cond": "fast"
+  },
+  {
+   "file": "zh00-quiet.wav",
+   "sec": 2.64,
+   "sha": "e3df6bd29332",
+   "lang": "zh",
+   "ref": "打开空调",
+   "cond": "quiet"
+  },
+  {
+   "file": "zh00-cut50.wav",
+   "sec": 1.42,
+   "sha": "6e9ba15defa7",
+   "lang": "zh",
+   "ref": "打开空调",
+   "cond": "cut50",
+   "note": "只保留前一半，模拟说到一半被打断或断网"
+  },
+  {
+   "file": "zh00-overlap.wav",
+   "sec": 2.92,
+   "sha": "291bd1c3d8dd",
+   "lang": "zh",
+   "ref": "打开空调",
+   "cond": "overlap",
+   "other": "打开主驾座椅加热"
+  },
+  {
+   "file": "zh01-clean.wav",
+   "sec": 3.61,
+   "sha": "d8a937842732",
+   "lang": "zh",
+   "ref": "把温度调到二十二度",
+   "cond": "clean"
+  },
+  {
+   "file": "zh01-snr20.wav",
+   "sec": 3.61,
+   "sha": "08581c775833",
+   "lang": "zh",
+   "ref": "把温度调到二十二度",
+   "cond": "snr20"
+  },
+  {
+   "file": "zh01-snr10.wav",
+   "sec": 3.61,
+   "sha": "3d804f09386b",
+   "lang": "zh",
+   "ref": "把温度调到二十二度",
+   "cond": "snr10"
+  },
+  {
+   "file": "zh01-snr5.wav",
+   "sec": 3.61,
+   "sha": "f48cd61fd846",
+   "lang": "zh",
+   "ref": "把温度调到二十二度",
+   "cond": "snr5"
+  },
+  {
+   "file": "zh01-snr0.wav",
+   "sec": 3.61,
+   "sha": "3ad693c153e6",
+   "lang": "zh",
+   "ref": "把温度调到二十二度",
+   "cond": "snr0"
+  },
+  {
+   "file": "zh01-fast.wav",
+   "sec": 2.18,
+   "sha": "42eab0a3f4ec",
+   "lang": "zh",
+   "ref": "把温度调到二十二度",
+   "cond": "fast"
+  },
+  {
+   "file": "zh01-quiet.wav",
+   "sec": 3.61,
+   "sha": "d4c1b6580106",
+   "lang": "zh",
+   "ref": "把温度调到二十二度",
+   "cond": "quiet"
+  },
+  {
+   "file": "zh01-cut50.wav",
+   "sec": 1.9,
+   "sha": "534f95809589",
+   "lang": "zh",
+   "ref": "把温度调到二十二度",
+   "cond": "cut50",
+   "note": "只保留前一半，模拟说到一半被打断或断网"
+  },
+  {
+   "file": "zh01-overlap.wav",
+   "sec": 3.61,
+   "sha": "72100e5a81ef",
+   "lang": "zh",
+   "ref": "把温度调到二十二度",
+   "cond": "overlap",
+   "other": "播放下一首歌"
+  },
+  {
+   "file": "zh02-clean.wav",
+   "sec": 4.16,
+   "sha": "9d3be7270640",
+   "lang": "zh",
+   "ref": "导航到最近的充电站",
+   "cond": "clean"
+  },
+  {
+   "file": "zh02-snr20.wav",
+   "sec": 4.16,
+   "sha": "bc4daf62c108",
+   "lang": "zh",
+   "ref": "导航到最近的充电站",
+   "cond": "snr20"
+  },
+  {
+   "file": "zh02-snr10.wav",
+   "sec": 4.16,
+   "sha": "b2e9dcdecc19",
+   "lang": "zh",
+   "ref": "导航到最近的充电站",
+   "cond": "snr10"
+  },
+  {
+   "file": "zh02-snr5.wav",
+   "sec": 4.16,
+   "sha": "fd71563c0524",
+   "lang": "zh",
+   "ref": "导航到最近的充电站",
+   "cond": "snr5"
+  },
+  {
+   "file": "zh02-snr0.wav",
+   "sec": 4.16,
+   "sha": "0b49d2986fe9",
+   "lang": "zh",
+   "ref": "导航到最近的充电站",
+   "cond": "snr0"
+  },
+  {
+   "file": "zh02-fast.wav",
+   "sec": 2.53,
+   "sha": "2e5d7c41a5fe",
+   "lang": "zh",
+   "ref": "导航到最近的充电站",
+   "cond": "fast"
+  },
+  {
+   "file": "zh02-quiet.wav",
+   "sec": 4.16,
+   "sha": "12e09c652699",
+   "lang": "zh",
+   "ref": "导航到最近的充电站",
+   "cond": "quiet"
+  },
+  {
+   "file": "zh02-cut50.wav",
+   "sec": 2.18,
+   "sha": "497acaa4c4d9",
+   "lang": "zh",
+   "ref": "导航到最近的充电站",
+   "cond": "cut50",
+   "note": "只保留前一半，模拟说到一半被打断或断网"
+  },
+  {
+   "file": "zh02-overlap.wav",
+   "sec": 4.16,
+   "sha": "6554566e714a",
+   "lang": "zh",
+   "ref": "导航到最近的充电站",
+   "cond": "overlap",
+   "other": "关闭车窗"
+  },
+  {
+   "file": "zh03-clean.wav",
+   "sec": 3.52,
+   "sha": "9b1cf9b5a7b0",
+   "lang": "zh",
+   "ref": "打开主驾座椅加热",
+   "cond": "clean"
+  },
+  {
+   "file": "zh03-snr20.wav",
+   "sec": 3.52,
+   "sha": "02bbed2ab261",
+   "lang": "zh",
+   "ref": "打开主驾座椅加热",
+   "cond": "snr20"
+  },
+  {
+   "file": "zh03-snr10.wav",
+   "sec": 3.52,
+   "sha": "e9a1f319af1f",
+   "lang": "zh",
+   "ref": "打开主驾座椅加热",
+   "cond": "snr10"
+  },
+  {
+   "file": "zh03-snr5.wav",
+   "sec": 3.52,
+   "sha": "401b375c7f91",
+   "lang": "zh",
+   "ref": "打开主驾座椅加热",
+   "cond": "snr5"
+  },
+  {
+   "file": "zh03-snr0.wav",
+   "sec": 3.52,
+   "sha": "1312c9306870",
+   "lang": "zh",
+   "ref": "打开主驾座椅加热",
+   "cond": "snr0"
+  },
+  {
+   "file": "zh03-fast.wav",
+   "sec": 2.16,
+   "sha": "9a762c6a94b1",
+   "lang": "zh",
+   "ref": "打开主驾座椅加热",
+   "cond": "fast"
+  },
+  {
+   "file": "zh03-quiet.wav",
+   "sec": 3.52,
+   "sha": "c916649ff2cc",
+   "lang": "zh",
+   "ref": "打开主驾座椅加热",
+   "cond": "quiet"
+  },
+  {
+   "file": "zh03-cut50.wav",
+   "sec": 1.86,
+   "sha": "bf0877b62d21",
+   "lang": "zh",
+   "ref": "打开主驾座椅加热",
+   "cond": "cut50",
+   "note": "只保留前一半，模拟说到一半被打断或断网"
+  },
+  {
+   "file": "zh03-overlap.wav",
+   "sec": 3.52,
+   "sha": "4d03e0ce0980",
+   "lang": "zh",
+   "ref": "打开主驾座椅加热",
+   "cond": "overlap",
+   "other": "打电话给妈妈"
+  },
+  {
+   "file": "zh04-clean.wav",
+   "sec": 2.85,
+   "sha": "897c66433472",
+   "lang": "zh",
+   "ref": "播放下一首歌",
+   "cond": "clean"
+  },
+  {
+   "file": "zh04-snr20.wav",
+   "sec": 2.85,
+   "sha": "0f65620feac6",
+   "lang": "zh",
+   "ref": "播放下一首歌",
+   "cond": "snr20"
+  },
+  {
+   "file": "zh04-snr10.wav",
+   "sec": 2.85,
+   "sha": "80367a43eb5f",
+   "lang": "zh",
+   "ref": "播放下一首歌",
+   "cond": "snr10"
+  },
+  {
+   "file": "zh04-snr5.wav",
+   "sec": 2.85,
+   "sha": "fd5cadeeba25",
+   "lang": "zh",
+   "ref": "播放下一首歌",
+   "cond": "snr5"
+  },
+  {
+   "file": "zh04-snr0.wav",
+   "sec": 2.85,
+   "sha": "d23f1ca5a5a4",
+   "lang": "zh",
+   "ref": "播放下一首歌",
+   "cond": "snr0"
+  },
+  {
+   "file": "zh04-fast.wav",
+   "sec": 1.89,
+   "sha": "6115c842f52b",
+   "lang": "zh",
+   "ref": "播放下一首歌",
+   "cond": "fast"
+  },
+  {
+   "file": "zh04-quiet.wav",
+   "sec": 2.85,
+   "sha": "b90cdd61c471",
+   "lang": "zh",
+   "ref": "播放下一首歌",
+   "cond": "quiet"
+  },
+  {
+   "file": "zh04-cut50.wav",
+   "sec": 1.53,
+   "sha": "d9d492ff0641",
+   "lang": "zh",
+   "ref": "播放下一首歌",
+   "cond": "cut50",
+   "note": "只保留前一半，模拟说到一半被打断或断网"
+  },
+  {
+   "file": "zh04-overlap.wav",
+   "sec": 2.85,
+   "sha": "a6df8519de35",
+   "lang": "zh",
+   "ref": "播放下一首歌",
+   "cond": "overlap",
+   "other": "音量调小一点"
+  },
+  {
+   "file": "zh05-clean.wav",
+   "sec": 2.75,
+   "sha": "0e7cc844e47d",
+   "lang": "zh",
+   "ref": "关闭车窗",
+   "cond": "clean"
+  },
+  {
+   "file": "zh05-snr20.wav",
+   "sec": 2.75,
+   "sha": "0a43947935aa",
+   "lang": "zh",
+   "ref": "关闭车窗",
+   "cond": "snr20"
+  },
+  {
+   "file": "zh05-snr10.wav",
+   "sec": 2.75,
+   "sha": "6e57e71d6e0d",
+   "lang": "zh",
+   "ref": "关闭车窗",
+   "cond": "snr10"
+  },
+  {
+   "file": "zh05-snr5.wav",
+   "sec": 2.75,
+   "sha": "d4dd817db416",
+   "lang": "zh",
+   "ref": "关闭车窗",
+   "cond": "snr5"
+  },
+  {
+   "file": "zh05-snr0.wav",
+   "sec": 2.75,
+   "sha": "11ba2c728a7f",
+   "lang": "zh",
+   "ref": "关闭车窗",
+   "cond": "snr0"
+  },
+  {
+   "file": "zh05-fast.wav",
+   "sec": 1.85,
+   "sha": "fd05625864cb",
+   "lang": "zh",
+   "ref": "关闭车窗",
+   "cond": "fast"
+  },
+  {
+   "file": "zh05-quiet.wav",
+   "sec": 2.75,
+   "sha": "d33b18b8dca0",
+   "lang": "zh",
+   "ref": "关闭车窗",
+   "cond": "quiet"
+  },
+  {
+   "file": "zh05-cut50.wav",
+   "sec": 1.47,
+   "sha": "b2be568c8b05",
+   "lang": "zh",
+   "ref": "关闭车窗",
+   "cond": "cut50",
+   "note": "只保留前一半，模拟说到一半被打断或断网"
+  },
+  {
+   "file": "zh05-overlap.wav",
+   "sec": 2.75,
+   "sha": "097a9ab35869",
+   "lang": "zh",
+   "ref": "关闭车窗",
+   "cond": "overlap",
+   "other": "打开雨刮"
+  },
+  {
+   "file": "zh06-clean.wav",
+   "sec": 2.81,
+   "sha": "9bf287dd9b26",
+   "lang": "zh",
+   "ref": "打电话给妈妈",
+   "cond": "clean"
+  },
+  {
+   "file": "zh06-snr20.wav",
+   "sec": 2.81,
+   "sha": "a6409856269e",
+   "lang": "zh",
+   "ref": "打电话给妈妈",
+   "cond": "snr20"
+  },
+  {
+   "file": "zh06-snr10.wav",
+   "sec": 2.81,
+   "sha": "7cbf04b159b6",
+   "lang": "zh",
+   "ref": "打电话给妈妈",
+   "cond": "snr10"
+  },
+  {
+   "file": "zh06-snr5.wav",
+   "sec": 2.81,
+   "sha": "ba3319d47237",
+   "lang": "zh",
+   "ref": "打电话给妈妈",
+   "cond": "snr5"
+  },
+  {
+   "file": "zh06-snr0.wav",
+   "sec": 2.81,
+   "sha": "4cc91368c848",
+   "lang": "zh",
+   "ref": "打电话给妈妈",
+   "cond": "snr0"
+  },
+  {
+   "file": "zh06-fast.wav",
+   "sec": 1.87,
+   "sha": "e10ffff840df",
+   "lang": "zh",
+   "ref": "打电话给妈妈",
+   "cond": "fast"
+  },
+  {
+   "file": "zh06-quiet.wav",
+   "sec": 2.81,
+   "sha": "988065f8d9ec",
+   "lang": "zh",
+   "ref": "打电话给妈妈",
+   "cond": "quiet"
+  },
+  {
+   "file": "zh06-cut50.wav",
+   "sec": 1.51,
+   "sha": "10ffefcaf010",
+   "lang": "zh",
+   "ref": "打电话给妈妈",
+   "cond": "cut50",
+   "note": "只保留前一半，模拟说到一半被打断或断网"
+  },
+  {
+   "file": "zh06-overlap.wav",
+   "sec": 2.81,
+   "sha": "a9481399a7db",
+   "lang": "zh",
+   "ref": "打电话给妈妈",
+   "cond": "overlap",
+   "other": "取消导航"
+  },
+  {
+   "file": "zh07-clean.wav",
+   "sec": 3.19,
+   "sha": "f4bcd88eb5b0",
+   "lang": "zh",
+   "ref": "音量调小一点",
+   "cond": "clean"
+  },
+  {
+   "file": "zh07-snr20.wav",
+   "sec": 3.19,
+   "sha": "7f8ce6ca5051",
+   "lang": "zh",
+   "ref": "音量调小一点",
+   "cond": "snr20"
+  },
+  {
+   "file": "zh07-snr10.wav",
+   "sec": 3.19,
+   "sha": "bb82547c6af6",
+   "lang": "zh",
+   "ref": "音量调小一点",
+   "cond": "snr10"
+  },
+  {
+   "file": "zh07-snr5.wav",
+   "sec": 3.19,
+   "sha": "5b0ac7d9a394",
+   "lang": "zh",
+   "ref": "音量调小一点",
+   "cond": "snr5"
+  },
+  {
+   "file": "zh07-snr0.wav",
+   "sec": 3.19,
+   "sha": "af8221286741",
+   "lang": "zh",
+   "ref": "音量调小一点",
+   "cond": "snr0"
+  },
+  {
+   "file": "zh07-fast.wav",
+   "sec": 2.14,
+   "sha": "e02775d0d5b7",
+   "lang": "zh",
+   "ref": "音量调小一点",
+   "cond": "fast"
+  },
+  {
+   "file": "zh07-quiet.wav",
+   "sec": 3.19,
+   "sha": "29e38578c0b4",
+   "lang": "zh",
+   "ref": "音量调小一点",
+   "cond": "quiet"
+  },
+  {
+   "file": "zh07-cut50.wav",
+   "sec": 1.69,
+   "sha": "ff6701203fe8",
+   "lang": "zh",
+   "ref": "音量调小一点",
+   "cond": "cut50",
+   "note": "只保留前一半，模拟说到一半被打断或断网"
+  },
+  {
+   "file": "zh07-overlap.wav",
+   "sec": 3.19,
+   "sha": "00e70dbc82c7",
+   "lang": "zh",
+   "ref": "音量调小一点",
+   "cond": "overlap",
+   "other": "打开空调"
+  },
+  {
+   "file": "zh08-clean.wav",
+   "sec": 2.42,
+   "sha": "8b147404a53e",
+   "lang": "zh",
+   "ref": "打开雨刮",
+   "cond": "clean"
+  },
+  {
+   "file": "zh08-snr20.wav",
+   "sec": 2.42,
+   "sha": "c6028c4691cc",
+   "lang": "zh",
+   "ref": "打开雨刮",
+   "cond": "snr20"
+  },
+  {
+   "file": "zh08-snr10.wav",
+   "sec": 2.42,
+   "sha": "290ede6e416a",
+   "lang": "zh",
+   "ref": "打开雨刮",
+   "cond": "snr10"
+  },
+  {
+   "file": "zh08-snr5.wav",
+   "sec": 2.42,
+   "sha": "3d8dc405a7f4",
+   "lang": "zh",
+   "ref": "打开雨刮",
+   "cond": "snr5"
+  },
+  {
+   "file": "zh08-snr0.wav",
+   "sec": 2.42,
+   "sha": "2dd6523fcb43",
+   "lang": "zh",
+   "ref": "打开雨刮",
+   "cond": "snr0"
+  },
+  {
+   "file": "zh08-fast.wav",
+   "sec": 1.64,
+   "sha": "d298e1b9d6f5",
+   "lang": "zh",
+   "ref": "打开雨刮",
+   "cond": "fast"
+  },
+  {
+   "file": "zh08-quiet.wav",
+   "sec": 2.42,
+   "sha": "8a0d886ffa0f",
+   "lang": "zh",
+   "ref": "打开雨刮",
+   "cond": "quiet"
+  },
+  {
+   "file": "zh08-cut50.wav",
+   "sec": 1.31,
+   "sha": "aeb906442fcc",
+   "lang": "zh",
+   "ref": "打开雨刮",
+   "cond": "cut50",
+   "note": "只保留前一半，模拟说到一半被打断或断网"
+  },
+  {
+   "file": "zh08-overlap.wav",
+   "sec": 2.97,
+   "sha": "2703b31b3dd2",
+   "lang": "zh",
+   "ref": "打开雨刮",
+   "cond": "overlap",
+   "other": "把温度调到二十二度"
+  },
+  {
+   "file": "zh09-clean.wav",
+   "sec": 2.7,
+   "sha": "6ada7f6d8299",
+   "lang": "zh",
+   "ref": "取消导航",
+   "cond": "clean"
+  },
+  {
+   "file": "zh09-snr20.wav",
+   "sec": 2.7,
+   "sha": "8860f2106a66",
+   "lang": "zh",
+   "ref": "取消导航",
+   "cond": "snr20"
+  },
+  {
+   "file": "zh09-snr10.wav",
+   "sec": 2.7,
+   "sha": "3edbb6a3d47a",
+   "lang": "zh",
+   "ref": "取消导航",
+   "cond": "snr10"
+  },
+  {
+   "file": "zh09-snr5.wav",
+   "sec": 2.7,
+   "sha": "454515b92118",
+   "lang": "zh",
+   "ref": "取消导航",
+   "cond": "snr5"
+  },
+  {
+   "file": "zh09-snr0.wav",
+   "sec": 2.7,
+   "sha": "95bb64057e85",
+   "lang": "zh",
+   "ref": "取消导航",
+   "cond": "snr0"
+  },
+  {
+   "file": "zh09-fast.wav",
+   "sec": 1.83,
+   "sha": "a4ecda167eb3",
+   "lang": "zh",
+   "ref": "取消导航",
+   "cond": "fast"
+  },
+  {
+   "file": "zh09-quiet.wav",
+   "sec": 2.7,
+   "sha": "6712c853fa06",
+   "lang": "zh",
+   "ref": "取消导航",
+   "cond": "quiet"
+  },
+  {
+   "file": "zh09-cut50.wav",
+   "sec": 1.45,
+   "sha": "94498b66bb2f",
+   "lang": "zh",
+   "ref": "取消导航",
+   "cond": "cut50",
+   "note": "只保留前一半，模拟说到一半被打断或断网"
+  },
+  {
+   "file": "zh09-overlap.wav",
+   "sec": 3.5,
+   "sha": "1a1176f99673",
+   "lang": "zh",
+   "ref": "取消导航",
+   "cond": "overlap",
+   "other": "导航到最近的充电站"
+  },
+  {
+   "file": "n0-silence.wav",
+   "sec": 5.0,
+   "sha": "0018f1f6003d",
+   "lang": "-",
+   "ref": "",
+   "cond": "silence"
+  },
+  {
+   "file": "n0-road.wav",
+   "sec": 5.0,
+   "sha": "a45b65777305",
+   "lang": "-",
+   "ref": "",
+   "cond": "noise-only"
+  },
+  {
+   "file": "n0-babble.wav",
+   "sec": 5.0,
+   "sha": "eb93b87323b0",
+   "lang": "-",
+   "ref": "",
+   "cond": "babble-only"
+  },
+  {
+   "file": "n1-silence.wav",
+   "sec": 5.0,
+   "sha": "08c6b38a47eb",
+   "lang": "-",
+   "ref": "",
+   "cond": "silence"
+  },
+  {
+   "file": "n1-road.wav",
+   "sec": 5.0,
+   "sha": "841c759a674f",
+   "lang": "-",
+   "ref": "",
+   "cond": "noise-only"
+  },
+  {
+   "file": "n1-babble.wav",
+   "sec": 5.0,
+   "sha": "a07e0bd74cdb",
+   "lang": "-",
+   "ref": "",
+   "cond": "babble-only"
+  },
+  {
+   "file": "n2-silence.wav",
+   "sec": 5.0,
+   "sha": "26fa73446565",
+   "lang": "-",
+   "ref": "",
+   "cond": "silence"
+  },
+  {
+   "file": "n2-road.wav",
+   "sec": 5.0,
+   "sha": "e5b18762178d",
+   "lang": "-",
+   "ref": "",
+   "cond": "noise-only"
+  },
+  {
+   "file": "n2-babble.wav",
+   "sec": 5.0,
+   "sha": "dc9a77802bbc",
+   "lang": "-",
+   "ref": "",
+   "cond": "babble-only"
+  }
+ ]
+}
