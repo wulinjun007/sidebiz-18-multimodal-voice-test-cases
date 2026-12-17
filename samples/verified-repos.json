@@ -1,0 +1,219 @@
+{
+ "queried_from": "2026-12-17 08:20:33",
+ "queried_to": "2026-12-17 08:23:26",
+ "tz": "Asia/Shanghai",
+ "included": [
+  {
+   "rank": 1,
+   "name": "ggml-org/whisper.cpp",
+   "stars": 56176,
+   "lic": "MIT",
+   "full_sha": "c331e9ca30b539cb5104150cabd654b6d6cd011c",
+   "date": "2026-12-11",
+   "score": 90,
+   "status": "实测通过"
+  },
+  {
+   "rank": 2,
+   "name": "alphacep/vosk-api",
+   "stars": 15326,
+   "lic": "Apache-2.0",
+   "full_sha": "62eff59f481bed86f32c16f0b5748902fee6a8f6",
+   "date": "2026-12-15",
+   "score": 89,
+   "status": "实测通过"
+  },
+  {
+   "rank": 3,
+   "name": "snakers4/silero-vad",
+   "stars": 10914,
+   "lic": "MIT",
+   "full_sha": "446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4",
+   "date": "2026-11-26",
+   "score": 87,
+   "status": "实测通过"
+  },
+  {
+   "rank": 4,
+   "name": "statelyai/xstate",
+   "stars": 30658,
+   "lic": "MIT",
+   "full_sha": "3d47cfc2016098a8034de5ab6cd3f0152a8a50a1",
+   "date": "2026-12-16",
+   "score": 81,
+   "status": "文档核验"
+  },
+  {
+   "rank": 5,
+   "name": "k2-fsa/sherpa-onnx",
+   "stars": 16667,
+   "lic": "Apache-2.0",
+   "full_sha": "543a4ad07775f3bfc20ff17610848a23c19eba9f",
+   "date": "2026-12-16",
+   "score": 81,
+   "status": "文档核验"
+  },
+  {
+   "rank": 6,
+   "name": "microsoft/playwright",
+   "stars": 102684,
+   "lic": "Apache-2.0",
+   "full_sha": "49c7076289af188b76fdd4a7e9c54f3d1d6312a8",
+   "date": "2026-12-17",
+   "score": 80,
+   "status": "实测通过"
+  },
+  {
+   "rank": 7,
+   "name": "pipecat-ai/pipecat",
+   "stars": 17859,
+   "lic": "BSD-2-Clause",
+   "full_sha": "eaaf81a7d56a4fdc7549221a96ecba3c67beb292",
+   "date": "2026-12-17",
+   "score": 78,
+   "status": "文档核验"
+  },
+  {
+   "rank": 8,
+   "name": "livekit/agents",
+   "stars": 15612,
+   "lic": "Apache-2.0",
+   "full_sha": "51bd828824574455085a8fe03d6c68821cb71ba1",
+   "date": "2026-12-16",
+   "score": 78,
+   "status": "文档核验"
+  },
+  {
+   "rank": 9,
+   "name": "espeak-ng/espeak-ng",
+   "stars": 7114,
+   "lic": "GPL-3.0",
+   "full_sha": "fe4ad0aa63a91d1ba3b90bb634e6aead00cd8aba",
+   "date": "2026-12-15",
+   "score": 77,
+   "status": "实测通过"
+  },
+  {
+   "rank": 10,
+   "name": "modelscope/FunASR",
+   "stars": 21325,
+   "lic": "MIT",
+   "full_sha": "dcaf47aef68d58aeb5496e8a072955b4bbf907e7",
+   "date": "2026-12-16",
+   "score": 76,
+   "status": "文档核验"
+  },
+  {
+   "rank": 11,
+   "name": "SYSTRAN/faster-whisper",
+   "stars": 27558,
+   "lic": "MIT",
+   "full_sha": "6cb639e70786aea42b9233006ae60eaf07190bdb",
+   "date": "2026-11-12",
+   "score": 75,
+   "status": "文档核验"
+  },
+  {
+   "rank": 12,
+   "name": "cucumber/cucumber-js",
+   "stars": 5418,
+   "lic": "MIT",
+   "full_sha": "93a755be31d4914202322d1e4e9b5caabb5a2cf0",
+   "date": "2026-12-16",
+   "score": 75,
+   "status": "文档核验"
+  },
+  {
+   "rank": 13,
+   "name": "iver56/audiomentations",
+   "stars": 2335,
+   "lic": "MIT",
+   "full_sha": "25f1dbf3570359865289fdb3ef716ad2895d7099",
+   "date": "2026-12-14",
+   "score": 74,
+   "status": "文档核验"
+  },
+  {
+   "rank": 14,
+   "name": "jitsi/jiwer",
+   "stars": 955,
+   "lic": "Apache-2.0",
+   "full_sha": "2227002889f20f3fb19d523eeb322732cb67b431",
+   "date": "2026-04-16",
+   "score": 74,
+   "status": "文档核验"
+  },
+  {
+   "rank": 15,
+   "name": "HypothesisWorks/hypothesis",
+   "stars": 9413,
+   "lic": "NOASSERTION",
+   "full_sha": "f4c37acc7a30bd44ed9ec9f3d331abb251c7878d",
+   "date": "2026-12-16",
+   "score": 71,
+   "status": "文档核验"
+  },
+  {
+   "rank": 16,
+   "name": "dequelabs/axe-core",
+   "stars": 8031,
+   "lic": "MPL-2.0",
+   "full_sha": "2c38c3e16dc302b228424e60f42b3e8fa34c43ce",
+   "date": "2026-12-15",
+   "score": 71,
+   "status": "实测通过"
+  },
+  {
+   "rank": 17,
+   "name": "LCAV/pyroomacoustics",
+   "stars": 2031,
+   "lic": "MIT",
+   "full_sha": "269dd9ead3b9ced1cf683d6bbf4cf30b7652be53",
+   "date": "2026-12-15",
+   "score": 70,
+   "status": "文档核验"
+  },
+  {
+   "rank": 18,
+   "name": "dscripka/openWakeWord",
+   "stars": 3023,
+   "lic": "Apache-2.0",
+   "full_sha": "368c03716d1e92591906a84949bc477f3a834455",
+   "date": "2025-12-30",
+   "score": 68,
+   "status": "文档核验"
+  },
+  {
+   "rank": 19,
+   "name": "speechbrain/speechbrain",
+   "stars": 11986,
+   "lic": "Apache-2.0",
+   "full_sha": "c672b6607d195b1fd2bf6e66c4b1eb281798bc02",
+   "date": "2026-11-25",
+   "score": 67,
+   "status": "文档核验"
+  },
+  {
+   "rank": 20,
+   "name": "Picovoice/porcupine",
+   "stars": 5034,
+   "lic": "Apache-2.0",
+   "full_sha": "08a4933538662034b923b2feef8905fdbe368875",
+   "date": "2026-12-16",
+   "score": 64,
+   "status": "实测受限"
+  }
+ ],
+ "excluded": {
+  "wiseman/py-webrtcvad": "最后一次提交 2021-02-15；t3 对照用的是它的维护分支 webrtcvad-wheels（PyPI）",
+  "rhasspy/piper": "已归档；而且它的声音模型来自真人录音，本方向不用真人声音",
+  "mozilla/DeepSpeech": "已归档",
+  "kiwitcms/Kiwi": "repo: 精确检索失败，Stars 和许可无法核验",
+  "rhasspy/wyoming": "repo: 精确检索失败，Stars 和许可无法核验",
+  "openai/whisper": "PyTorch 原版，与 whisper.cpp / faster-whisper 重复；本机 CPU 用 whisper.cpp",
+  "RasaHQ/rasa": "完整对话平台，最后一次提交 2025-12-18，超出用例集范围",
+  "pyannote/pyannote-audio": "预训练模型要在 Hugging Face 登录同意条款后用令牌下载，本次不读取凭据",
+  "allure-framework/allure2": "测试报告工具，和本页 CSV / JSON 导出重复",
+  "TEN-framework/ten-framework": "许可证 NOASSERTION，功能与 pipecat / livekit 重复"
+ }
+}

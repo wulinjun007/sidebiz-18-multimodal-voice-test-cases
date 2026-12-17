@@ -1,0 +1,329 @@
+{
+ "queried_from": "2026-12-17 08:20:33",
+ "tz": "Asia/Shanghai",
+ "candidates": [
+  {
+   "name": "ggml-org/whisper.cpp",
+   "stars": 56176,
+   "license": "MIT",
+   "archived": false,
+   "full_name": "ggml-org/whisper.cpp",
+   "description": "Port of OpenAI's Whisper model in C/C++",
+   "sha": "c331e9ca30b539cb5104150cabd654b6d6cd011c",
+   "commit_date": "2026-12-11T11:43:48Z",
+   "msg": "examples : reject invalid n_dims in ggml_common_quantize_0 (#4240)"
+  },
+  {
+   "name": "alphacep/vosk-api",
+   "stars": 15326,
+   "license": "Apache-2.0",
+   "archived": false,
+   "full_name": "alphacep/vosk-api",
+   "description": "Offline speech recognition API for Android, iOS, Raspberry Pi and servers with Python, Java, C# and Node",
+   "sha": "62eff59f481bed86f32c16f0b5748902fee6a8f6",
+   "commit_date": "2026-12-15T21:35:17Z",
+   "msg": "Skip subdirectories when queueing batch transcription jobs (#2084)"
+  },
+  {
+   "name": "snakers4/silero-vad",
+   "stars": 10914,
+   "license": "MIT",
+   "archived": false,
+   "full_name": "snakers4/silero-vad",
+   "description": "Silero VAD: pre-trained enterprise-grade Voice Activity Detector",
+   "sha": "446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4",
+   "commit_date": "2026-11-26T15:44:16Z",
+   "msg": "Merge pull request #824 from sarankumar1325/docs/fix-datasets-bibtex-url"
+  },
+  {
+   "name": "wiseman/py-webrtcvad",
+   "stars": 2504,
+   "license": "NOASSERTION",
+   "archived": false,
+   "full_name": "wiseman/py-webrtcvad",
+   "description": "Python interface to the WebRTC Voice Activity Detector ",
+   "sha": "e283ca41df3a84b0e87fb1f5cb9b21580a286b09",
+   "commit_date": "2021-02-15T20:33:36Z",
+   "msg": "Merge pull request #67 from CAIQT/master"
+  },
+  {
+   "name": "dscripka/openWakeWord",
+   "stars": 3023,
+   "license": "Apache-2.0",
+   "archived": false,
+   "full_name": "dscripka/openWakeWord",
+   "description": "An open-source audio wake word (or phrase) detection framework with a focus on performance and simplicity.",
+   "sha": "368c03716d1e92591906a84949bc477f3a834455",
+   "commit_date": "2025-12-30T16:47:22Z",
+   "msg": "put onnx to tflite conversion behind flag in training code"
+  },
+  {
+   "name": "k2-fsa/sherpa-onnx",
+   "stars": 16667,
+   "license": "Apache-2.0",
+   "archived": false,
+   "full_name": "k2-fsa/sherpa-onnx",
+   "description": "Speech-to-text, text-to-speech, speaker diarization, speech enhancement, source separation, and VAD using next-gen Kaldi with onnxruntime wi",
+   "sha": "543a4ad07775f3bfc20ff17610848a23c19eba9f",
+   "commit_date": "2026-12-16T13:40:19Z",
+   "msg": "Fix feature extraction for cohere transcribe models. (#4535)"
+  },
+  {
+   "name": "espeak-ng/espeak-ng",
+   "stars": 7114,
+   "license": "GPL-3.0",
+   "archived": false,
+   "full_name": "espeak-ng/espeak-ng",
+   "description": "eSpeak NG is an open source speech synthesizer that supports more than hundred languages and accents.",
+   "sha": "fe4ad0aa63a91d1ba3b90bb634e6aead00cd8aba",
+   "commit_date": "2026-12-15T08:14:02Z",
+   "msg": "Add a standalone NVDA synthesizer for testing eSpeak NG builds (#2839)"
+  },
+  {
+   "name": "SYSTRAN/faster-whisper",
+   "stars": 27558,
+   "license": "MIT",
+   "archived": false,
+   "full_name": "SYSTRAN/faster-whisper",
+   "description": "Faster Whisper transcription with CTranslate2",
+   "sha": "6cb639e70786aea42b9233006ae60eaf07190bdb",
+   "commit_date": "2026-11-12T09:05:55Z",
+   "msg": "Accept one full window in batched transcription without VAD (#1701)"
+  },
+  {
+   "name": "openai/whisper",
+   "stars": 114922,
+   "license": "MIT",
+   "archived": false,
+   "full_name": "openai/whisper",
+   "description": "Robust Speech Recognition via Large-Scale Weak Supervision",
+   "sha": "86098128c0b4f24f0e2aa2994de830614b474227",
+   "commit_date": "2026-08-31T17:19:19Z",
+   "msg": "Only spell out a standalone 1 in the English number normalizer (#2836)"
+  },
+  {
+   "name": "jitsi/jiwer",
+   "stars": 955,
+   "license": "Apache-2.0",
+   "archived": false,
+   "full_name": "jitsi/jiwer",
+   "description": "Evaluate your speech-to-text system with similarity measures such as word error rate (WER)",
+   "sha": "2227002889f20f3fb19d523eeb322732cb67b431",
+   "commit_date": "2026-04-16T15:04:03Z",
+   "msg": "Merge pull request #127 from jitsi/pin-action-versions"
+  },
+  {
+   "name": "modelscope/FunASR",
+   "stars": 21325,
+   "license": "MIT",
+   "archived": false,
+   "full_name": "modelscope/FunASR",
+   "description": "Open-source speech recognition toolkit for training, inference, streaming ASR, VAD, punctuation, speaker diarization pipelines, and OpenAI-c",
+   "sha": "dcaf47aef68d58aeb5496e8a072955b4bbf907e7",
+   "commit_date": "2026-12-16T13:50:01Z",
+   "msg": "Merge pull request #4127 from modelscope/site/jev-instrument-audio"
+  },
+  {
+   "name": "pipecat-ai/pipecat",
+   "stars": 17859,
+   "license": "BSD-2-Clause",
+   "archived": false,
+   "full_name": "pipecat-ai/pipecat",
+   "description": "Open Source framework for voice agents, multimodal apps, and realtime AI. Maintained by Daily and the community.",
+   "sha": "eaaf81a7d56a4fdc7549221a96ecba3c67beb292",
+   "commit_date": "2026-12-17T00:04:11Z",
+   "msg": "Merge pull request #7410 from pipecat-ai/aleix/tests-public-api-providers-1"
+  },
+  {
+   "name": "livekit/agents",
+   "stars": 15612,
+   "license": "Apache-2.0",
+   "archived": false,
+   "full_name": "livekit/agents",
+   "description": "A framework for building realtime voice AI agents 🤖🎙️📹 ",
+   "sha": "51bd828824574455085a8fe03d6c68821cb71ba1",
+   "commit_date": "2026-12-16T22:31:05Z",
+   "msg": "feat: default the google decision model to gemini-decision-2 (#9252)"
+  },
+  {
+   "name": "statelyai/xstate",
+   "stars": 30658,
+   "license": "MIT",
+   "archived": false,
+   "full_name": "statelyai/xstate",
+   "description": "State machines, statecharts, and actors for complex logic",
+   "sha": "3d47cfc2016098a8034de5ab6cd3f0152a8a50a1",
+   "commit_date": "2026-12-16T01:12:05Z",
+   "msg": "Version Packages (beta) (#6039)"
+  },
+  {
+   "name": "HypothesisWorks/hypothesis",
+   "stars": 9413,
+   "license": "NOASSERTION",
+   "archived": false,
+   "full_name": "HypothesisWorks/hypothesis",
+   "description": "The property-based testing library for Python",
+   "sha": "f4c37acc7a30bd44ed9ec9f3d331abb251c7878d",
+   "commit_date": "2026-12-16T06:59:45Z",
+   "msg": "Bump hypothesis version to 6.177.0 and update changelog"
+  },
+  {
+   "name": "microsoft/playwright",
+   "stars": 102684,
+   "license": "Apache-2.0",
+   "archived": false,
+   "full_name": "microsoft/playwright",
+   "description": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. ",
+   "sha": "49c7076289af188b76fdd4a7e9c54f3d1d6312a8",
+   "commit_date": "2026-12-17T00:12:19Z",
+   "msg": "fix(transform): prefer exact tsconfig paths over wildcards (#44826)"
+  },
+  {
+   "name": "cucumber/cucumber-js",
+   "stars": 5418,
+   "license": "MIT",
+   "archived": false,
+   "full_name": "cucumber/cucumber-js",
+   "description": "Cucumber for JavaScript",
+   "sha": "93a755be31d4914202322d1e4e9b5caabb5a2cf0",
+   "commit_date": "2026-12-16T23:42:59Z",
+   "msg": "Update cucumber ecosystem (#3043)"
+  },
+  {
+   "name": "iver56/audiomentations",
+   "stars": 2335,
+   "license": "MIT",
+   "archived": false,
+   "full_name": "iver56/audiomentations",
+   "description": "A Python library for audio data augmentation. Useful for making audio ML models work well in the real world, not just in the lab.",
+   "sha": "25f1dbf3570359865289fdb3ef716ad2895d7099",
+   "commit_date": "2026-12-14T17:28:41Z",
+   "msg": "Drop Python 3.10 support, as it is past EOL. Update changelog"
+  },
+  {
+   "name": "LCAV/pyroomacoustics",
+   "stars": 2031,
+   "license": "MIT",
+   "archived": false,
+   "full_name": "LCAV/pyroomacoustics",
+   "description": "Pyroomacoustics is a package for audio signal processing for indoor applications. It was developed as a fast prototyping platform for beamfo",
+   "sha": "269dd9ead3b9ced1cf683d6bbf4cf30b7652be53",
+   "commit_date": "2026-12-15T11:47:30Z",
+   "msg": "Fix ReadTheDocs Sphinx build when pyroomacoustics/version.py is absent (#499)"
+  },
+  {
+   "name": "kiwitcms/Kiwi",
+   "err": "search ConnectorError: failed to search repositories with query 'repo:kiwitcms/Kiwi': V",
+   "sha": "09fdaccaf8a90a418135f6392365a1fd34b112d2",
+   "commit_date": "2026-12-15T15:31:38Z",
+   "msg": "Bump eslint from 10.16.0 to 10.17.0 in /tcms"
+  },
+  {
+   "name": "RasaHQ/rasa",
+   "stars": 21421,
+   "license": "Apache-2.0",
+   "archived": false,
+   "full_name": "RasaHQ/rasa",
+   "description": "💬   Open source machine learning framework to automate text- and voice-based conversations: NLU, dialogue management, connect to Slack, Fac",
+   "sha": "60a3cff9c08183760355b07bd60f5223d8916d6b",
+   "commit_date": "2025-12-18T08:04:47Z",
+   "msg": "Merge pull request #13155 from RasaHQ/m-vdb-patch-2"
+  },
+  {
+   "name": "speechbrain/speechbrain",
+   "stars": 11986,
+   "license": "Apache-2.0",
+   "archived": false,
+   "full_name": "speechbrain/speechbrain",
+   "description": "A PyTorch-based Speech Toolkit",
+   "sha": "c672b6607d195b1fd2bf6e66c4b1eb281798bc02",
+   "commit_date": "2026-11-25T16:24:02Z",
+   "msg": "docs: update SpeechBrain 1.0 reference to JMLR version (#2756) (#3129)"
+  },
+  {
+   "name": "rhasspy/piper",
+   "stars": 11348,
+   "license": "MIT",
+   "archived": true,
+   "full_name": "rhasspy/piper",
+   "description": "A fast, local neural text to speech system",
+   "sha": "73c04d81d5590ecc46e522de3601ce7fb29fc2be",
+   "commit_date": "2025-08-26T15:01:25Z",
+   "msg": "Add test sentences"
+  },
+  {
+   "name": "mozilla/DeepSpeech",
+   "stars": 26761,
+   "license": "MPL-2.0",
+   "archived": true,
+   "full_name": "mozilla/DeepSpeech",
+   "description": "DeepSpeech is an open source embedded (offline, on-device) speech-to-text engine which can run in real time on devices ranging from a Raspbe",
+   "sha": "6913ae817bc09159c64def7f130708682c197ba3",
+   "commit_date": "2025-06-19T12:52:50Z",
+   "msg": "Update README.rst"
+  },
+  {
+   "name": "Picovoice/porcupine",
+   "stars": 5034,
+   "license": "Apache-2.0",
+   "archived": false,
+   "full_name": "Picovoice/porcupine",
+   "description": "On-device wake word detection powered by deep learning",
+   "sha": "08a4933538662034b923b2feef8905fdbe368875",
+   "commit_date": "2026-12-16T22:38:37Z",
+   "msg": "update dependencies loading (#1693)"
+  },
+  {
+   "name": "rhasspy/wyoming",
+   "err": "search ConnectorError: failed to search repositories with query 'repo:rhasspy/wyoming':",
+   "sha": "a0494c81de682fc4449743265e412f0461f501e3",
+   "commit_date": "2026-11-30T20:46:33Z",
+   "msg": "Merge pull request #78 from OHF-Voice/bump-1.12.0"
+  },
+  {
+   "name": "pyannote/pyannote-audio",
+   "stars": 10915,
+   "license": "MIT",
+   "archived": false,
+   "full_name": "pyannote/pyannote-audio",
+   "description": "Neural building blocks for speaker diarization: speech activity detection, speaker change detection, overlapped speech detection, speaker em",
+   "sha": "8edacbbfe59c081a444ea86af2c3bf70ba4a8e1d",
+   "commit_date": "2026-12-03T14:25:39Z",
+   "msg": "feat(io): improve audio load time for WAV files (#2104)"
+  },
+  {
+   "name": "allure-framework/allure2",
+   "stars": 5601,
+   "license": "Apache-2.0",
+   "archived": false,
+   "full_name": "allure-framework/allure2",
+   "description": "Allure Report is a flexible, lightweight multi-language test reporting tool. It provides clear graphical reports and allows everyone involve",
+   "sha": "a0781792c42c9cd13d7afd7cacdca500b75350e2",
+   "commit_date": "2026-12-16T09:40:49Z",
+   "msg": "Prevent stored XSS in Markdown test descriptions (#3563)"
+  },
+  {
+   "name": "TEN-framework/ten-framework",
+   "stars": 11270,
+   "license": "NOASSERTION",
+   "archived": false,
+   "full_name": "TEN-framework/ten-framework",
+   "description": " Open-source framework for conversational voice AI agents",
+   "sha": "db32b9448193a9e457f754918596c6f6fdbb56cb",
+   "commit_date": "2026-12-15T15:53:22Z",
+   "msg": "feat(tts): report key in TTS vendor metadata (#2456)"
+  },
+  {
+   "name": "dequelabs/axe-core",
+   "stars": 8031,
+   "license": "MPL-2.0",
+   "archived": false,
+   "full_name": "dequelabs/axe-core",
+   "description": "Accessibility engine for automated Web UI testing",
+   "sha": "2c38c3e16dc302b228424e60f42b3e8fa34c43ce",
+   "commit_date": "2026-12-15T14:45:27Z",
+   "msg": "fix(utils/preload): cancel in-flight stylesheet requests when preload fails (#56"
+  }
+ ],
+ "queried_to": "2026-12-17 08:23:26"
+}

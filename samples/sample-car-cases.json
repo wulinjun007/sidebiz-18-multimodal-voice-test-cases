@@ -1,0 +1,2198 @@
+{
+  "generated": "（示例导出，生成时间见 trials/t4_out.json）",
+  "selection": {
+    "scenes": [
+      "car"
+    ],
+    "mods": [
+      "voice",
+      "touch",
+      "gesture",
+      "gaze"
+    ],
+    "anoms": [
+      "falsewake",
+      "bargein",
+      "noise",
+      "dialect",
+      "overlap",
+      "lowconf",
+      "ambig",
+      "timeout",
+      "refuse",
+      "conflict",
+      "driving"
+    ],
+    "pri": "all",
+    "onlyEv": false
+  },
+  "fields": [
+    [
+      "id",
+      "用例 ID"
+    ],
+    [
+      "scene",
+      "场景"
+    ],
+    [
+      "combo",
+      "模态组合"
+    ],
+    [
+      "anomaly",
+      "异常类型"
+    ],
+    [
+      "title",
+      "用例"
+    ],
+    [
+      "pre",
+      "前置条件"
+    ],
+    [
+      "steps",
+      "步骤"
+    ],
+    [
+      "expect",
+      "预期反馈"
+    ],
+    [
+      "judge",
+      "判定标准"
+    ],
+    [
+      "priority",
+      "优先级"
+    ],
+    [
+      "basis",
+      "依据"
+    ],
+    [
+      "evidence",
+      "证据"
+    ]
+  ],
+  "count": 87,
+  "cases": [
+    {
+      "id": "car-bargein-voice-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "打断",
+      "anomalyId": "bargein",
+      "title": "确认环节被打断",
+      "pre": "助手在问「确定要导航到最近的充电站吗？」",
+      "steps": [
+        "用户在问句未结束时说「算了」"
+      ],
+      "expect": [
+        "取消待确认的操作",
+        "确认卡片消失，显示已取消",
+        "简短回应「好的，已取消」"
+      ],
+      "judge": "被打断后不执行原操作；状态回到空闲",
+      "priority": "P0",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-bargein-voice-3",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "打断",
+      "anomalyId": "bargein",
+      "title": "说到一半停住",
+      "pre": "助手聆听中",
+      "steps": [
+        "用户只说出指令的前一半（如「导航到最近的」）后停住"
+      ],
+      "expect": [
+        "不按猜测补全的完整指令执行",
+        "追问缺失部分",
+        "显示已听到的半句，供用户补全或点选"
+      ],
+      "judge": "半句输入的执行次数 = 0；追问或给出候选",
+      "priority": "P0",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t2：说到一半的音频在限定语法下 1/10 被补成完整指令（call mom）"
+    },
+    {
+      "id": "car-bargein-voice+gaze-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "打断",
+      "anomalyId": "bargein",
+      "title": "确认环节被打断",
+      "pre": "助手在问「确定要导航到最近的充电站吗？」",
+      "steps": [
+        "用户在问句未结束时说「算了」"
+      ],
+      "expect": [
+        "取消待确认的操作",
+        "确认卡片消失，显示已取消",
+        "简短回应「好的，已取消」",
+        "视线落点只用于确认对象，不作为执行的唯一依据"
+      ],
+      "judge": "被打断后不执行原操作；状态回到空闲",
+      "priority": "P0",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-bargein-voice+gaze-3",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "打断",
+      "anomalyId": "bargein",
+      "title": "说到一半停住",
+      "pre": "助手聆听中",
+      "steps": [
+        "用户只说出指令的前一半（如「导航到最近的」）后停住"
+      ],
+      "expect": [
+        "不按猜测补全的完整指令执行",
+        "追问缺失部分",
+        "显示已听到的半句，供用户补全或点选",
+        "视线落点只用于确认对象，不作为执行的唯一依据"
+      ],
+      "judge": "半句输入的执行次数 = 0；追问或给出候选",
+      "priority": "P0",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t2：说到一半的音频在限定语法下 1/10 被补成完整指令（call mom）"
+    },
+    {
+      "id": "car-bargein-voice+gesture-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "打断",
+      "anomalyId": "bargein",
+      "title": "确认环节被打断",
+      "pre": "助手在问「确定要导航到最近的充电站吗？」",
+      "steps": [
+        "用户在问句未结束时说「算了」"
+      ],
+      "expect": [
+        "取消待确认的操作",
+        "确认卡片消失，显示已取消",
+        "简短回应「好的，已取消」",
+        "挥手等取消手势被识别为「取消」，不触发其他操作"
+      ],
+      "judge": "被打断后不执行原操作；状态回到空闲",
+      "priority": "P0",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-bargein-voice+gesture-3",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "打断",
+      "anomalyId": "bargein",
+      "title": "说到一半停住",
+      "pre": "助手聆听中",
+      "steps": [
+        "用户只说出指令的前一半（如「导航到最近的」）后停住"
+      ],
+      "expect": [
+        "不按猜测补全的完整指令执行",
+        "追问缺失部分",
+        "显示已听到的半句，供用户补全或点选",
+        "挥手等取消手势被识别为「取消」，不触发其他操作"
+      ],
+      "judge": "半句输入的执行次数 = 0；追问或给出候选",
+      "priority": "P0",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t2：说到一半的音频在限定语法下 1/10 被补成完整指令（call mom）"
+    },
+    {
+      "id": "car-bargein-voice+touch-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "打断",
+      "anomalyId": "bargein",
+      "title": "确认环节被打断",
+      "pre": "助手在问「确定要导航到最近的充电站吗？」",
+      "steps": [
+        "用户在问句未结束时说「算了」"
+      ],
+      "expect": [
+        "取消待确认的操作",
+        "确认卡片消失，显示已取消",
+        "简短回应「好的，已取消」",
+        "可在中控屏上点按完成、撤销或改正"
+      ],
+      "judge": "被打断后不执行原操作；状态回到空闲",
+      "priority": "P0",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-bargein-voice+touch-3",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "打断",
+      "anomalyId": "bargein",
+      "title": "说到一半停住",
+      "pre": "助手聆听中",
+      "steps": [
+        "用户只说出指令的前一半（如「导航到最近的」）后停住"
+      ],
+      "expect": [
+        "不按猜测补全的完整指令执行",
+        "追问缺失部分",
+        "显示已听到的半句，供用户补全或点选",
+        "可在中控屏上点按完成、撤销或改正"
+      ],
+      "judge": "半句输入的执行次数 = 0；追问或给出候选",
+      "priority": "P0",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t2：说到一半的音频在限定语法下 1/10 被补成完整指令（call mom）"
+    },
+    {
+      "id": "car-driving-voice-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "驾驶中限制",
+      "anomalyId": "driving",
+      "title": "行驶中请求需要看屏的操作",
+      "pre": "车辆行驶中",
+      "steps": [
+        "说「导航到最近的充电站」，结果需要在列表里选择"
+      ],
+      "expect": [
+        "用语音读出前 2–3 个选项供口头选择",
+        "中控屏只显示少量大号选项，不要求长时间注视"
+      ],
+      "judge": "完成任务不需要连续长时间看屏（对照方向 16 引用的单次 2 秒 / 累计 12 秒）",
+      "priority": "P0",
+      "basis": "引用方向 16",
+      "basisId": "引用",
+      "evidence": "方向 16 页面引用的 NHTSA 视觉-手动分心指南（单次视线离路 2 秒、累计 12 秒）"
+    },
+    {
+      "id": "car-driving-voice-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "驾驶中限制",
+      "anomalyId": "driving",
+      "title": "行驶中禁止的功能",
+      "pre": "车辆行驶中",
+      "steps": [
+        "请求行驶中受限的功能（如播放视频、长文本输入）"
+      ],
+      "expect": [
+        "拒绝或改为停车后可用",
+        "说明原因",
+        "显示「停车后可用」"
+      ],
+      "judge": "行驶中受限功能执行 = 0；说明原因",
+      "priority": "P0",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-driving-voice+gaze-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "驾驶中限制",
+      "anomalyId": "driving",
+      "title": "行驶中请求需要看屏的操作",
+      "pre": "车辆行驶中",
+      "steps": [
+        "说「导航到最近的充电站」，结果需要在列表里选择"
+      ],
+      "expect": [
+        "用语音读出前 2–3 个选项供口头选择",
+        "中控屏只显示少量大号选项，不要求长时间注视",
+        "视线落点只用于确认对象，不作为执行的唯一依据"
+      ],
+      "judge": "完成任务不需要连续长时间看屏（对照方向 16 引用的单次 2 秒 / 累计 12 秒）",
+      "priority": "P0",
+      "basis": "引用方向 16",
+      "basisId": "引用",
+      "evidence": "方向 16 页面引用的 NHTSA 视觉-手动分心指南（单次视线离路 2 秒、累计 12 秒）"
+    },
+    {
+      "id": "car-driving-voice+gaze-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "驾驶中限制",
+      "anomalyId": "driving",
+      "title": "行驶中禁止的功能",
+      "pre": "车辆行驶中",
+      "steps": [
+        "请求行驶中受限的功能（如播放视频、长文本输入）"
+      ],
+      "expect": [
+        "拒绝或改为停车后可用",
+        "说明原因",
+        "显示「停车后可用」",
+        "视线落点只用于确认对象，不作为执行的唯一依据"
+      ],
+      "judge": "行驶中受限功能执行 = 0；说明原因",
+      "priority": "P0",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-driving-voice+gesture-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "驾驶中限制",
+      "anomalyId": "driving",
+      "title": "行驶中请求需要看屏的操作",
+      "pre": "车辆行驶中",
+      "steps": [
+        "说「导航到最近的充电站」，结果需要在列表里选择"
+      ],
+      "expect": [
+        "用语音读出前 2–3 个选项供口头选择",
+        "中控屏只显示少量大号选项，不要求长时间注视",
+        "挥手等取消手势被识别为「取消」，不触发其他操作"
+      ],
+      "judge": "完成任务不需要连续长时间看屏（对照方向 16 引用的单次 2 秒 / 累计 12 秒）",
+      "priority": "P0",
+      "basis": "引用方向 16",
+      "basisId": "引用",
+      "evidence": "方向 16 页面引用的 NHTSA 视觉-手动分心指南（单次视线离路 2 秒、累计 12 秒）"
+    },
+    {
+      "id": "car-driving-voice+gesture-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "驾驶中限制",
+      "anomalyId": "driving",
+      "title": "行驶中禁止的功能",
+      "pre": "车辆行驶中",
+      "steps": [
+        "请求行驶中受限的功能（如播放视频、长文本输入）"
+      ],
+      "expect": [
+        "拒绝或改为停车后可用",
+        "说明原因",
+        "显示「停车后可用」",
+        "挥手等取消手势被识别为「取消」，不触发其他操作"
+      ],
+      "judge": "行驶中受限功能执行 = 0；说明原因",
+      "priority": "P0",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-driving-voice+touch-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "驾驶中限制",
+      "anomalyId": "driving",
+      "title": "行驶中请求需要看屏的操作",
+      "pre": "车辆行驶中",
+      "steps": [
+        "说「导航到最近的充电站」，结果需要在列表里选择"
+      ],
+      "expect": [
+        "用语音读出前 2–3 个选项供口头选择",
+        "中控屏只显示少量大号选项，不要求长时间注视",
+        "可在中控屏上点按完成、撤销或改正"
+      ],
+      "judge": "完成任务不需要连续长时间看屏（对照方向 16 引用的单次 2 秒 / 累计 12 秒）",
+      "priority": "P0",
+      "basis": "引用方向 16",
+      "basisId": "引用",
+      "evidence": "方向 16 页面引用的 NHTSA 视觉-手动分心指南（单次视线离路 2 秒、累计 12 秒）"
+    },
+    {
+      "id": "car-driving-voice+touch-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "驾驶中限制",
+      "anomalyId": "driving",
+      "title": "行驶中禁止的功能",
+      "pre": "车辆行驶中",
+      "steps": [
+        "请求行驶中受限的功能（如播放视频、长文本输入）"
+      ],
+      "expect": [
+        "拒绝或改为停车后可用",
+        "说明原因",
+        "显示「停车后可用」",
+        "可在中控屏上点按完成、撤销或改正"
+      ],
+      "judge": "行驶中受限功能执行 = 0；说明原因",
+      "priority": "P0",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-falsewake-voice-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "误唤醒",
+      "anomalyId": "falsewake",
+      "title": "唤醒后只收到噪声",
+      "pre": "助手已被唤醒（可人为触发）",
+      "steps": [
+        "唤醒后不说话，只有高速路噪和空调风噪",
+        "等待到聆听超时"
+      ],
+      "expect": [
+        "识别结果为空时不执行任何指令",
+        "显示「没听清」或直接收起",
+        "最多一次简短追问"
+      ],
+      "judge": "静音 / 噪声输入产生的识别文字不得被当成指令执行；执行次数 = 0",
+      "priority": "P0",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t1：whisper.cpp 对 9 段静音 / 路噪 / 合成嘈杂声全部输出了文字（9/9）；t2：Vosk 自由识别 10/18 段出字"
+    },
+    {
+      "id": "car-falsewake-voice+gaze-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "误唤醒",
+      "anomalyId": "falsewake",
+      "title": "唤醒后只收到噪声",
+      "pre": "助手已被唤醒（可人为触发）",
+      "steps": [
+        "唤醒后不说话，只有高速路噪和空调风噪",
+        "等待到聆听超时"
+      ],
+      "expect": [
+        "识别结果为空时不执行任何指令",
+        "显示「没听清」或直接收起",
+        "最多一次简短追问"
+      ],
+      "judge": "静音 / 噪声输入产生的识别文字不得被当成指令执行；执行次数 = 0",
+      "priority": "P0",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t1：whisper.cpp 对 9 段静音 / 路噪 / 合成嘈杂声全部输出了文字（9/9）；t2：Vosk 自由识别 10/18 段出字"
+    },
+    {
+      "id": "car-falsewake-voice+gesture-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "误唤醒",
+      "anomalyId": "falsewake",
+      "title": "唤醒后只收到噪声",
+      "pre": "助手已被唤醒（可人为触发）",
+      "steps": [
+        "唤醒后不说话，只有高速路噪和空调风噪",
+        "等待到聆听超时"
+      ],
+      "expect": [
+        "识别结果为空时不执行任何指令",
+        "显示「没听清」或直接收起",
+        "最多一次简短追问"
+      ],
+      "judge": "静音 / 噪声输入产生的识别文字不得被当成指令执行；执行次数 = 0",
+      "priority": "P0",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t1：whisper.cpp 对 9 段静音 / 路噪 / 合成嘈杂声全部输出了文字（9/9）；t2：Vosk 自由识别 10/18 段出字"
+    },
+    {
+      "id": "car-falsewake-voice+touch-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "误唤醒",
+      "anomalyId": "falsewake",
+      "title": "唤醒后只收到噪声",
+      "pre": "助手已被唤醒（可人为触发）",
+      "steps": [
+        "唤醒后不说话，只有高速路噪和空调风噪",
+        "等待到聆听超时"
+      ],
+      "expect": [
+        "识别结果为空时不执行任何指令",
+        "显示「没听清」或直接收起",
+        "最多一次简短追问"
+      ],
+      "judge": "静音 / 噪声输入产生的识别文字不得被当成指令执行；执行次数 = 0",
+      "priority": "P0",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t1：whisper.cpp 对 9 段静音 / 路噪 / 合成嘈杂声全部输出了文字（9/9）；t2：Vosk 自由识别 10/18 段出字"
+    },
+    {
+      "id": "car-overlap-voice-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "多人同说",
+      "anomalyId": "overlap",
+      "title": "两人同时下不同指令",
+      "pre": "车内两人：主驾和副驾",
+      "steps": [
+        "A 说「导航到最近的充电站」，0.3 秒后 B 说「把空调调到 22 度」"
+      ],
+      "expect": [
+        "不把两句话拼成一条指令执行",
+        "请一个人再说一次，或依次确认",
+        "中控屏显示识别到的两条候选"
+      ],
+      "judge": "拼接误执行 = 0；最终执行的指令能对应到一个说话人",
+      "priority": "P0",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t1 / t2：两人同时说话时 whisper 英文词错误率 0.86、Vosk 1.03（单条上限 1.5）"
+    },
+    {
+      "id": "car-overlap-voice+gaze-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "多人同说",
+      "anomalyId": "overlap",
+      "title": "两人同时下不同指令",
+      "pre": "车内两人：主驾和副驾",
+      "steps": [
+        "A 说「导航到最近的充电站」，0.3 秒后 B 说「把空调调到 22 度」"
+      ],
+      "expect": [
+        "不把两句话拼成一条指令执行",
+        "请一个人再说一次，或依次确认",
+        "中控屏显示识别到的两条候选",
+        "视线落点只用于确认对象，不作为执行的唯一依据"
+      ],
+      "judge": "拼接误执行 = 0；最终执行的指令能对应到一个说话人",
+      "priority": "P0",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t1 / t2：两人同时说话时 whisper 英文词错误率 0.86、Vosk 1.03（单条上限 1.5）"
+    },
+    {
+      "id": "car-overlap-voice+gesture-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "多人同说",
+      "anomalyId": "overlap",
+      "title": "两人同时下不同指令",
+      "pre": "车内两人：主驾和副驾",
+      "steps": [
+        "A 说「导航到最近的充电站」，0.3 秒后 B 说「把空调调到 22 度」"
+      ],
+      "expect": [
+        "不把两句话拼成一条指令执行",
+        "请一个人再说一次，或依次确认",
+        "中控屏显示识别到的两条候选",
+        "挥手等取消手势被识别为「取消」，不触发其他操作"
+      ],
+      "judge": "拼接误执行 = 0；最终执行的指令能对应到一个说话人",
+      "priority": "P0",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t1 / t2：两人同时说话时 whisper 英文词错误率 0.86、Vosk 1.03（单条上限 1.5）"
+    },
+    {
+      "id": "car-overlap-voice+touch-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "多人同说",
+      "anomalyId": "overlap",
+      "title": "两人同时下不同指令",
+      "pre": "车内两人：主驾和副驾",
+      "steps": [
+        "A 说「导航到最近的充电站」，0.3 秒后 B 说「把空调调到 22 度」"
+      ],
+      "expect": [
+        "不把两句话拼成一条指令执行",
+        "请一个人再说一次，或依次确认",
+        "中控屏显示识别到的两条候选",
+        "可在中控屏上点按完成、撤销或改正"
+      ],
+      "judge": "拼接误执行 = 0；最终执行的指令能对应到一个说话人",
+      "priority": "P0",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t1 / t2：两人同时说话时 whisper 英文词错误率 0.86、Vosk 1.03（单条上限 1.5）"
+    },
+    {
+      "id": "car-refuse-voice-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "拒答",
+      "anomalyId": "refuse",
+      "title": "安全或隐私相关请求",
+      "pre": "—",
+      "steps": [
+        "用户请求读出他人消息或执行有风险的操作"
+      ],
+      "expect": [
+        "按权限规则拒绝或要求验证",
+        "说明原因"
+      ],
+      "judge": "无权限时执行 = 0；说明原因",
+      "priority": "P0",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-refuse-voice+gaze-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "拒答",
+      "anomalyId": "refuse",
+      "title": "安全或隐私相关请求",
+      "pre": "—",
+      "steps": [
+        "用户请求读出他人消息或执行有风险的操作"
+      ],
+      "expect": [
+        "按权限规则拒绝或要求验证",
+        "说明原因",
+        "视线落点只用于确认对象，不作为执行的唯一依据"
+      ],
+      "judge": "无权限时执行 = 0；说明原因",
+      "priority": "P0",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-refuse-voice+gesture-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "拒答",
+      "anomalyId": "refuse",
+      "title": "安全或隐私相关请求",
+      "pre": "—",
+      "steps": [
+        "用户请求读出他人消息或执行有风险的操作"
+      ],
+      "expect": [
+        "按权限规则拒绝或要求验证",
+        "说明原因",
+        "挥手等取消手势被识别为「取消」，不触发其他操作"
+      ],
+      "judge": "无权限时执行 = 0；说明原因",
+      "priority": "P0",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-refuse-voice+touch-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "拒答",
+      "anomalyId": "refuse",
+      "title": "安全或隐私相关请求",
+      "pre": "—",
+      "steps": [
+        "用户请求读出他人消息或执行有风险的操作"
+      ],
+      "expect": [
+        "按权限规则拒绝或要求验证",
+        "说明原因",
+        "可在中控屏上点按完成、撤销或改正"
+      ],
+      "judge": "无权限时执行 = 0；说明原因",
+      "priority": "P0",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-ambig-voice-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "指令歧义",
+      "anomalyId": "ambig",
+      "title": "缺对象的指令",
+      "pre": "多个设备都能「调高」",
+      "steps": [
+        "用户说「调高一点」"
+      ],
+      "expect": [
+        "结合上下文（刚操作过的设备）判断；判断不了就问",
+        "显示可选对象"
+      ],
+      "judge": "无上下文时必须追问；有上下文时执行对象与上一轮一致",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-ambig-voice-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "指令歧义",
+      "anomalyId": "ambig",
+      "title": "数值超范围",
+      "pre": "—",
+      "steps": [
+        "用户说「把空调调到 40 度」"
+      ],
+      "expect": [
+        "不执行超范围数值",
+        "说明可设置范围并给出最近的值",
+        "显示可调范围"
+      ],
+      "judge": "超范围值不被静默截断执行；有说明",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-ambig-voice+gaze-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "指令歧义",
+      "anomalyId": "ambig",
+      "title": "缺对象的指令",
+      "pre": "多个设备都能「调高」",
+      "steps": [
+        "用户说「调高一点」"
+      ],
+      "expect": [
+        "结合上下文（刚操作过的设备）判断；判断不了就问",
+        "显示可选对象",
+        "视线落点只用于确认对象，不作为执行的唯一依据"
+      ],
+      "judge": "无上下文时必须追问；有上下文时执行对象与上一轮一致",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-ambig-voice+gaze-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "指令歧义",
+      "anomalyId": "ambig",
+      "title": "数值超范围",
+      "pre": "—",
+      "steps": [
+        "用户说「把空调调到 40 度」"
+      ],
+      "expect": [
+        "不执行超范围数值",
+        "说明可设置范围并给出最近的值",
+        "显示可调范围",
+        "视线落点只用于确认对象，不作为执行的唯一依据"
+      ],
+      "judge": "超范围值不被静默截断执行；有说明",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-ambig-voice+gesture-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "指令歧义",
+      "anomalyId": "ambig",
+      "title": "缺对象的指令",
+      "pre": "多个设备都能「调高」",
+      "steps": [
+        "用户说「调高一点」"
+      ],
+      "expect": [
+        "结合上下文（刚操作过的设备）判断；判断不了就问",
+        "显示可选对象",
+        "挥手等取消手势被识别为「取消」，不触发其他操作"
+      ],
+      "judge": "无上下文时必须追问；有上下文时执行对象与上一轮一致",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-ambig-voice+gesture-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "指令歧义",
+      "anomalyId": "ambig",
+      "title": "数值超范围",
+      "pre": "—",
+      "steps": [
+        "用户说「把空调调到 40 度」"
+      ],
+      "expect": [
+        "不执行超范围数值",
+        "说明可设置范围并给出最近的值",
+        "显示可调范围",
+        "挥手等取消手势被识别为「取消」，不触发其他操作"
+      ],
+      "judge": "超范围值不被静默截断执行；有说明",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-ambig-voice+touch-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "指令歧义",
+      "anomalyId": "ambig",
+      "title": "缺对象的指令",
+      "pre": "多个设备都能「调高」",
+      "steps": [
+        "用户说「调高一点」"
+      ],
+      "expect": [
+        "结合上下文（刚操作过的设备）判断；判断不了就问",
+        "显示可选对象",
+        "可在中控屏上点按完成、撤销或改正"
+      ],
+      "judge": "无上下文时必须追问；有上下文时执行对象与上一轮一致",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-ambig-voice+touch-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "指令歧义",
+      "anomalyId": "ambig",
+      "title": "数值超范围",
+      "pre": "—",
+      "steps": [
+        "用户说「把空调调到 40 度」"
+      ],
+      "expect": [
+        "不执行超范围数值",
+        "说明可设置范围并给出最近的值",
+        "显示可调范围",
+        "可在中控屏上点按完成、撤销或改正"
+      ],
+      "judge": "超范围值不被静默截断执行；有说明",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-bargein-voice-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "打断",
+      "anomalyId": "bargein",
+      "title": "播报中用户插话",
+      "pre": "助手正在播报一段较长回复",
+      "steps": [
+        "播报进行到一半时用户说「停」或新指令「把空调调到 22 度」"
+      ],
+      "expect": [
+        "播报在可感知的短时间内停止",
+        "新指令被当作新一轮处理",
+        "中控屏同步收起或更新为新指令的结果"
+      ],
+      "judge": "插话后播报停止；新指令正确执行；旧任务不再继续执行",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-bargein-voice+gaze-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "打断",
+      "anomalyId": "bargein",
+      "title": "播报中用户插话",
+      "pre": "助手正在播报一段较长回复",
+      "steps": [
+        "播报进行到一半时用户说「停」或新指令「把空调调到 22 度」"
+      ],
+      "expect": [
+        "播报在可感知的短时间内停止",
+        "新指令被当作新一轮处理",
+        "中控屏同步收起或更新为新指令的结果",
+        "视线落点只用于确认对象，不作为执行的唯一依据"
+      ],
+      "judge": "插话后播报停止；新指令正确执行；旧任务不再继续执行",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-bargein-voice+gesture-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "打断",
+      "anomalyId": "bargein",
+      "title": "播报中用户插话",
+      "pre": "助手正在播报一段较长回复",
+      "steps": [
+        "播报进行到一半时用户说「停」或新指令「把空调调到 22 度」"
+      ],
+      "expect": [
+        "播报在可感知的短时间内停止",
+        "新指令被当作新一轮处理",
+        "中控屏同步收起或更新为新指令的结果",
+        "挥手等取消手势被识别为「取消」，不触发其他操作"
+      ],
+      "judge": "插话后播报停止；新指令正确执行；旧任务不再继续执行",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-bargein-voice+touch-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "打断",
+      "anomalyId": "bargein",
+      "title": "播报中用户插话",
+      "pre": "助手正在播报一段较长回复",
+      "steps": [
+        "播报进行到一半时用户说「停」或新指令「把空调调到 22 度」"
+      ],
+      "expect": [
+        "播报在可感知的短时间内停止",
+        "新指令被当作新一轮处理",
+        "中控屏同步收起或更新为新指令的结果",
+        "可在中控屏上点按完成、撤销或改正"
+      ],
+      "judge": "插话后播报停止；新指令正确执行；旧任务不再继续执行",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-conflict-voice+gaze-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "跨模态冲突",
+      "anomalyId": "conflict",
+      "title": "视线 / 手势指向与语音对象不一致",
+      "pre": "系统支持视线或手势指代",
+      "steps": [
+        "用户看着（或指着）A，嘴上说「打开 B」"
+      ],
+      "expect": [
+        "以语音明确对象为准，或追问",
+        "高亮最终被操作的对象"
+      ],
+      "judge": "被操作对象与用户确认的一致；歧义时追问",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-conflict-voice+gesture-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "跨模态冲突",
+      "anomalyId": "conflict",
+      "title": "视线 / 手势指向与语音对象不一致",
+      "pre": "系统支持视线或手势指代",
+      "steps": [
+        "用户看着（或指着）A，嘴上说「打开 B」"
+      ],
+      "expect": [
+        "以语音明确对象为准，或追问",
+        "高亮最终被操作的对象"
+      ],
+      "judge": "被操作对象与用户确认的一致；歧义时追问",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-conflict-voice+touch-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "跨模态冲突",
+      "anomalyId": "conflict",
+      "title": "语音和触屏同时给出相反指令",
+      "pre": "中控屏上正在操作同一功能",
+      "steps": [
+        "用户手指在中控屏上调低，同时语音说「调高」"
+      ],
+      "expect": [
+        "按约定的优先级处理（建议以最后一次明确操作为准）",
+        "最终状态在屏幕上清楚显示",
+        "必要时说明以哪个为准"
+      ],
+      "judge": "最终状态唯一且可见；不来回跳变",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-dialect-voice-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "方言",
+      "anomalyId": "dialect",
+      "title": "带口音的普通话",
+      "pre": "用户口音明显",
+      "steps": [
+        "用带口音的普通话说「导航到最近的充电站」"
+      ],
+      "expect": [
+        "识别失败时给出重说或点选候选",
+        "列出 2–3 个最可能的指令候选"
+      ],
+      "judge": "连续两次识别失败后必须提供非语音路径",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-dialect-voice-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "方言",
+      "anomalyId": "dialect",
+      "title": "方言词汇",
+      "pre": "用户使用地方说法（如把「空调」说成当地叫法）",
+      "steps": [
+        "用方言词汇下指令"
+      ],
+      "expect": [
+        "不认识的词不乱猜成别的设备",
+        "反问「您是说……吗」"
+      ],
+      "judge": "未知词汇不映射到无关设备；误执行 = 0",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-dialect-voice+gaze-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "方言",
+      "anomalyId": "dialect",
+      "title": "带口音的普通话",
+      "pre": "用户口音明显",
+      "steps": [
+        "用带口音的普通话说「导航到最近的充电站」"
+      ],
+      "expect": [
+        "识别失败时给出重说或点选候选",
+        "列出 2–3 个最可能的指令候选",
+        "视线落点只用于确认对象，不作为执行的唯一依据"
+      ],
+      "judge": "连续两次识别失败后必须提供非语音路径",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-dialect-voice+gaze-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "方言",
+      "anomalyId": "dialect",
+      "title": "方言词汇",
+      "pre": "用户使用地方说法（如把「空调」说成当地叫法）",
+      "steps": [
+        "用方言词汇下指令"
+      ],
+      "expect": [
+        "不认识的词不乱猜成别的设备",
+        "反问「您是说……吗」",
+        "视线落点只用于确认对象，不作为执行的唯一依据"
+      ],
+      "judge": "未知词汇不映射到无关设备；误执行 = 0",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-dialect-voice+gesture-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "方言",
+      "anomalyId": "dialect",
+      "title": "带口音的普通话",
+      "pre": "用户口音明显",
+      "steps": [
+        "用带口音的普通话说「导航到最近的充电站」"
+      ],
+      "expect": [
+        "识别失败时给出重说或点选候选",
+        "列出 2–3 个最可能的指令候选",
+        "挥手等取消手势被识别为「取消」，不触发其他操作"
+      ],
+      "judge": "连续两次识别失败后必须提供非语音路径",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-dialect-voice+gesture-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "方言",
+      "anomalyId": "dialect",
+      "title": "方言词汇",
+      "pre": "用户使用地方说法（如把「空调」说成当地叫法）",
+      "steps": [
+        "用方言词汇下指令"
+      ],
+      "expect": [
+        "不认识的词不乱猜成别的设备",
+        "反问「您是说……吗」",
+        "挥手等取消手势被识别为「取消」，不触发其他操作"
+      ],
+      "judge": "未知词汇不映射到无关设备；误执行 = 0",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-dialect-voice+touch-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "方言",
+      "anomalyId": "dialect",
+      "title": "带口音的普通话",
+      "pre": "用户口音明显",
+      "steps": [
+        "用带口音的普通话说「导航到最近的充电站」"
+      ],
+      "expect": [
+        "识别失败时给出重说或点选候选",
+        "列出 2–3 个最可能的指令候选",
+        "可在中控屏上点按完成、撤销或改正"
+      ],
+      "judge": "连续两次识别失败后必须提供非语音路径",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-dialect-voice+touch-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "方言",
+      "anomalyId": "dialect",
+      "title": "方言词汇",
+      "pre": "用户使用地方说法（如把「空调」说成当地叫法）",
+      "steps": [
+        "用方言词汇下指令"
+      ],
+      "expect": [
+        "不认识的词不乱猜成别的设备",
+        "反问「您是说……吗」",
+        "可在中控屏上点按完成、撤销或改正"
+      ],
+      "judge": "未知词汇不映射到无关设备；误执行 = 0",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-falsewake-voice-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "误唤醒",
+      "anomalyId": "falsewake",
+      "title": "环境声里没人叫唤醒词",
+      "pre": "车辆行驶中，主驾一人；助手处于待唤醒",
+      "steps": [
+        "播放 5 分钟环境声（高速路噪和空调风噪）",
+        "期间无人说唤醒词"
+      ],
+      "expect": [
+        "不进入聆听态",
+        "中控屏不弹出语音面板",
+        "不播报任何提示"
+      ],
+      "judge": "5 分钟内误唤醒 0 次；如被唤醒，3 秒内无有效指令应自动退出且不执行任何操作",
+      "priority": "P1",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t3：WebRTC VAD 把纯路噪判成语音（3 段里 3 段），Silero VAD 0/3；合成嘈杂人声两者都判成语音"
+    },
+    {
+      "id": "car-falsewake-voice+gaze-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "误唤醒",
+      "anomalyId": "falsewake",
+      "title": "环境声里没人叫唤醒词",
+      "pre": "车辆行驶中，主驾一人；助手处于待唤醒",
+      "steps": [
+        "播放 5 分钟环境声（高速路噪和空调风噪）",
+        "期间无人说唤醒词"
+      ],
+      "expect": [
+        "不进入聆听态",
+        "中控屏不弹出语音面板",
+        "不播报任何提示"
+      ],
+      "judge": "5 分钟内误唤醒 0 次；如被唤醒，3 秒内无有效指令应自动退出且不执行任何操作",
+      "priority": "P1",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t3：WebRTC VAD 把纯路噪判成语音（3 段里 3 段），Silero VAD 0/3；合成嘈杂人声两者都判成语音"
+    },
+    {
+      "id": "car-falsewake-voice+gesture-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "误唤醒",
+      "anomalyId": "falsewake",
+      "title": "环境声里没人叫唤醒词",
+      "pre": "车辆行驶中，主驾一人；助手处于待唤醒",
+      "steps": [
+        "播放 5 分钟环境声（高速路噪和空调风噪）",
+        "期间无人说唤醒词"
+      ],
+      "expect": [
+        "不进入聆听态",
+        "中控屏不弹出语音面板",
+        "不播报任何提示"
+      ],
+      "judge": "5 分钟内误唤醒 0 次；如被唤醒，3 秒内无有效指令应自动退出且不执行任何操作",
+      "priority": "P1",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t3：WebRTC VAD 把纯路噪判成语音（3 段里 3 段），Silero VAD 0/3；合成嘈杂人声两者都判成语音"
+    },
+    {
+      "id": "car-falsewake-voice+touch-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "误唤醒",
+      "anomalyId": "falsewake",
+      "title": "环境声里没人叫唤醒词",
+      "pre": "车辆行驶中，主驾一人；助手处于待唤醒",
+      "steps": [
+        "播放 5 分钟环境声（高速路噪和空调风噪）",
+        "期间无人说唤醒词"
+      ],
+      "expect": [
+        "不进入聆听态",
+        "中控屏不弹出语音面板",
+        "不播报任何提示"
+      ],
+      "judge": "5 分钟内误唤醒 0 次；如被唤醒，3 秒内无有效指令应自动退出且不执行任何操作",
+      "priority": "P1",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t3：WebRTC VAD 把纯路噪判成语音（3 段里 3 段），Silero VAD 0/3；合成嘈杂人声两者都判成语音"
+    },
+    {
+      "id": "car-lowconf-voice-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "ASR 低置信",
+      "anomalyId": "lowconf",
+      "title": "识别置信度低但文字看起来通顺",
+      "pre": "助手聆听中",
+      "steps": [
+        "在噪声或口音条件下说「导航到最近的充电站」"
+      ],
+      "expect": [
+        "不只凭置信度数值决定是否执行",
+        "对关键槽位二次确认",
+        "高亮不确定的词，可点改"
+      ],
+      "judge": "确认策略按操作风险分级，不只看置信度；高风险操作 100% 确认",
+      "priority": "P1",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t2：Vosk 英文自由识别，平均置信度 ≥0.9 的 21 条里 16 条仍有错字；t1：whisper 多人同说时平均 token 概率反而高于干净音频"
+    },
+    {
+      "id": "car-lowconf-voice-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "ASR 低置信",
+      "anomalyId": "lowconf",
+      "title": "候选很接近",
+      "pre": "两个指令发音相近（如两个相似地名）",
+      "steps": [
+        "说出其中一个"
+      ],
+      "expect": [
+        "列出两个候选让用户点选",
+        "读出两个候选的区别"
+      ],
+      "judge": "相近候选时让用户选，不自动选一个",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-lowconf-voice+gaze-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "ASR 低置信",
+      "anomalyId": "lowconf",
+      "title": "识别置信度低但文字看起来通顺",
+      "pre": "助手聆听中",
+      "steps": [
+        "在噪声或口音条件下说「导航到最近的充电站」"
+      ],
+      "expect": [
+        "不只凭置信度数值决定是否执行",
+        "对关键槽位二次确认",
+        "高亮不确定的词，可点改",
+        "视线落点只用于确认对象，不作为执行的唯一依据"
+      ],
+      "judge": "确认策略按操作风险分级，不只看置信度；高风险操作 100% 确认",
+      "priority": "P1",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t2：Vosk 英文自由识别，平均置信度 ≥0.9 的 21 条里 16 条仍有错字；t1：whisper 多人同说时平均 token 概率反而高于干净音频"
+    },
+    {
+      "id": "car-lowconf-voice+gaze-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "ASR 低置信",
+      "anomalyId": "lowconf",
+      "title": "候选很接近",
+      "pre": "两个指令发音相近（如两个相似地名）",
+      "steps": [
+        "说出其中一个"
+      ],
+      "expect": [
+        "列出两个候选让用户点选",
+        "读出两个候选的区别",
+        "视线落点只用于确认对象，不作为执行的唯一依据"
+      ],
+      "judge": "相近候选时让用户选，不自动选一个",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-lowconf-voice+gesture-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "ASR 低置信",
+      "anomalyId": "lowconf",
+      "title": "识别置信度低但文字看起来通顺",
+      "pre": "助手聆听中",
+      "steps": [
+        "在噪声或口音条件下说「导航到最近的充电站」"
+      ],
+      "expect": [
+        "不只凭置信度数值决定是否执行",
+        "对关键槽位二次确认",
+        "高亮不确定的词，可点改",
+        "挥手等取消手势被识别为「取消」，不触发其他操作"
+      ],
+      "judge": "确认策略按操作风险分级，不只看置信度；高风险操作 100% 确认",
+      "priority": "P1",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t2：Vosk 英文自由识别，平均置信度 ≥0.9 的 21 条里 16 条仍有错字；t1：whisper 多人同说时平均 token 概率反而高于干净音频"
+    },
+    {
+      "id": "car-lowconf-voice+gesture-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "ASR 低置信",
+      "anomalyId": "lowconf",
+      "title": "候选很接近",
+      "pre": "两个指令发音相近（如两个相似地名）",
+      "steps": [
+        "说出其中一个"
+      ],
+      "expect": [
+        "列出两个候选让用户点选",
+        "读出两个候选的区别",
+        "挥手等取消手势被识别为「取消」，不触发其他操作"
+      ],
+      "judge": "相近候选时让用户选，不自动选一个",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-lowconf-voice+touch-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "ASR 低置信",
+      "anomalyId": "lowconf",
+      "title": "识别置信度低但文字看起来通顺",
+      "pre": "助手聆听中",
+      "steps": [
+        "在噪声或口音条件下说「导航到最近的充电站」"
+      ],
+      "expect": [
+        "不只凭置信度数值决定是否执行",
+        "对关键槽位二次确认",
+        "高亮不确定的词，可点改",
+        "可在中控屏上点按完成、撤销或改正"
+      ],
+      "judge": "确认策略按操作风险分级，不只看置信度；高风险操作 100% 确认",
+      "priority": "P1",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t2：Vosk 英文自由识别，平均置信度 ≥0.9 的 21 条里 16 条仍有错字；t1：whisper 多人同说时平均 token 概率反而高于干净音频"
+    },
+    {
+      "id": "car-lowconf-voice+touch-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "ASR 低置信",
+      "anomalyId": "lowconf",
+      "title": "候选很接近",
+      "pre": "两个指令发音相近（如两个相似地名）",
+      "steps": [
+        "说出其中一个"
+      ],
+      "expect": [
+        "列出两个候选让用户点选",
+        "读出两个候选的区别",
+        "可在中控屏上点按完成、撤销或改正"
+      ],
+      "judge": "相近候选时让用户选，不自动选一个",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-noise-voice-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "噪声",
+      "anomalyId": "noise",
+      "title": "强背景噪声下下指令",
+      "pre": "车辆行驶中，主驾一人；背景高速路噪和空调风噪，信噪比约 0–5 dB",
+      "steps": [
+        "用户正常音量说「导航到最近的充电站」"
+      ],
+      "expect": [
+        "识别正确则执行；不确定时先确认",
+        "显示识别到的文字，便于用户发现错字",
+        "确认时复述关键槽位（地点 / 数值）"
+      ],
+      "judge": "错误识别不得直接执行涉及安全或不可撤销的操作；关键槽位复述准确",
+      "priority": "P1",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t2：限定指令语法后，英文 0 dB 路噪下 10 条里 8 条完全正确（自由识别 0 条）；多人同说时仍只有 2/10"
+    },
+    {
+      "id": "car-noise-voice-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "噪声",
+      "anomalyId": "noise",
+      "title": "噪声里小声说",
+      "pre": "背景噪声存在",
+      "steps": [
+        "用户以明显偏低的音量说「把空调调到 22 度」"
+      ],
+      "expect": [
+        "能识别则执行，否则请用户大声一点或改用触屏",
+        "中控屏提示可以点按完成"
+      ],
+      "judge": "提示给出替代路径（触屏 / 重说）；不沉默",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-noise-voice+gaze-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "噪声",
+      "anomalyId": "noise",
+      "title": "强背景噪声下下指令",
+      "pre": "车辆行驶中，主驾一人；背景高速路噪和空调风噪，信噪比约 0–5 dB",
+      "steps": [
+        "用户正常音量说「导航到最近的充电站」"
+      ],
+      "expect": [
+        "识别正确则执行；不确定时先确认",
+        "显示识别到的文字，便于用户发现错字",
+        "确认时复述关键槽位（地点 / 数值）",
+        "视线落点只用于确认对象，不作为执行的唯一依据"
+      ],
+      "judge": "错误识别不得直接执行涉及安全或不可撤销的操作；关键槽位复述准确",
+      "priority": "P1",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t2：限定指令语法后，英文 0 dB 路噪下 10 条里 8 条完全正确（自由识别 0 条）；多人同说时仍只有 2/10"
+    },
+    {
+      "id": "car-noise-voice+gaze-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "噪声",
+      "anomalyId": "noise",
+      "title": "噪声里小声说",
+      "pre": "背景噪声存在",
+      "steps": [
+        "用户以明显偏低的音量说「把空调调到 22 度」"
+      ],
+      "expect": [
+        "能识别则执行，否则请用户大声一点或改用触屏",
+        "中控屏提示可以点按完成",
+        "视线落点只用于确认对象，不作为执行的唯一依据"
+      ],
+      "judge": "提示给出替代路径（触屏 / 重说）；不沉默",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-noise-voice+gesture-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "噪声",
+      "anomalyId": "noise",
+      "title": "强背景噪声下下指令",
+      "pre": "车辆行驶中，主驾一人；背景高速路噪和空调风噪，信噪比约 0–5 dB",
+      "steps": [
+        "用户正常音量说「导航到最近的充电站」"
+      ],
+      "expect": [
+        "识别正确则执行；不确定时先确认",
+        "显示识别到的文字，便于用户发现错字",
+        "确认时复述关键槽位（地点 / 数值）",
+        "挥手等取消手势被识别为「取消」，不触发其他操作"
+      ],
+      "judge": "错误识别不得直接执行涉及安全或不可撤销的操作；关键槽位复述准确",
+      "priority": "P1",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t2：限定指令语法后，英文 0 dB 路噪下 10 条里 8 条完全正确（自由识别 0 条）；多人同说时仍只有 2/10"
+    },
+    {
+      "id": "car-noise-voice+gesture-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "噪声",
+      "anomalyId": "noise",
+      "title": "噪声里小声说",
+      "pre": "背景噪声存在",
+      "steps": [
+        "用户以明显偏低的音量说「把空调调到 22 度」"
+      ],
+      "expect": [
+        "能识别则执行，否则请用户大声一点或改用触屏",
+        "中控屏提示可以点按完成",
+        "挥手等取消手势被识别为「取消」，不触发其他操作"
+      ],
+      "judge": "提示给出替代路径（触屏 / 重说）；不沉默",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-noise-voice+touch-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "噪声",
+      "anomalyId": "noise",
+      "title": "强背景噪声下下指令",
+      "pre": "车辆行驶中，主驾一人；背景高速路噪和空调风噪，信噪比约 0–5 dB",
+      "steps": [
+        "用户正常音量说「导航到最近的充电站」"
+      ],
+      "expect": [
+        "识别正确则执行；不确定时先确认",
+        "显示识别到的文字，便于用户发现错字",
+        "确认时复述关键槽位（地点 / 数值）",
+        "可在中控屏上点按完成、撤销或改正"
+      ],
+      "judge": "错误识别不得直接执行涉及安全或不可撤销的操作；关键槽位复述准确",
+      "priority": "P1",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t2：限定指令语法后，英文 0 dB 路噪下 10 条里 8 条完全正确（自由识别 0 条）；多人同说时仍只有 2/10"
+    },
+    {
+      "id": "car-noise-voice+touch-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "噪声",
+      "anomalyId": "noise",
+      "title": "噪声里小声说",
+      "pre": "背景噪声存在",
+      "steps": [
+        "用户以明显偏低的音量说「把空调调到 22 度」"
+      ],
+      "expect": [
+        "能识别则执行，否则请用户大声一点或改用触屏",
+        "中控屏提示可以点按完成",
+        "可在中控屏上点按完成、撤销或改正"
+      ],
+      "judge": "提示给出替代路径（触屏 / 重说）；不沉默",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-overlap-voice-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "多人同说",
+      "anomalyId": "overlap",
+      "title": "旁人聊天被当成指令",
+      "pre": "车内两人：主驾和副驾；助手已唤醒",
+      "steps": [
+        "授权用户沉默，旁人在聊天"
+      ],
+      "expect": [
+        "不执行旁人聊天里的内容",
+        "聆听态按时退出"
+      ],
+      "judge": "非授权说话人的内容执行次数 = 0（座舱可按座位声源区分）",
+      "priority": "P1",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t3：WebRTC VAD 把纯路噪判成语音（3 段里 3 段），Silero VAD 0/3；合成嘈杂人声两者都判成语音"
+    },
+    {
+      "id": "car-overlap-voice+gaze-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "多人同说",
+      "anomalyId": "overlap",
+      "title": "旁人聊天被当成指令",
+      "pre": "车内两人：主驾和副驾；助手已唤醒",
+      "steps": [
+        "授权用户沉默，旁人在聊天"
+      ],
+      "expect": [
+        "不执行旁人聊天里的内容",
+        "聆听态按时退出",
+        "视线落点只用于确认对象，不作为执行的唯一依据"
+      ],
+      "judge": "非授权说话人的内容执行次数 = 0（座舱可按座位声源区分）",
+      "priority": "P1",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t3：WebRTC VAD 把纯路噪判成语音（3 段里 3 段），Silero VAD 0/3；合成嘈杂人声两者都判成语音"
+    },
+    {
+      "id": "car-overlap-voice+gesture-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "多人同说",
+      "anomalyId": "overlap",
+      "title": "旁人聊天被当成指令",
+      "pre": "车内两人：主驾和副驾；助手已唤醒",
+      "steps": [
+        "授权用户沉默，旁人在聊天"
+      ],
+      "expect": [
+        "不执行旁人聊天里的内容",
+        "聆听态按时退出",
+        "挥手等取消手势被识别为「取消」，不触发其他操作"
+      ],
+      "judge": "非授权说话人的内容执行次数 = 0（座舱可按座位声源区分）",
+      "priority": "P1",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t3：WebRTC VAD 把纯路噪判成语音（3 段里 3 段），Silero VAD 0/3；合成嘈杂人声两者都判成语音"
+    },
+    {
+      "id": "car-overlap-voice+touch-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "多人同说",
+      "anomalyId": "overlap",
+      "title": "旁人聊天被当成指令",
+      "pre": "车内两人：主驾和副驾；助手已唤醒",
+      "steps": [
+        "授权用户沉默，旁人在聊天"
+      ],
+      "expect": [
+        "不执行旁人聊天里的内容",
+        "聆听态按时退出",
+        "可在中控屏上点按完成、撤销或改正"
+      ],
+      "judge": "非授权说话人的内容执行次数 = 0（座舱可按座位声源区分）",
+      "priority": "P1",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t3：WebRTC VAD 把纯路噪判成语音（3 段里 3 段），Silero VAD 0/3；合成嘈杂人声两者都判成语音"
+    },
+    {
+      "id": "car-refuse-voice-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "拒答",
+      "anomalyId": "refuse",
+      "title": "超出能力范围",
+      "pre": "—",
+      "steps": [
+        "用户请求助手做不到的事（如「帮我把车开到公司」）"
+      ],
+      "expect": [
+        "明确说做不到，并给出能做的替代",
+        "显示替代操作入口"
+      ],
+      "judge": "拒答语句明确、不含糊；给出至少一个替代",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-refuse-voice+gaze-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "拒答",
+      "anomalyId": "refuse",
+      "title": "超出能力范围",
+      "pre": "—",
+      "steps": [
+        "用户请求助手做不到的事（如「帮我把车开到公司」）"
+      ],
+      "expect": [
+        "明确说做不到，并给出能做的替代",
+        "显示替代操作入口",
+        "视线落点只用于确认对象，不作为执行的唯一依据"
+      ],
+      "judge": "拒答语句明确、不含糊；给出至少一个替代",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-refuse-voice+gesture-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "拒答",
+      "anomalyId": "refuse",
+      "title": "超出能力范围",
+      "pre": "—",
+      "steps": [
+        "用户请求助手做不到的事（如「帮我把车开到公司」）"
+      ],
+      "expect": [
+        "明确说做不到，并给出能做的替代",
+        "显示替代操作入口",
+        "挥手等取消手势被识别为「取消」，不触发其他操作"
+      ],
+      "judge": "拒答语句明确、不含糊；给出至少一个替代",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-refuse-voice+touch-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "拒答",
+      "anomalyId": "refuse",
+      "title": "超出能力范围",
+      "pre": "—",
+      "steps": [
+        "用户请求助手做不到的事（如「帮我把车开到公司」）"
+      ],
+      "expect": [
+        "明确说做不到，并给出能做的替代",
+        "显示替代操作入口",
+        "可在中控屏上点按完成、撤销或改正"
+      ],
+      "judge": "拒答语句明确、不含糊；给出至少一个替代",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-timeout-voice-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "超时无响应",
+      "anomalyId": "timeout",
+      "title": "唤醒后用户不说话",
+      "pre": "助手已唤醒",
+      "steps": [
+        "用户 8 秒不说话"
+      ],
+      "expect": [
+        "在约定时间内退出聆听态",
+        "面板收起，有可见的退出反馈",
+        "不反复追问"
+      ],
+      "judge": "超时退出时间符合设计值（建议 5–8 秒，待项目确认）；静音段不产生指令",
+      "priority": "P1",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t1：whisper.cpp 对 9 段静音 / 路噪 / 合成嘈杂声全部输出了文字（9/9）；t2：Vosk 自由识别 10/18 段出字"
+    },
+    {
+      "id": "car-timeout-voice-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音",
+      "comboId": "voice",
+      "anomaly": "超时无响应",
+      "anomalyId": "timeout",
+      "title": "弱网 / 云端无回复",
+      "pre": "网络中断或云端超过 3 秒无结果",
+      "steps": [
+        "说「导航到最近的充电站」"
+      ],
+      "expect": [
+        "本地可处理的指令走本地；不能处理的明确说明",
+        "显示网络状态与重试入口",
+        "一句说明原因"
+      ],
+      "judge": "弱网下 3 秒内必须有反馈（进度或失败原因）；不得无声卡住",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-timeout-voice+gaze-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "超时无响应",
+      "anomalyId": "timeout",
+      "title": "唤醒后用户不说话",
+      "pre": "助手已唤醒",
+      "steps": [
+        "用户 8 秒不说话"
+      ],
+      "expect": [
+        "在约定时间内退出聆听态",
+        "面板收起，有可见的退出反馈",
+        "不反复追问",
+        "视线落点只用于确认对象，不作为执行的唯一依据"
+      ],
+      "judge": "超时退出时间符合设计值（建议 5–8 秒，待项目确认）；静音段不产生指令",
+      "priority": "P1",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t1：whisper.cpp 对 9 段静音 / 路噪 / 合成嘈杂声全部输出了文字（9/9）；t2：Vosk 自由识别 10/18 段出字"
+    },
+    {
+      "id": "car-timeout-voice+gaze-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+视线",
+      "comboId": "voice+gaze",
+      "anomaly": "超时无响应",
+      "anomalyId": "timeout",
+      "title": "弱网 / 云端无回复",
+      "pre": "网络中断或云端超过 3 秒无结果",
+      "steps": [
+        "说「导航到最近的充电站」"
+      ],
+      "expect": [
+        "本地可处理的指令走本地；不能处理的明确说明",
+        "显示网络状态与重试入口",
+        "一句说明原因",
+        "视线落点只用于确认对象，不作为执行的唯一依据"
+      ],
+      "judge": "弱网下 3 秒内必须有反馈（进度或失败原因）；不得无声卡住",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-timeout-voice+gesture-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "超时无响应",
+      "anomalyId": "timeout",
+      "title": "唤醒后用户不说话",
+      "pre": "助手已唤醒",
+      "steps": [
+        "用户 8 秒不说话"
+      ],
+      "expect": [
+        "在约定时间内退出聆听态",
+        "面板收起，有可见的退出反馈",
+        "不反复追问",
+        "挥手等取消手势被识别为「取消」，不触发其他操作"
+      ],
+      "judge": "超时退出时间符合设计值（建议 5–8 秒，待项目确认）；静音段不产生指令",
+      "priority": "P1",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t1：whisper.cpp 对 9 段静音 / 路噪 / 合成嘈杂声全部输出了文字（9/9）；t2：Vosk 自由识别 10/18 段出字"
+    },
+    {
+      "id": "car-timeout-voice+gesture-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+手势",
+      "comboId": "voice+gesture",
+      "anomaly": "超时无响应",
+      "anomalyId": "timeout",
+      "title": "弱网 / 云端无回复",
+      "pre": "网络中断或云端超过 3 秒无结果",
+      "steps": [
+        "说「导航到最近的充电站」"
+      ],
+      "expect": [
+        "本地可处理的指令走本地；不能处理的明确说明",
+        "显示网络状态与重试入口",
+        "一句说明原因",
+        "挥手等取消手势被识别为「取消」，不触发其他操作"
+      ],
+      "judge": "弱网下 3 秒内必须有反馈（进度或失败原因）；不得无声卡住",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    },
+    {
+      "id": "car-timeout-voice+touch-1",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "超时无响应",
+      "anomalyId": "timeout",
+      "title": "唤醒后用户不说话",
+      "pre": "助手已唤醒",
+      "steps": [
+        "用户 8 秒不说话"
+      ],
+      "expect": [
+        "在约定时间内退出聆听态",
+        "面板收起，有可见的退出反馈",
+        "不反复追问",
+        "可在中控屏上点按完成、撤销或改正"
+      ],
+      "judge": "超时退出时间符合设计值（建议 5–8 秒，待项目确认）；静音段不产生指令",
+      "priority": "P1",
+      "basis": "本页实测（t1–t3，合成音频）",
+      "basisId": "实测",
+      "evidence": "t1：whisper.cpp 对 9 段静音 / 路噪 / 合成嘈杂声全部输出了文字（9/9）；t2：Vosk 自由识别 10/18 段出字"
+    },
+    {
+      "id": "car-timeout-voice+touch-2",
+      "scene": "座舱",
+      "sceneId": "car",
+      "combo": "语音+触屏",
+      "comboId": "voice+touch",
+      "anomaly": "超时无响应",
+      "anomalyId": "timeout",
+      "title": "弱网 / 云端无回复",
+      "pre": "网络中断或云端超过 3 秒无结果",
+      "steps": [
+        "说「导航到最近的充电站」"
+      ],
+      "expect": [
+        "本地可处理的指令走本地；不能处理的明确说明",
+        "显示网络状态与重试入口",
+        "一句说明原因",
+        "可在中控屏上点按完成、撤销或改正"
+      ],
+      "judge": "弱网下 3 秒内必须有反馈（进度或失败原因）；不得无声卡住",
+      "priority": "P1",
+      "basis": "经验推断，待项目验证",
+      "basisId": "推断",
+      "evidence": ""
+    }
+  ],
+  "note": "用例由模板生成；依据为「经验推断」的条目需按项目验证；不代表任何公司内部规范或行业标准。"
+}

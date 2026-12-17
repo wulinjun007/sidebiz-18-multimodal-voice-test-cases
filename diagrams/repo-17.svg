@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="LCAV/pyroomacoustics 在用例集流程中的位置" font-family="PingFang SC,Noto Sans SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+<defs><pattern id="gs" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#eef1f4" stroke-width=".5"/></pattern><pattern id="gl" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="url(#gs)"/><path d="M40 0H0V40" fill="none" stroke="#dfe4ea" stroke-width=".9"/></pattern></defs>
+<rect width="720" height="300" fill="url(#gl)"/><rect x="0" y="0" width="720" height="46" fill="#fff"/><line x1="0" y1="46" x2="720" y2="46" stroke="#111111" stroke-width="1.5"/>
+<path d="M21 16L35 30M35 16L21 30" stroke="#1f4fd1" stroke-width="2"/>
+<text x="46" y="28" fill="#111111" font-size="15" font-weight="700" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">17  LCAV/pyroomacoustics</text>
+<text x="706" y="28" fill="#555a60" font-size="12" text-anchor="end" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">269dd9e · 2026-12-15</text>
+<rect x="18" y="62" width="156" height="104" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="28" y="81" fill="#d02020" font-size="12" font-weight="700" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">1</text><text x="42" y="81" fill="#111111" font-size="12" font-weight="700">测试音频</text>
+<text x="28" y="103" fill="#111111" font-size="12">多声源仿真</text>
+<rect x="194" y="62" width="156" height="104" fill="#fff" stroke="#dfe4ea" stroke-width="1"/>
+<text x="204" y="81" fill="#555a60" font-size="12" font-weight="700" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">2</text><text x="218" y="81" fill="#111111" font-size="12" font-weight="700">识别</text>
+<text x="204" y="103" fill="#555a60" font-size="12">—</text>
+<rect x="370" y="62" width="156" height="104" fill="#fff" stroke="#dfe4ea" stroke-width="1"/>
+<text x="380" y="81" fill="#555a60" font-size="12" font-weight="700" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">3</text><text x="394" y="81" fill="#111111" font-size="12" font-weight="700">判定</text>
+<text x="380" y="103" fill="#555a60" font-size="12">—</text>
+<rect x="546" y="62" width="156" height="104" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="556" y="81" fill="#d02020" font-size="12" font-weight="700" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">4</text><text x="570" y="81" fill="#111111" font-size="12" font-weight="700">用例</text>
+<text x="556" y="103" fill="#111111" font-size="12">多人同说</text>
+<rect x="18" y="180" width="64" height="22" fill="#fff" stroke="#1f4fd1"/><text x="26" y="195" fill="#1f4fd1" font-size="12" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">声场仿真</text>
+<text x="18" y="230" fill="#555a60" font-size="11">适配 26/40</text><line x1="18" y1="242" x2="138" y2="242" stroke="#dfe4ea" stroke-width="6"/><line x1="18" y1="242" x2="96" y2="242" stroke="#111111" stroke-width="6"/>
+<text x="158" y="230" fill="#555a60" font-size="11">协同 21/30</text><line x1="158" y1="242" x2="278" y2="242" stroke="#dfe4ea" stroke-width="6"/><line x1="158" y1="242" x2="242" y2="242" stroke="#111111" stroke-width="6"/>
+<text x="298" y="230" fill="#555a60" font-size="11">追踪 13/20</text><line x1="298" y1="242" x2="418" y2="242" stroke="#dfe4ea" stroke-width="6"/><line x1="298" y1="242" x2="376" y2="242" stroke="#111111" stroke-width="6"/>
+<text x="438" y="230" fill="#555a60" font-size="11">维护 10/10</text><line x1="438" y1="242" x2="558" y2="242" stroke="#dfe4ea" stroke-width="6"/><line x1="438" y1="242" x2="558" y2="242" stroke="#111111" stroke-width="6"/>
+<text x="588" y="250" fill="#111111" font-size="26" font-weight="700" font-family="JetBrains Mono,DejaVu Sans Mono,Consolas,ui-monospace,monospace">70</text><rect x="560" y="262" width="142" height="26" fill="#555a60"/><text x="631" y="280" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">文档核验</text>
+<text x="18" y="282" fill="#555a60" font-size="11">★2,031 · MIT</text></svg>

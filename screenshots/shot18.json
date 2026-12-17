@@ -1,0 +1,78 @@
+{
+ "at": "2026-12-17T00:50:32.040Z",
+ "base": "http://127.0.0.1:8918/",
+ "total": 14,
+ "passed": 14,
+ "checks": [
+  {
+   "name": "无脚本错误",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "无 4xx/5xx 资源",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "全部图片加载（3 张 AI 图、20 张仓库图、1 张听力图）",
+   "pass": true,
+   "info": "24 张；[]"
+  },
+  {
+   "name": "AI 图都标注「AI 生成」",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "#verify 只有一处且在最后",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "目录锚点都存在",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "20 张仓库图",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "页面上 5 轮迭代",
+   "pass": true,
+   "info": "5"
+  },
+  {
+   "name": "套话扫描（迭代记录除外）",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "name": "价格标「假设」、阈值标「建议值」",
+   "pass": true,
+   "info": "4"
+  },
+  {
+   "name": "Web Speech 与 Porcupine 标为受限",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "声明不是行业标准、不含公司内部规范、不用真人声音",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "写明与方向 05/07/13/16 的关系",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "手机无横向溢出",
+   "pass": true,
+   "info": "390"
+  }
+ ]
+}
