@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T00:53:16.161Z",
+ "at": "2026-12-17T16:30:14.898Z",
  "base": "https://wulinjun007.github.io/sidebiz-18-multimodal-voice-test-cases/",
  "summary": {
   "checks": 20,
@@ -121,7 +121,7 @@
   {
    "name": "手机 390 px：无横向溢出，表单占满宽度",
    "pass": true,
-   "info": "{\"sw\":390,\"bad\":[],\"form\":320}"
+   "info": "{\"sw\":390,\"bad\":[],\"form\":328.0159912109375}"
   }
  ],
  "grid": [
